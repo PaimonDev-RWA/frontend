@@ -1,1 +1,3 @@
-export { default } from './swap/[from]/[to]/page';
+export default async function Page() {
+  return <div className="w-full h-full">Paimon</div>;
+}
