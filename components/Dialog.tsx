@@ -86,7 +86,7 @@ export default function Dialog({
     >
       <div
         className={clsx(
-          'flex flex-col bg-paper max-md:w-screen md:min-w-[420px] max-h-[80vh] rounded-t-md md:rounded-xl border-t overflow-y-auto',
+          'flex flex-col bg-paper max-md:w-screen md:min-w-[420px] max-h-[80vh] overflow-y-auto',
           bodyClassName,
         )}
       >

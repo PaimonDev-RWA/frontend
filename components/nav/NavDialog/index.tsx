@@ -1,7 +1,7 @@
 'use client';
 import React from 'react';
 import { DialogBase } from '@/components/Dialog';
-import LeftNav from '../LeftNav';
+import TopNav from '../TopNav';
 import { palette } from '@/constants/theme';
 
 export default function NavDialog() {
@@ -38,7 +38,7 @@ export default function NavDialog() {
         className="justify-end"
       >
         <div className="w-[225px]">
-          <LeftNav onClose={onClose} />
+          <TopNav onClose={onClose} />
         </div>
       </DialogBase>
     </nav>

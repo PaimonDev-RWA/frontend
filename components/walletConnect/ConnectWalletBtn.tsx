@@ -57,7 +57,7 @@ export default function ConnectWalletBtn() {
     <>
       <WalletPendingBtn>
         <button
-          className="btn gap-2 bg-paperDarkContrast text-xs md:text-sm"
+          className="btn gap-2 bg-paperDarkContrast text-sm h-10 pr-4"
           onClick={() => useGlobalStatus.setState({ openConnectWallet: true })}
         >
           <WalletIcon />

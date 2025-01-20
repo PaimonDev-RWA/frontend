@@ -34,11 +34,11 @@ module.exports = {
         paperDarkContrast: 'rgba(26, 26, 27, 0.1)',
       },
       backgroundColor: {
-        main: '#F4F5F6',
+        main: '#F0F0F0',
         primary: '#ED5AD5',
         paper: '#FFF',
         paperContrast: '#F6F6F6',
-        paperDarkContrast: 'rgba(26, 26, 27, 0.1)',
+        paperDarkContrast: '#FFF',
         border: 'rgba(69, 72, 81, 0.1)',
         tag: 'rgba(26, 26, 27, 0.04)',
         hover: 'rgba(26, 26, 27, 0.1)',

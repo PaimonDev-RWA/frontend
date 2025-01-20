@@ -1,26 +1,16 @@
-import type { Metadata } from 'next';
-import './globals.css';
-import { manropeFont } from '@/utils/fonts';
-import clsx from 'clsx';
-import { setI18n } from '@lingui/react/server';
-import { getI18nInstance } from '../providers/i18n/appRouterI18n';
-import { LinguiClientProvider } from '@/providers/i18n/LinguiClientProvider';
-import LeftNav from '@/components/nav/LeftNav';
-import ConnectWalletBtn from '@/components/walletConnect/ConnectWalletBtn';
 import SingleChainLogo from '@/assets/logo/single-chain.svg';
+import TopNav from '@/components/nav/TopNav';
+import ConnectWalletBtn from '@/components/walletConnect/ConnectWalletBtn';
+import { DESCRIPTION, SINGLE_CHAIN_NAME, TITLE } from '@/constants/config';
 import ClientProvider from '@/providers/ClientProvider';
-import {
-  DESCRIPTION,
-  SHOW_AIRDROP,
-  SINGLE_CHAIN_NAME,
-  TITLE,
-} from '@/constants/config';
+import { LinguiClientProvider } from '@/providers/i18n/LinguiClientProvider';
+import { manropeFont } from '@/utils/fonts';
+import { setI18n } from '@lingui/react/server';
+import clsx from 'clsx';
+import type { Metadata } from 'next';
 import { Suspense } from 'react';
-import NavDialog from '@/components/nav/NavDialog';
-import Logo from '@/assets/logo/logo.svg';
-import RewardEntry from '@/components/reward/RewardEntry';
-import { fetchTokenList } from '@/constants/apiServer';
-import Announcements from '@/components/Announcements';
+import { getI18nInstance } from '../providers/i18n/appRouterI18n';
+import './globals.css';
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -35,7 +25,7 @@ export default async function RootLayout({
   const lang = 'en';
   const i18n = await getI18nInstance(lang);
   setI18n(i18n);
-  const { data: initialDataTokenList } = await fetchTokenList();
+
   return (
     <html lang="en">
       <head>
@@ -50,37 +40,22 @@ export default async function RootLayout({
           <Suspense>
             <ClientProvider>
               <div className="flex h-screen overflow-hidden">
-                <div className="hidden md:block">
-                  <LeftNav />
-                </div>
                 <div className="flex-1 flex flex-col overflow-hidden">
-                  <div className="flex flex-col-reverse md:flex-col">
-                    <Announcements />
-                    <header className="flex justify-between md:justify-end items-center px-5 md:px-6 py-3 border-b text-sm md:text-base">
-                      {/* mobile */}
-                      <div className="md:hidden">
-                        <Logo />
-                      </div>
-                      <div className="flex items-center gap-2">
-                        {SHOW_AIRDROP && (
-                          <RewardEntry
-                            initialDataTokenList={initialDataTokenList}
-                          />
-                        )}
+                  <div className="flex flex-col">
+                    <header className="flex justify-end items-center px-16 py-6 text-base">
+                      <TopNav />
 
+                      <div className="flex items-center gap-2">
                         <button
-                          className="btn gap-2 bg-paperDarkContrast text-sm"
+                          className="btn gap-2 bg-paperDarkContrast text-sm h-10 pr-4"
                           disabled
                         >
                           <SingleChainLogo />
-                          <div className="hidden md:inline-block">
+                          <div className="inline-block">
                             {SINGLE_CHAIN_NAME}
                           </div>
                         </button>
                         <ConnectWalletBtn />
-                        <div className="md:hidden">
-                          <NavDialog />
-                        </div>
                       </div>
                     </header>
                   </div>

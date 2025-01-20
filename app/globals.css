@@ -21,7 +21,7 @@ wcm-modal {
 
 @layer components {
   .btn {
-    @apply flex px-2 md:px-4 py-1 md:py-[6px] items-center justify-center rounded-lg font-medium hover:enabled:opacity-70;
+    @apply flex px-2 items-center justify-center font-medium hover:enabled:opacity-70;
   }
   .btn.primary {
     @apply bg-primary text-primary-contrastText disabled:bg-paperDarkContrast disabled:text-disabled;

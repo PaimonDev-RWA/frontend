@@ -34,7 +34,7 @@
   "start_url": ".",
   "display": "standalone",
   "theme_color": "#ED5AD5",
-  "background_color": "#F4F5F6",
+  "background_color": "#F0F0F0",
   "providedBy": {
     "name": "Paimon",
     "url": "https://paimon.xyz"

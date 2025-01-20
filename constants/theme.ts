@@ -25,7 +25,7 @@ export const palette = {
     contrastText: '#1A1A1B',
   },
   background: {
-    default: '#F4F5F6',
+    default: '#F0F0F0',
     paperContrast: '#F6F6F6',
   },
   tabActive: {
