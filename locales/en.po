@@ -68,6 +68,10 @@ msgstr "Copy wallet address"
 msgid "Create Liquidity Mining"
 msgstr "Create Liquidity Mining"
 
+#: constants/menuList.tsx:6
+msgid "Deposit"
+msgstr "Deposit"
+
 #: submission/module.tsx:72
 msgid "End mining\\n"
 msgstr "End mining\\n"
@@ -84,6 +88,10 @@ msgstr "Gas price is too low, please adjust in your wallet and try again"
 msgid "Go back"
 msgstr "Go back"
 
+#: constants/menuList.tsx:7
+msgid "Holding"
+msgstr "Holding"
+
 #: submission/getExecutionErrorMsg.ts:12
 msgid "Insufficient funds - Please retry after depositing more {EtherTokenSymbol} into your wallet"
 msgstr "Insufficient funds - Please retry after depositing more {EtherTokenSymbol} into your wallet"
@@ -92,7 +100,7 @@ msgstr "Insufficient funds - Please retry after depositing more {EtherTokenSymbo
 msgid "Invalid wallet address"
 msgstr "Invalid wallet address"
 
-#: components/walletConnect/ActivityList.tsx:145
+#: components/walletConnect/ActivityList.tsx:144
 msgid "Loading more"
 msgstr "Loading more"
 
@@ -124,17 +132,9 @@ msgstr "Pending"
 msgid "pending..."
 msgstr "pending..."
 
-#: constants/menuList.tsx:10
-msgid "Pool"
-msgstr "Pool"
-
 #: submission/module.tsx:68
 msgid "Pool Creation"
 msgstr "Pool Creation"
-
-#: components/nav/LeftNav.tsx:86
-msgid "Powered by DODO DEXpert"
-msgstr "Powered by DODO DEXpert"
 
 #: components/reward/RewardCard.tsx:62
 msgid "Pre-allocation Rewards"
@@ -181,12 +181,11 @@ msgstr "Stake"
 msgid "Succeeded"
 msgstr "Succeeded"
 
-#: constants/menuList.tsx:9
 #: submission/module.tsx:54
 msgid "Swap"
 msgstr "Swap"
 
-#: components/walletConnect/ActivityList.tsx:90
+#: components/walletConnect/ActivityList.tsx:89
 msgid "This is empty"
 msgstr "This is empty"
 
@@ -209,3 +208,7 @@ msgstr "User denied transaction signature."
 #: components/reward/RewardCard.tsx:73
 msgid "vDODO Airdrop"
 msgstr "vDODO Airdrop"
+
+#: components/banner/PoolBanner.tsx:60
+msgid "View More Details"
+msgstr "View More Details"

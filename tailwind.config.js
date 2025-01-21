@@ -17,11 +17,11 @@ module.exports = {
     }),
     extend: {
       textColor: {
-        primary: '#1A1A1B',
+        primary: '#000',
         contrastText: '#FFF',
-        secondary: 'rgba(26, 26, 27, 0.5)',
-        disabled: 'rgba(26, 26, 27, 0.3)',
-        active: '#ED5AD5',
+        secondary: 'rgba(0, 0, 0, 0.50)',
+        disabled: 'rgba(0, 0, 0, 0.30)',
+        active: '#1539A3',
         error: '#EC5A7D',
         warning: '#B15600',
         success: '#2FBA90',
@@ -35,7 +35,7 @@ module.exports = {
       },
       backgroundColor: {
         main: '#F0F0F0',
-        primary: '#ED5AD5',
+        primary: '#000',
         paper: '#FFF',
         paperContrast: '#F6F6F6',
         paperDarkContrast: '#FFF',
