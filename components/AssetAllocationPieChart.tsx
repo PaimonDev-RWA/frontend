@@ -55,7 +55,10 @@ export default function AssetAllocationPieChart({
               key={data.label}
               className="flex justify-start items-center gap-2"
             >
-              <div className={`w-6 h-6 bg-[${data.color}]`} />
+              <div
+                className="w-6 h-6"
+                style={{ backgroundColor: data.color }}
+              />
               <div className="text-base font-medium text-secondary">
                 {data.label}
               </div>
