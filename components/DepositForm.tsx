@@ -1,12 +1,19 @@
 import BNBLogo from '@/assets/BNB.svg';
 import USDCLogo from '@/assets/USDC.svg';
 import PAILogo from '@/assets/PAI.svg';
+import { formatDate } from '@/utils/time';
 
 export interface DepositFormProps {
+  subscriptionStartDate: string;
+  redemptionStartDate: string;
   isWithdraw?: boolean;
 }
 
-export const DepositForm = ({ isWithdraw }: DepositFormProps) => {
+export const DepositForm = ({
+  isWithdraw,
+  subscriptionStartDate,
+  redemptionStartDate,
+}: DepositFormProps) => {
   return (
     <>
       <div className="flex flex-col gap-2">
@@ -66,11 +73,11 @@ export const DepositForm = ({ isWithdraw }: DepositFormProps) => {
         <>
           <div className="flex justify-between text-base font-medium">
             <div>Effctive date</div>
-            <div>03/01/2025</div>
+            <div>{formatDate(subscriptionStartDate)}</div>
           </div>
           <div className="flex justify-between text-base font-medium">
             <div>Redemption open</div>
-            <div>03/15/2025</div>
+            <div>{formatDate(redemptionStartDate)}</div>
           </div>
         </>
       )}

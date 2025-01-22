@@ -19,3 +19,7 @@ export function formatReadableTimeAgo({ time }: { time: number }) {
   }
   return `${end.diff(start, 's')}s`;
 }
+
+export function formatDate(date: string) {
+  return dayjs(date).format('MM/DD/YYYY');
+}

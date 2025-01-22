@@ -87,6 +87,14 @@ const nextConfig = {
     // Important: return the modified config
     return config;
   },
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'images.dodoex.io',
+      },
+    ],
+  },
 };
 
 export default nextConfig;

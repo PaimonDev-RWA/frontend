@@ -36,6 +36,8 @@ function Step({
 }
 
 export interface HowToJoinModalProps {
+  subscriptionStartDate: string;
+  redemptionStartDate: string;
   open: boolean;
   onClose: () => void;
 }
@@ -117,7 +119,11 @@ export const HowToJoinModal = (props: HowToJoinModalProps) => {
                 <div className="text-xl font-semibold">Withdraw</div>
               </button>
             </div>
-            <DepositForm isWithdraw={type === 'withdraw'} />
+            <DepositForm
+              isWithdraw={type === 'withdraw'}
+              subscriptionStartDate={props.subscriptionStartDate}
+              redemptionStartDate={props.redemptionStartDate}
+            />
           </div>
         </div>
         <div className="bg-[#D8D8D8] px-10 py-7 text-base font-medium text-secondary">

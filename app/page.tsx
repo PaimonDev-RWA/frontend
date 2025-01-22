@@ -1,16 +1,27 @@
 'use client';
 
+import agiImg from '@/assets/agi.png';
 import BlackstoneLogo from '@/assets/blackstone-logo.svg';
-import chain1Img from '@/assets/chain1.png';
-import SingleChainLogo from '@/assets/logo/single-chain.svg';
+import deviesImg from '@/assets/devies.png';
+import DiscordLogo from '@/assets/discord.svg';
+import LogoAndText from '@/assets/logo/logo-and-text.svg';
+import MediumLogo from '@/assets/medium.svg';
+import norstellaImg from '@/assets/norstella.png';
+import TelegramLogo from '@/assets/telegram.svg';
+import XLogo from '@/assets/x.svg';
 import AssetAllocationPieChart from '@/components/AssetAllocationPieChart';
 import { DepositForm } from '@/components/DepositForm';
 import { HowToJoinModal } from '@/components/HowToJoinModal';
-import norstellaImg from '@/assets/norstella.png';
-import agiImg from '@/assets/agi.png';
-import deviesImg from '@/assets/devies.png';
+import { QAList } from '@/components/QAList';
 import ReturnLineChart from '@/components/ReturnLineChart';
 import { Top5BarChart } from '@/components/Top5BarChart';
+import { DEFAULT_STATISTICS_DATA } from '@/constants/defaultData';
+import { STATISTICS_URL } from '@/constants/url';
+import { StatisticsI } from '@/utils/types';
+import { formatBigNumber } from '@/utils/utils';
+import { formatPercentageNumber } from '@dodoex/widgets';
+import { useQuery } from '@tanstack/react-query';
+import BigNumber from 'bignumber.js';
 import Image from 'next/image';
 import { ReactNode, useState } from 'react';
 
@@ -47,6 +58,33 @@ function KeyNumCard({
 export default function Page() {
   const [depositDialogOpen, setDepositDialogOpen] = useState(false);
 
+  const {
+    data: {
+      data: {
+        intro,
+        apy,
+        lockAmount,
+        assetAmount,
+        chains,
+        subscription,
+        redemption,
+      },
+    },
+  } = useQuery<StatisticsI>({
+    queryKey: ['statistics'],
+    queryFn: async () => {
+      const response = await fetch(STATISTICS_URL, {
+        method: 'GET',
+        redirect: 'follow',
+      });
+      if (!response.ok) {
+        throw new Error('Network response was not ok');
+      }
+      return response.json();
+    },
+    initialData: DEFAULT_STATISTICS_DATA,
+  });
+
   return (
     <div className="w-full h-full flex flex-col">
       <div
@@ -71,20 +109,33 @@ export default function Page() {
             </NumCard>
             <NumCard title="Support chains">
               <div className="flex gap-2">
-                <SingleChainLogo style={{ width: 40, height: 40 }} />
-                <Image src={chain1Img} alt="chain1" width={40} height={40} />
+                {chains.map((chain) => {
+                  return (
+                    <Image
+                      key={chain.id}
+                      src={chain.logo}
+                      alt={chain.name}
+                      width={40}
+                      height={40}
+                    />
+                  );
+                })}
               </div>
             </NumCard>
           </div>
           <div className="flex gap-3">
             <NumCard title="Total Value Locked">
-              <div>$12M</div>
+              <div>${formatBigNumber(lockAmount)}</div>
             </NumCard>
             <NumCard title="Estimated APY">
-              <div>10.3%</div>
+              <div>
+                {formatPercentageNumber({
+                  input: new BigNumber(apy).dividedBy(100),
+                })}
+              </div>
             </NumCard>
             <NumCard title="Total Assets(BCRED)">
-              <div>$64.4B</div>
+              <div>${formatBigNumber(assetAmount)}</div>
             </NumCard>
           </div>
           <div className="min-h-[109px] bg-[#0000000F] p-7 flex flex-row justify-center items-center gap-5 flex-1 self-stretch">
@@ -113,7 +164,10 @@ export default function Page() {
         </div>
         <div className="max-w-[400px] w-full min-h-[429px] flex flex-col justify-between items-stretch gap-5 bg-white p-5 shadow-[0_4px_10px_0px_rgba(0,0,0,0.1)]">
           <div className="text-xl font-semibold">Deposit USDC</div>
-          <DepositForm />
+          <DepositForm
+            subscriptionStartDate={subscription.startDate}
+            redemptionStartDate={redemption.startDate}
+          />
         </div>
       </div>
       <div className="bg-[#000] text-white text-center pt-16 pb-20 text-4xl font-semibold">
@@ -124,21 +178,21 @@ export default function Page() {
         <div className="mt-7 flex-1 flex flex-col gap-3">
           <div className="flex gap-3">
             <KeyNumCard title="founded 1985">
-              <div>Blackstone</div>
+              <div>{intro.name}</div>
             </KeyNumCard>
             <KeyNumCard title="AUM">
-              <div>$1trn+</div>
+              <div>${formatBigNumber(intro.totalValue)}</div>
             </KeyNumCard>
           </div>
           <div className="flex gap-3">
             <KeyNumCard title="AUM for BCRED">
-              <div>$330bn</div>
+              <div>${formatBigNumber(intro.assetValue)}</div>
             </KeyNumCard>
             <KeyNumCard title="corporate issuers">
-              <div>4,700+</div>
+              <div>{intro.corporateIssuers}+</div>
             </KeyNumCard>
             <KeyNumCard title="investment professionals globally">
-              <div>352</div>
+              <div>{intro.investmentProfessionalsGlobal}</div>
             </KeyNumCard>
           </div>
         </div>
@@ -157,13 +211,13 @@ export default function Page() {
           <div className="flex gap-5">
             <div className="flex-1 bg-paper min-h-[512px] flex flex-col items-center justify-center">
               <div className="text-xl font-semibold">Asset Allocation</div>
-              <AssetAllocationPieChart />
+              <AssetAllocationPieChart data={intro.assetAllocation} />
             </div>
             <div className="flex-1 bg-paper min-h-[512px] flex flex-col items-center justify-center">
               <div className="text-xl font-semibold">
                 Top 5 Industries (FMV)
               </div>
-              <Top5BarChart />
+              <Top5BarChart data={intro.topFiveIndustries} />
             </div>
           </div>
           <div className="bg-paper px-10 pt-10 pb-16 flex flex-col items-stretch gap-10">
@@ -205,12 +259,140 @@ export default function Page() {
           </div>
         </div>
       </div>
-      <div className="bg-[#FFF] p-4 shadow-sm">Frequently Asked Questions</div>
-      <div className="grow p-6 text-center text-gray-700 font-medium bg-gradient-to-t from-[#F8FAFE] to-[#F8FAFE] bg-[#F9FAFB]">
-        Democratize Wall Street investment opportunities for all investors.
+      <div className="bg-[#FFF] pt-12 px-16 pb-16">
+        <div className="text-3xl text-primary font-semibold text-center">
+          Frequently Asked Questions
+        </div>
+        <QAList />
+      </div>
+      <div className="grow pt-20 px-10 pb-20 bg-gradient-to-t from-[#F8FAFE] to-[#F8FAFE] bg-[#F9FAFB]">
+        <div className="flex justify-between items-start">
+          <div className="">
+            <LogoAndText style={{ width: 156, height: 32 }} />
+            <div className="mt-4 w-[320px] text-base text-secondary">
+              Democratize Wall Street investment opportunities for all
+              investors.
+            </div>
+            <div className="mt-7 flex items-center gap-3">
+              <a
+                href="/"
+                target="_blank"
+                className="w-8 h-8 flex items-center justify-center bg-[#0000000A] rounded-full"
+              >
+                <DiscordLogo />
+              </a>
+              <a
+                href="/"
+                target="_blank"
+                className="w-8 h-8 flex items-center justify-center bg-[#0000000A] rounded-full"
+              >
+                <XLogo />
+              </a>
+              <a
+                href="/"
+                target="_blank"
+                className="w-8 h-8 flex items-center justify-center bg-[#0000000A] rounded-full"
+              >
+                <TelegramLogo />
+              </a>
+              <a
+                href="/"
+                target="_blank"
+                className="w-8 h-8 flex items-center justify-center bg-[#0000000A] rounded-full"
+              >
+                <MediumLogo />
+              </a>
+            </div>
+          </div>
+          <div className="flex items-start gap-16">
+            <div className="flex flex-col items-start gap-7">
+              <div className="text-base font-semibold text-primary">
+                Products
+              </div>
+              <div className="flex flex-col items-start gap-4">
+                <a
+                  href="/"
+                  className="text-base font-normal text-primary hover:underline"
+                >
+                  BCRED
+                </a>
+                <a
+                  href="/"
+                  className="text-base font-normal text-primary hover:underline"
+                >
+                  Second Product
+                </a>
+                <a
+                  href="/"
+                  className="text-base font-normal text-primary hover:underline"
+                >
+                  Thrid Product
+                </a>
+              </div>
+            </div>
+            <div className="flex flex-col items-start gap-7">
+              <div className="text-base font-semibold text-primary">
+                Partners
+              </div>
+              <div className="flex flex-col items-start gap-4">
+                <a
+                  href="https://www.blackrock.com/"
+                  target="_blank"
+                  className="text-base font-normal text-primary hover:underline"
+                >
+                  BlackRock
+                </a>
+                <a
+                  href="https://www.coinbase.com/"
+                  target="_blank"
+                  className="text-base font-normal text-primary hover:underline"
+                >
+                  Coinbase
+                </a>
+                <a
+                  href="https://www.bnbchain.org/"
+                  target="_blank"
+                  className="text-base font-normal text-primary hover:underline"
+                >
+                  BNB Chain
+                </a>
+              </div>
+            </div>
+            <div className="flex flex-col items-start gap-7">
+              <div className="text-base font-semibold text-primary">
+                Company
+              </div>
+              <div className="flex flex-col items-start gap-4">
+                <a
+                  href="/"
+                  className="text-base font-normal text-primary hover:underline"
+                >
+                  Partnership Request
+                </a>
+                <a
+                  href="/"
+                  className="text-base font-normal text-primary hover:underline"
+                >
+                  Privacy Policy
+                </a>
+                <a
+                  href="/"
+                  className="text-base font-normal text-primary hover:underline"
+                >
+                  Contact us
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="mt-12 text-left text-base text-secondary">
+          © 2024 Paimon Finance. All rights reserved.
+        </div>
       </div>
 
       <HowToJoinModal
+        subscriptionStartDate={subscription.startDate}
+        redemptionStartDate={redemption.startDate}
         open={depositDialogOpen}
         onClose={() => setDepositDialogOpen(false)}
       />
