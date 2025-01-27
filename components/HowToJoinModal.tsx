@@ -19,7 +19,7 @@ function Step({
         className={`relative w-10 h-10 bg-[${active ? '#1539A3' : '#D8D8D8'}] rounded-full flex items-center justify-center`}
       >
         {index > 1 && (
-          <div className="z-0 absolute left-[19px] top-[-70px] w-[3px] h-[84px] bg-[#D8D8D8] " />
+          <div className="z-0 absolute left-[19px] top-[-84px] w-[3px] h-[84px] bg-[#D8D8D8] " />
         )}
         <div
           className={`z-10 text-xl font-semibold ${active ? 'text-contrastText' : 'text-disabled'}`}
@@ -28,7 +28,7 @@ function Step({
         </div>
       </div>
       <div className="max-w-[292px] flex flex-col items-stretch gap-2">
-        <div className="text-xl font-semibold">{title}</div>
+        <div className="text-lg font-semibold">{title}</div>
         <div className="text-base font-medium text-secondary">{children}</div>
       </div>
     </div>
@@ -52,17 +52,17 @@ export const HowToJoinModal = (props: HowToJoinModalProps) => {
       bodyClassName="w-[1000px]"
     >
       <div className="flex justify-between items-center bg-main">
-        <div className="ml-5 text-2xl font-medium">How to join</div>
-        <button className="btn bg-[#1539A3] h-16 w-16" onClick={props.onClose}>
+        <div className="ml-5 text-xl font-medium">How to join</div>
+        <button className="btn bg-[#1539A3] h-12 w-12" onClick={props.onClose}>
           <svg
-            width="34"
-            height="34"
-            viewBox="0 0 34 34"
-            fill="none"
             xmlns="http://www.w3.org/2000/svg"
+            width="26"
+            height="26"
+            viewBox="0 0 26 26"
+            fill="none"
           >
             <path
-              d="M27.2681 9.36325L19.6314 17L27.2681 24.6368L24.7225 27.1823L17.0858 19.5456L9.44903 27.1823L6.90345 24.6368L14.5402 17L6.90345 9.36325L9.44903 6.81766L17.0858 14.4544L24.7225 6.81766L27.2681 9.36325Z"
+              d="M20.7011 7.27243L14.9735 13L20.7011 18.7276L18.7919 20.6368L13.0643 14.9092L7.33677 20.6368L5.42758 18.7276L11.1551 13L5.42758 7.27243L7.33677 5.36325L13.0643 11.0908L18.7919 5.36325L20.7011 7.27243Z"
               fill="white"
             />
           </svg>
@@ -108,7 +108,7 @@ export const HowToJoinModal = (props: HowToJoinModalProps) => {
                 }`}
                 onClick={() => setType('deposit')}
               >
-                <div className="text-xl font-semibold">Deposit USDC</div>
+                <div className="text-lg font-semibold">Deposit USDC</div>
               </button>
               <button
                 className={`btn px-0 pb-[2px] border-b-2 ${
@@ -116,7 +116,7 @@ export const HowToJoinModal = (props: HowToJoinModalProps) => {
                 }`}
                 onClick={() => setType('withdraw')}
               >
-                <div className="text-xl font-semibold">Withdraw</div>
+                <div className="text-lg font-semibold">Withdraw</div>
               </button>
             </div>
             <DepositForm

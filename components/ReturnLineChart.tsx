@@ -111,9 +111,10 @@ export default function ReturnLineChart() {
       </div>
       <LineChart
         sx={{
-          '& .MuiChartsAxis-tick, & .MuiChartsAxis-line': {
-            display: 'none',
-          },
+          '& .MuiChartsAxis-tick, & .MuiChartsAxis-line, & .MuiChartsAxis-directionY':
+            {
+              display: 'none',
+            },
           '& .MuiAreaElement-series-BCRED': {
             fill: "url('#myGradient1')",
           },
@@ -133,6 +134,7 @@ export default function ReturnLineChart() {
               return `${date.getFullYear()}-${date.getMonth() + 1}`;
             },
             tickLabelStyle: {
+              marginLeft: 12,
               fontSize: 12,
               fill: '#00000080',
               fontWeight: 500,
@@ -171,7 +173,7 @@ export default function ReturnLineChart() {
                 // },
               ]),
         ]}
-        margin={{ left: 0, top: 0, right: 0 }}
+        margin={{ left: 40, top: 0, right: 40 }}
         height={423}
         slots={{
           axisContent: (props) => {
@@ -199,7 +201,10 @@ export default function ReturnLineChart() {
                         key={item.id}
                       >
                         <div
-                          className={`w-3 h-3 rounded-[2px] bg-[${item.color}]`}
+                          className={`w-3 h-3 rounded-[2px]`}
+                          style={{
+                            backgroundColor: item.color,
+                          }}
                         />
                         <div className="flex-1 text-base font-semibold text-primary">
                           {item.id}

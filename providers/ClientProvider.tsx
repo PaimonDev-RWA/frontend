@@ -1,15 +1,15 @@
 'use client';
-import { useNProgress } from '@/hooks/useNProgress';
-import React from 'react';
-import { QueryClientProvider } from '@tanstack/react-query';
 import { queryClient } from '@/constants/api';
-import { useInitMessageClient } from '@/hooks/messageClient/useInitMessageClient';
-import { createTheme, CssBaseline, ThemeProvider } from '@dodoex/components';
 import { palette } from '@/constants/theme';
-import { manropeFont } from '@/utils/fonts';
+import { useInitMessageClient } from '@/hooks/messageClient/useInitMessageClient';
 import { useSubscribeGraphql } from '@/hooks/messageClient/useSubscribeGraphql';
-import { useSubmitUserTxTrackingRetry } from '@/submission/submitTx/useSubmitUserTxTrackingRetry';
 import { useInitContractRequest } from '@/hooks/useInitContractRequest';
+import { useNProgress } from '@/hooks/useNProgress';
+import { useSubmitUserTxTrackingRetry } from '@/submission/submitTx/useSubmitUserTxTrackingRetry';
+import { archivoFont } from '@/utils/fonts';
+import { createTheme, CssBaseline, ThemeProvider } from '@dodoex/components';
+import { QueryClientProvider } from '@tanstack/react-query';
+import React from 'react';
 
 function QueryClientAfterProvider({ children }: React.PropsWithChildren) {
   useSubscribeGraphql();
@@ -28,7 +28,7 @@ export default function ClientProvider({ children }: React.PropsWithChildren) {
     theme: {
       palette,
       typography: {
-        fontFamily: manropeFont.style.fontFamily,
+        fontFamily: archivoFont.style.fontFamily,
       },
     },
   });

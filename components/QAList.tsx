@@ -3,11 +3,13 @@ import { useState } from 'react';
 const qaList = [
   {
     question: 'How Paimon Ensures Safety?',
-    answer: '-',
+    answer:
+      "Paimon's underlying asset is world leading private fund - Blackstone BCRED.",
   },
   {
     question: 'What are the underlying assets?',
-    answer: '-',
+    answer:
+      "BCRED's assets focus on floating rate, senior secured loans to large, performing companies. BCRED's portfolio\n has extremely low volatility by diversify exposure to 500+ quality companies in 50+ sectors.",
   },
   {
     question: 'Why choose BCRED?',

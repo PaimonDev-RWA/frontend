@@ -1,12 +1,12 @@
 'use client';
 
-import agiImg from '@/assets/agi.png';
+import agiImg from '@/assets/agi.jpeg';
 import BlackstoneLogo from '@/assets/blackstone-logo.svg';
-import deviesImg from '@/assets/devies.png';
-import DiscordLogo from '@/assets/discord.svg';
+import deviesImg from '@/assets/devies.jpeg';
+import GithubLogo from '@/assets/github.svg';
 import LogoAndText from '@/assets/logo/logo-and-text.svg';
 import MediumLogo from '@/assets/medium.svg';
-import norstellaImg from '@/assets/norstella.png';
+import norstellaImg from '@/assets/norstella.jpeg';
 import TelegramLogo from '@/assets/telegram.svg';
 import XLogo from '@/assets/x.svg';
 import AssetAllocationPieChart from '@/components/AssetAllocationPieChart';
@@ -94,7 +94,7 @@ export default function Page() {
         <div className="text-white text-[40px] leading-[44px] font-bold pt-10">
           Blackstone Private Credit Fund (BCRED)
         </div>
-        <div className="text-white text-xl font-bold pt-1 text-center max-w-[1100px]">
+        <div className="mt-3 text-white text-xl font-bold pt-1 text-center max-w-[1100px]">
           Blackstone is the world&apos;s largest alternative asset manager with
           $1.1 trillion asset under management. BCRED is Blackstone&apos;s
           flagship private credit fund, and has consistently delivered strong
@@ -177,7 +177,7 @@ export default function Page() {
         <div className="text-center text-3xl font-semibold">key numbers</div>
         <div className="mt-7 flex-1 flex flex-col gap-3">
           <div className="flex gap-3">
-            <KeyNumCard title="founded 1985">
+            <KeyNumCard title="Founded 1985">
               <div>{intro.name}</div>
             </KeyNumCard>
             <KeyNumCard title="AUM">
@@ -188,10 +188,10 @@ export default function Page() {
             <KeyNumCard title="AUM for BCRED">
               <div>${formatBigNumber(intro.assetValue)}</div>
             </KeyNumCard>
-            <KeyNumCard title="corporate issuers">
+            <KeyNumCard title="Corporate Issuers">
               <div>{intro.corporateIssuers}+</div>
             </KeyNumCard>
-            <KeyNumCard title="investment professionals globally">
+            <KeyNumCard title="Investment Professionals Globally">
               <div>{intro.investmentProfessionalsGlobal}</div>
             </KeyNumCard>
           </div>
@@ -236,7 +236,7 @@ export default function Page() {
             <div className="h-px w-full bg-[#0000001A]" />
             <div className="flex items-center gap-20">
               <div className="w-[320px] grow-0 shrink-0 flex items-center justify-center">
-                <Image src={agiImg} alt="agi" height={50} />
+                <Image src={deviesImg} alt="devies" height={50} />
               </div>
               <div className="text-base font-medium">
                 Davies Group (“Davies”) is an international provider of
@@ -247,7 +247,7 @@ export default function Page() {
             <div className="h-px w-full bg-[#0000001A]" />
             <div className="flex items-center gap-20">
               <div className="w-[320px] grow-0 shrink-0 flex items-center justify-center">
-                <Image src={deviesImg} alt="devies" width={187} />
+                <Image src={agiImg} alt="agi" width={187} />
               </div>
               <div className="text-base font-medium">
                 Alliance Ground International (“AGI” ) is a U.S. based
@@ -275,30 +275,30 @@ export default function Page() {
             </div>
             <div className="mt-7 flex items-center gap-3">
               <a
-                href="/"
+                href="https://github.com/paimon-finance"
                 target="_blank"
-                className="w-8 h-8 flex items-center justify-center bg-[#0000000A] rounded-full"
+                className="w-8 h-8 flex items-center justify-center bg-[#0000000A] rounded-full hover:bg-[#000]/10"
               >
-                <DiscordLogo />
+                <GithubLogo />
               </a>
               <a
-                href="/"
+                href="https://x.com/Paimon_Finance"
                 target="_blank"
-                className="w-8 h-8 flex items-center justify-center bg-[#0000000A] rounded-full"
+                className="w-8 h-8 flex items-center justify-center bg-[#0000000A] rounded-full hover:bg-[#000]/10"
               >
                 <XLogo />
               </a>
               <a
-                href="/"
+                href="https://t.me/paimon_rwa"
                 target="_blank"
-                className="w-8 h-8 flex items-center justify-center bg-[#0000000A] rounded-full"
+                className="w-8 h-8 flex items-center justify-center bg-[#0000000A] rounded-full hover:bg-[#000]/10"
               >
                 <TelegramLogo />
               </a>
               <a
-                href="/"
+                href="https://medium.com/@Paimon.Finance"
                 target="_blank"
-                className="w-8 h-8 flex items-center justify-center bg-[#0000000A] rounded-full"
+                className="w-8 h-8 flex items-center justify-center bg-[#0000000A] rounded-full hover:bg-[#000]/10"
               >
                 <MediumLogo />
               </a>
@@ -312,21 +312,21 @@ export default function Page() {
               <div className="flex flex-col items-start gap-4">
                 <a
                   href="/"
-                  className="text-base font-normal text-primary hover:underline"
+                  className="text-base font-normal text-primary hover:text-secondary"
                 >
                   BCRED
                 </a>
                 <a
                   href="/"
-                  className="text-base font-normal text-primary hover:underline"
+                  className="text-base font-normal text-primary hover:text-secondary"
                 >
-                  Second Product
+                  Nexjet Leasing
                 </a>
                 <a
                   href="/"
-                  className="text-base font-normal text-primary hover:underline"
+                  className="text-base font-normal text-primary hover:text-secondary"
                 >
-                  Thrid Product
+                  CVC Capital Fund
                 </a>
               </div>
             </div>
@@ -338,21 +338,21 @@ export default function Page() {
                 <a
                   href="https://www.blackrock.com/"
                   target="_blank"
-                  className="text-base font-normal text-primary hover:underline"
+                  className="text-base font-normal text-primary hover:text-secondary"
                 >
                   BlackRock
                 </a>
                 <a
                   href="https://www.coinbase.com/"
                   target="_blank"
-                  className="text-base font-normal text-primary hover:underline"
+                  className="text-base font-normal text-primary hover:text-secondary"
                 >
                   Coinbase
                 </a>
                 <a
                   href="https://www.bnbchain.org/"
                   target="_blank"
-                  className="text-base font-normal text-primary hover:underline"
+                  className="text-base font-normal text-primary hover:text-secondary"
                 >
                   BNB Chain
                 </a>
@@ -365,19 +365,19 @@ export default function Page() {
               <div className="flex flex-col items-start gap-4">
                 <a
                   href="/"
-                  className="text-base font-normal text-primary hover:underline"
+                  className="text-base font-normal text-primary hover:text-secondary"
                 >
                   Partnership Request
                 </a>
                 <a
                   href="/"
-                  className="text-base font-normal text-primary hover:underline"
+                  className="text-base font-normal text-primary hover:text-secondary"
                 >
                   Privacy Policy
                 </a>
                 <a
                   href="/"
-                  className="text-base font-normal text-primary hover:underline"
+                  className="text-base font-normal text-primary hover:text-secondary"
                 >
                   Contact us
                 </a>

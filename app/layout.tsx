@@ -4,7 +4,7 @@ import ConnectWalletBtn from '@/components/walletConnect/ConnectWalletBtn';
 import { DESCRIPTION, SINGLE_CHAIN_NAME, TITLE } from '@/constants/config';
 import ClientProvider from '@/providers/ClientProvider';
 import { LinguiClientProvider } from '@/providers/i18n/LinguiClientProvider';
-import { manropeFont } from '@/utils/fonts';
+import { archivoFont } from '@/utils/fonts';
 import { setI18n } from '@lingui/react/server';
 import clsx from 'clsx';
 import type { Metadata } from 'next';
@@ -32,7 +32,7 @@ export default async function RootLayout({
         <link rel="icon" href="/favicon.svg" type="image/svg+xml"></link>
         <link rel="manifest" href="/manifest.json"></link>
       </head>
-      <body className={clsx(manropeFont.className, 'bg-main')}>
+      <body className={clsx(archivoFont.className, 'bg-main')}>
         <LinguiClientProvider
           initialLocale={lang}
           initialMessages={i18n.messages}
