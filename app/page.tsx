@@ -309,7 +309,7 @@ export default function Page() {
               <div className="text-base font-semibold text-primary">
                 Products
               </div>
-              <div className="flex flex-col items-start gap-4">
+              <div className="flex flex-col items-start gap-4 max-w-[180px]">
                 <a
                   href="/"
                   className="text-base font-normal text-primary hover:text-secondary"
@@ -320,13 +320,13 @@ export default function Page() {
                   href="/"
                   className="text-base font-normal text-primary hover:text-secondary"
                 >
-                  Nexjet Leasing
+                  CHSL Car Dealership Floorplan Loans
                 </a>
                 <a
                   href="/"
                   className="text-base font-normal text-primary hover:text-secondary"
                 >
-                  CVC Capital Fund
+                  Airbus A320 Aircraft Ownership Tokenization
                 </a>
               </div>
             </div>
@@ -336,11 +336,11 @@ export default function Page() {
               </div>
               <div className="flex flex-col items-start gap-4">
                 <a
-                  href="https://www.blackrock.com/"
+                  href="https://www.taurus-fin.com/"
                   target="_blank"
                   className="text-base font-normal text-primary hover:text-secondary"
                 >
-                  BlackRock
+                  Taurus
                 </a>
                 <a
                   href="https://www.coinbase.com/"
