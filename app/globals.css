@@ -24,7 +24,7 @@ wcm-modal {
     @apply flex px-2 items-center justify-center font-medium hover:enabled:opacity-70;
   }
   .btn.primary {
-    @apply bg-primary text-primary-contrastText disabled:bg-paperDarkContrast disabled:text-disabled;
+    @apply bg-primary text-primary-contrastText disabled:bg-[#0000001A] disabled:text-disabled;
   }
   .btn.secondary {
     @apply border;

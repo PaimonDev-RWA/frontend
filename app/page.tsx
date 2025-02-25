@@ -80,7 +80,11 @@ export default function Page() {
       if (!response.ok) {
         throw new Error('Network response was not ok');
       }
-      return response.json();
+      const result = await response.json();
+      if (result.code != 200) {
+        throw new Error(result.message);
+      }
+      return result;
     },
     initialData: DEFAULT_STATISTICS_DATA,
   });

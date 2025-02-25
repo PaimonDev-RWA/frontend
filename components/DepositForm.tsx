@@ -81,8 +81,14 @@ export const DepositForm = ({
           </div>
         </>
       )}
-      <button className="mt-auto btn primary gap-2 text-lg leading-9 font-medium px-3 py-2">
-        <div className="inline-block">Invest</div>
+      <button
+        className="mt-auto btn primary gap-[2px] px-3 py-2 flex-col"
+        disabled
+      >
+        <div className="inline-block text-lg font-medium leading-[20px]">
+          Invest
+        </div>
+        <div className="text-xs font-medium leading-[14px]">(Coming soon)</div>
       </button>
     </>
   );
