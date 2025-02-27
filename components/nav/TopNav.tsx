@@ -66,8 +66,7 @@ export default function TopNav({ onClose }: { onClose?: () => void }) {
             if (menu.url) {
               const active =
                 pathname === menu.url ||
-                (pathname === '/' && menu.url === '/swap') ||
-                pathname?.startsWith(menu.url);
+                (pathname === '/aircraft' && menu.url === '/');
               return (
                 <li
                   className="relative [&:hover_.hover-bg]:inline-block"
