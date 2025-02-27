@@ -92,7 +92,7 @@ export default function Page() {
   return (
     <div className="w-full h-full flex flex-col">
       <div
-        className={`bg-[#1539A3] px-16 py-16 flex flex-col items-center justify-center bg-no-repeat bg-bottom bg-contain bg-[url(/images/deposit-title-bc.svg)] bg-[length:1306px_212px]`}
+        className={`bg-[#2059FF] px-16 py-16 flex flex-col items-center justify-center bg-no-repeat bg-bottom bg-contain bg-[url(/images/deposit-title-bc.svg)] bg-[length:1306px_212px]`}
       >
         <BlackstoneLogo />
         <div className="text-white text-[40px] leading-[44px] font-bold pt-10">
@@ -201,7 +201,7 @@ export default function Page() {
           </div>
         </div>
       </div>
-      <div className="bg-[#1539A3] pt-12 px-16 pb-16">
+      <div className="bg-[#2059FF] pt-12 px-16 pb-16">
         <div className="text-3xl text-white font-semibold text-center">
           Strong Return Throughout Market Cycles
         </div>

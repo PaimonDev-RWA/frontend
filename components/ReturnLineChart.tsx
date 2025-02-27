@@ -1,6 +1,17 @@
 import { DEFAULT_STATISTICS_CHART_DATA } from '@/constants/defaultData';
 import { STATISTICS_CHART_URL } from '@/constants/url';
-import { StatisticsChartI } from '@/utils/types';
+import {
+  StatisticsChartI,
+  BCRED,
+  Carlyle,
+  iShares,
+  KKR,
+  BCRED_id,
+  Carlyle_id,
+  iShares_id,
+  KKR_id,
+  productKeyToName,
+} from '@/utils/types';
 import { formatBigNumber } from '@/utils/utils';
 import { LineChart } from '@mui/x-charts/LineChart';
 import { useQuery } from '@tanstack/react-query';
@@ -11,7 +22,12 @@ export default function ReturnLineChart() {
 
   const {
     data: {
-      data: { BCRED },
+      data: {
+        [BCRED]: BCRED_data,
+        [Carlyle]: Carlyle_data,
+        [iShares]: iShares_data,
+        [KKR]: KKR_data,
+      },
     },
   } = useQuery<StatisticsChartI>({
     queryKey: ['statistics', 'chart'],
@@ -27,6 +43,13 @@ export default function ReturnLineChart() {
     },
     initialData: DEFAULT_STATISTICS_CHART_DATA,
   });
+
+  const chartDataLength = Math.min(
+    BCRED_data.length,
+    Carlyle_data?.length,
+    iShares_data?.length,
+    KKR_data?.length,
+  );
 
   return (
     <div className="mt-7 bg-[#FFF]">
@@ -115,20 +138,25 @@ export default function ReturnLineChart() {
             {
               display: 'none',
             },
-          '& .MuiAreaElement-series-BCRED': {
+          [`& .MuiAreaElement-series-${BCRED_id}`]: {
             fill: "url('#myGradient1')",
           },
-          '& .MuiAreaElement-series-Product_01': {
+          [`& .MuiAreaElement-series-${Carlyle_id}`]: {
             fill: "url('#myGradient2')",
           },
-          '& .MuiAreaElement-series-Product_02': {
+          [`& .MuiAreaElement-series-${KKR_id}`]: {
             fill: "url('#myGradient3')",
+          },
+          [`& .MuiAreaElement-series-${iShares_id}`]: {
+            fill: "url('#myGradient4')",
           },
         }}
         xAxis={[
           {
             id: 'Years',
-            data: BCRED.map((item) => new Date(item.date)),
+            data: BCRED_data?.slice(0, chartDataLength).map(
+              (item) => new Date(item.date),
+            ),
             scaleType: 'time',
             valueFormatter: (date) => {
               return `${date.getFullYear()}-${date.getMonth() + 1}`;
@@ -143,11 +171,10 @@ export default function ReturnLineChart() {
         ]}
         series={[
           {
-            id: 'BCRED',
-            data: BCRED.map((item) => {
-              return Number(item.value);
+            id: BCRED_id,
+            data: BCRED_data?.slice(0, chartDataLength).map((item) => {
+              return Number(item.rate) / 100;
             }),
-            // stack: 'total',
             area: true,
             showMark: false,
             color: '#2059FF',
@@ -155,22 +182,33 @@ export default function ReturnLineChart() {
           ...(onlyBCRED
             ? []
             : [
-                // {
-                //   id: 'Product_01',
-                //   data: FranceGDPperCapita,
-                //   // stack: 'total',
-                //   area: true,
-                //   showMark: false,
-                //   color: '#E99D65',
-                // },
-                // {
-                //   id: 'Product_02',
-                //   data: UKGDPperCapita,
-                //   // stack: 'total',
-                //   area: true,
-                //   showMark: false,
-                //   color: '#B3E94F',
-                // },
+                {
+                  id: Carlyle_id,
+                  data: Carlyle_data?.slice(0, chartDataLength).map((item) => {
+                    return Number(item.rate) / 100;
+                  }),
+                  area: true,
+                  showMark: false,
+                  color: '#E99D65',
+                },
+                {
+                  id: KKR_id,
+                  data: KKR_data?.slice(0, chartDataLength).map((item) => {
+                    return Number(item.rate) / 100;
+                  }),
+                  area: true,
+                  showMark: false,
+                  color: '#64D5D1',
+                },
+                {
+                  id: iShares_id,
+                  data: iShares_data?.slice(0, chartDataLength).map((item) => {
+                    return Number(item.rate) / 100;
+                  }),
+                  area: true,
+                  showMark: false,
+                  color: '#B3E94F',
+                },
               ]),
         ]}
         margin={{ left: 40, top: 0, right: 40 }}
@@ -207,11 +245,11 @@ export default function ReturnLineChart() {
                           }}
                         />
                         <div className="flex-1 text-base font-semibold text-primary">
-                          {item.id}
+                          {productKeyToName[item.id]}
                         </div>
                         <div className="text-base font-semibold text-primary">
-                          {dataIndex
-                            ? `$${formatBigNumber(
+                          {dataIndex != null
+                            ? `${formatBigNumber(
                                 item.data[dataIndex] as unknown as number,
                               )}`
                             : '-'}
@@ -235,8 +273,12 @@ export default function ReturnLineChart() {
             <stop offset="100%" stopColor="rgba(233, 157, 101, 0.00)" />
           </linearGradient>
           <linearGradient id="myGradient3" gradientTransform="rotate(90)">
-            <stop offset="0%" stopColor="rgba(179, 233, 79, 0.10)" />
-            <stop offset="100%" stopColor="rgba(179, 233, 79, 0.00)" />
+            <stop offset="0%" stopColor="rgba(100, 213, 209, 0.1)" />
+            <stop offset="100%" stopColor="rgba(100, 213, 209, 0)" />
+          </linearGradient>
+          <linearGradient id="myGradient4" gradientTransform="rotate(90)">
+            <stop offset="0%" stopColor="rgba(179, 233, 79, 0.1)" />
+            <stop offset="100%" stopColor="rgba(179, 233, 79, 0)" />
           </linearGradient>
         </defs>
       </LineChart>

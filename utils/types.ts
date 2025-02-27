@@ -21,13 +21,11 @@ export interface StatisticsI {
       shortName: string;
       status: number;
       updatedAt: string;
-      [property: string]: any;
     }[];
     intro: {
       assetAllocation: {
         'Equity/Structured Finance Investments': number;
         'Senior Secured Debt': number;
-        [property: string]: any;
       };
       assetValue: string;
       corporateIssuers: string;
@@ -39,7 +37,6 @@ export interface StatisticsI {
       partners: {
         content: string;
         logo: string;
-        [property: string]: any;
       }[];
       topFiveIndustries: {
         'Commercial Services & Suppliers': number;
@@ -47,13 +44,11 @@ export interface StatisticsI {
         Insurance: number;
         'Professional Services': number;
         Software: number;
-        [property: string]: any;
       };
       /**
        * AUM for bcred
        */
       totalValue: string;
-      [property: string]: any;
     };
     /**
      * total locked amount
@@ -74,7 +69,6 @@ export interface StatisticsI {
       roundId: number;
       startDate: string;
       updatedAt: string;
-      [property: string]: any;
     };
     /**
      * 最近申购期
@@ -91,13 +85,47 @@ export interface StatisticsI {
       roundId: number;
       startDate: string;
       updatedAt: string;
-      [property: string]: any;
     };
-    [property: string]: any;
   };
   message: string;
-  [property: string]: any;
 }
+
+type DataItem = {
+  createdAt: string;
+  /**
+   * 日期
+   */
+  date: string;
+  id: number;
+  productId: number;
+  productName: string;
+  /**
+   * 产品净值
+   */
+  rate: number | number;
+  updatedAt: string;
+  /**
+   * 显示金额
+   */
+  value: string;
+};
+
+export const BCRED = 'BCRED';
+export const Carlyle = 'Carlyle - TAKIX\n';
+export const iShares = 'iShares Core U.S. Aggregate Bond ETF';
+export const KKR = 'KKR - KCOP';
+
+export const BCRED_id = BCRED.replace(/[.\s]/g, '');
+export const Carlyle_id = Carlyle.replace(/[.\s]/g, '');
+export const iShares_id = iShares.replace(/[.\s]/g, '');
+export const KKR_id = KKR.replace(/[.\s]/g, '');
+
+export const productKeyToName = {
+  [BCRED_id]: BCRED,
+  [Carlyle_id]: Carlyle,
+  [iShares_id]: iShares,
+  [KKR_id]: KKR,
+};
 
 export interface StatisticsChartI {
   code: number;
@@ -105,28 +133,10 @@ export interface StatisticsChartI {
     /**
      * 产品名称
      */
-    BCRED: {
-      createdAt: string;
-      /**
-       * 日期
-       */
-      date: string;
-      id: number;
-      productId: number;
-      productName: string;
-      /**
-       * 产品净值
-       */
-      rate: number | number;
-      updatedAt: string;
-      /**
-       * 显示金额
-       */
-      value: string;
-      [property: string]: any;
-    }[];
-    [property: string]: any;
+    [BCRED]: DataItem[];
+    [Carlyle]: DataItem[];
+    [iShares]: DataItem[];
+    [KKR]: DataItem[];
   };
   message: string;
-  [property: string]: any;
 }
