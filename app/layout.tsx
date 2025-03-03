@@ -1,4 +1,9 @@
+import GithubLogo from '@/assets/github.svg';
+import LogoAndText from '@/assets/logo/logo-and-text.svg';
 import SingleChainLogo from '@/assets/logo/single-chain.svg';
+import MediumLogo from '@/assets/medium.svg';
+import TelegramLogo from '@/assets/telegram.svg';
+import XLogo from '@/assets/x.svg';
 import TopNav from '@/components/nav/TopNav';
 import ConnectWalletBtn from '@/components/walletConnect/ConnectWalletBtn';
 import { DESCRIPTION, SINGLE_CHAIN_NAME, TITLE } from '@/constants/config';
@@ -39,31 +44,145 @@ export default async function RootLayout({
         >
           <Suspense>
             <ClientProvider>
-              <div className="flex h-screen overflow-hidden">
-                <div className="flex-1 flex flex-col overflow-hidden">
-                  <div className="flex flex-col">
-                    <header className="flex justify-end items-center px-16 py-6 text-base">
-                      <TopNav />
+              <header className="fixed inset-x-0 top-0 z-10 bg-main flex justify-end items-center px-16 py-6 text-base shadow-sm">
+                <TopNav />
 
-                      <div className="flex items-center gap-2">
-                        <button
-                          className="btn gap-2 bg-paperDarkContrast text-sm h-10 pr-4"
-                          disabled
-                        >
-                          <SingleChainLogo />
-                          <div className="inline-block">
-                            {SINGLE_CHAIN_NAME}
-                          </div>
-                        </button>
-                        <ConnectWalletBtn />
-                      </div>
-                    </header>
-                  </div>
-                  <main className="flex-1 flex flex-col overflow-y-auto">
-                    {children}
-                  </main>
+                <div className="flex items-center gap-2">
+                  <button
+                    className="btn gap-2 bg-paperDarkContrast text-sm h-10 pr-4"
+                    disabled
+                  >
+                    <SingleChainLogo />
+                    <div className="inline-block">{SINGLE_CHAIN_NAME}</div>
+                  </button>
+                  <ConnectWalletBtn />
                 </div>
-              </div>
+              </header>
+              <main className="pt-[88px] flex flex-col">{children}</main>
+              <footer className="grow pt-20 px-10 pb-20 bg-gradient-to-t from-[#F8FAFE] to-[#F8FAFE] bg-[#F9FAFB]">
+                <div className="flex justify-between items-start">
+                  <div className="">
+                    <LogoAndText style={{ width: 156, height: 32 }} />
+                    <div className="mt-4 w-[320px] text-base text-secondary">
+                      Democratize Wall Street investment opportunities for all
+                      investors.
+                    </div>
+                    <div className="mt-7 flex items-center gap-3">
+                      <a
+                        href="https://github.com/paimon-finance"
+                        target="_blank"
+                        className="w-8 h-8 flex items-center justify-center bg-[#0000000A] rounded-full hover:bg-[#000]/10"
+                      >
+                        <GithubLogo />
+                      </a>
+                      <a
+                        href="https://x.com/Paimon_Finance"
+                        target="_blank"
+                        className="w-8 h-8 flex items-center justify-center bg-[#0000000A] rounded-full hover:bg-[#000]/10"
+                      >
+                        <XLogo />
+                      </a>
+                      <a
+                        href="https://t.me/paimon_rwa"
+                        target="_blank"
+                        className="w-8 h-8 flex items-center justify-center bg-[#0000000A] rounded-full hover:bg-[#000]/10"
+                      >
+                        <TelegramLogo />
+                      </a>
+                      <a
+                        href="https://medium.com/@Paimon.Finance"
+                        target="_blank"
+                        className="w-8 h-8 flex items-center justify-center bg-[#0000000A] rounded-full hover:bg-[#000]/10"
+                      >
+                        <MediumLogo />
+                      </a>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-16">
+                    <div className="flex flex-col items-start gap-7">
+                      <div className="text-base font-semibold text-primary">
+                        Products
+                      </div>
+                      <div className="flex flex-col items-start gap-4 max-w-[180px]">
+                        <a
+                          href="/"
+                          className="text-base font-normal text-primary hover:text-secondary"
+                        >
+                          BCRED
+                        </a>
+                        <a
+                          href="/"
+                          className="text-base font-normal text-primary hover:text-secondary"
+                        >
+                          CHSL Car Dealership Floorplan Loans
+                        </a>
+                        <a
+                          href="/"
+                          className="text-base font-normal text-primary hover:text-secondary"
+                        >
+                          Airbus A320 Aircraft Ownership Tokenization
+                        </a>
+                      </div>
+                    </div>
+                    <div className="flex flex-col items-start gap-7">
+                      <div className="text-base font-semibold text-primary">
+                        Partners
+                      </div>
+                      <div className="flex flex-col items-start gap-4">
+                        <a
+                          href="https://www.taurus-fin.com/"
+                          target="_blank"
+                          className="text-base font-normal text-primary hover:text-secondary"
+                        >
+                          Taurus
+                        </a>
+                        <a
+                          href="https://www.coinbase.com/"
+                          target="_blank"
+                          className="text-base font-normal text-primary hover:text-secondary"
+                        >
+                          Coinbase
+                        </a>
+                        <a
+                          href="https://www.bnbchain.org/"
+                          target="_blank"
+                          className="text-base font-normal text-primary hover:text-secondary"
+                        >
+                          BNB Chain
+                        </a>
+                      </div>
+                    </div>
+                    <div className="flex flex-col items-start gap-7">
+                      <div className="text-base font-semibold text-primary">
+                        Company
+                      </div>
+                      <div className="flex flex-col items-start gap-4">
+                        <a
+                          href="/"
+                          className="text-base font-normal text-primary hover:text-secondary"
+                        >
+                          Partnership Request
+                        </a>
+                        <a
+                          href="/"
+                          className="text-base font-normal text-primary hover:text-secondary"
+                        >
+                          Privacy Policy
+                        </a>
+                        <a
+                          href="/"
+                          className="text-base font-normal text-primary hover:text-secondary"
+                        >
+                          Contact us
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="mt-12 text-left text-base text-secondary">
+                  © 2024 Paimon Finance. All rights reserved.
+                </div>
+              </footer>
             </ClientProvider>
           </Suspense>
         </LinguiClientProvider>

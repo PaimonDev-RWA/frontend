@@ -28,7 +28,7 @@ module.exports = {
       },
       colors: {
         paper: '#FFF',
-        border: 'rgba(69, 72, 81, 0.1)',
+        border: 'rgba(0, 0, 0, 0.1)',
         'primary-contrastText': '#FFF',
         paperContrast: '#F6F6F6',
         paperDarkContrast: 'rgba(26, 26, 27, 0.1)',
@@ -39,7 +39,7 @@ module.exports = {
         paper: '#FFF',
         paperContrast: '#F6F6F6',
         paperDarkContrast: '#FFF',
-        border: 'rgba(69, 72, 81, 0.1)',
+        border: 'rgba(0, 0, 0, 0.1)',
         tag: 'rgba(26, 26, 27, 0.04)',
         hover: 'rgba(26, 26, 27, 0.1)',
         backdrop: 'rgba(0, 0, 0, 0.9)',

@@ -3,15 +3,11 @@
 import agiImg from '@/assets/agi.jpeg';
 import BlackstoneLogo from '@/assets/blackstone-logo.svg';
 import deviesImg from '@/assets/devies.jpeg';
-import GithubLogo from '@/assets/github.svg';
-import LogoAndText from '@/assets/logo/logo-and-text.svg';
-import MediumLogo from '@/assets/medium.svg';
 import norstellaImg from '@/assets/norstella.jpeg';
-import TelegramLogo from '@/assets/telegram.svg';
-import XLogo from '@/assets/x.svg';
 import AssetAllocationPieChart from '@/components/AssetAllocationPieChart';
 import { DepositForm } from '@/components/DepositForm';
 import { HowToJoinModal } from '@/components/HowToJoinModal';
+import { DepositNav } from '@/components/nav/DepositNav';
 import { QAList } from '@/components/QAList';
 import ReturnLineChart from '@/components/ReturnLineChart';
 import { Top5BarChart } from '@/components/Top5BarChart';
@@ -90,11 +86,12 @@ export default function Page() {
   });
 
   return (
-    <div className="w-full h-full flex flex-col">
+    <>
       <div
-        className={`bg-[#2059FF] px-16 py-16 flex flex-col items-center justify-center bg-no-repeat bg-bottom bg-contain bg-[url(/images/deposit-title-bc.svg)] bg-[length:1306px_212px]`}
+        className={`bg-[#2059FF] px-16 pt-6 pb-16 flex flex-col items-center justify-center bg-no-repeat bg-bottom bg-contain bg-[url(/images/deposit-title-bc.svg)] bg-[length:1306px_212px]`}
       >
-        <BlackstoneLogo />
+        <DepositNav color="#FFFFFF" />
+        <BlackstoneLogo className="mt-24" />
         <div className="text-white text-[40px] leading-[44px] font-bold pt-10">
           Blackstone Private Credit Fund (BCRED)
         </div>
@@ -269,130 +266,6 @@ export default function Page() {
         </div>
         <QAList />
       </div>
-      <div className="grow pt-20 px-10 pb-20 bg-gradient-to-t from-[#F8FAFE] to-[#F8FAFE] bg-[#F9FAFB]">
-        <div className="flex justify-between items-start">
-          <div className="">
-            <LogoAndText style={{ width: 156, height: 32 }} />
-            <div className="mt-4 w-[320px] text-base text-secondary">
-              Democratize Wall Street investment opportunities for all
-              investors.
-            </div>
-            <div className="mt-7 flex items-center gap-3">
-              <a
-                href="https://github.com/paimon-finance"
-                target="_blank"
-                className="w-8 h-8 flex items-center justify-center bg-[#0000000A] rounded-full hover:bg-[#000]/10"
-              >
-                <GithubLogo />
-              </a>
-              <a
-                href="https://x.com/Paimon_Finance"
-                target="_blank"
-                className="w-8 h-8 flex items-center justify-center bg-[#0000000A] rounded-full hover:bg-[#000]/10"
-              >
-                <XLogo />
-              </a>
-              <a
-                href="https://t.me/paimon_rwa"
-                target="_blank"
-                className="w-8 h-8 flex items-center justify-center bg-[#0000000A] rounded-full hover:bg-[#000]/10"
-              >
-                <TelegramLogo />
-              </a>
-              <a
-                href="https://medium.com/@Paimon.Finance"
-                target="_blank"
-                className="w-8 h-8 flex items-center justify-center bg-[#0000000A] rounded-full hover:bg-[#000]/10"
-              >
-                <MediumLogo />
-              </a>
-            </div>
-          </div>
-          <div className="flex items-start gap-16">
-            <div className="flex flex-col items-start gap-7">
-              <div className="text-base font-semibold text-primary">
-                Products
-              </div>
-              <div className="flex flex-col items-start gap-4 max-w-[180px]">
-                <a
-                  href="/"
-                  className="text-base font-normal text-primary hover:text-secondary"
-                >
-                  BCRED
-                </a>
-                <a
-                  href="/"
-                  className="text-base font-normal text-primary hover:text-secondary"
-                >
-                  CHSL Car Dealership Floorplan Loans
-                </a>
-                <a
-                  href="/"
-                  className="text-base font-normal text-primary hover:text-secondary"
-                >
-                  Airbus A320 Aircraft Ownership Tokenization
-                </a>
-              </div>
-            </div>
-            <div className="flex flex-col items-start gap-7">
-              <div className="text-base font-semibold text-primary">
-                Partners
-              </div>
-              <div className="flex flex-col items-start gap-4">
-                <a
-                  href="https://www.taurus-fin.com/"
-                  target="_blank"
-                  className="text-base font-normal text-primary hover:text-secondary"
-                >
-                  Taurus
-                </a>
-                <a
-                  href="https://www.coinbase.com/"
-                  target="_blank"
-                  className="text-base font-normal text-primary hover:text-secondary"
-                >
-                  Coinbase
-                </a>
-                <a
-                  href="https://www.bnbchain.org/"
-                  target="_blank"
-                  className="text-base font-normal text-primary hover:text-secondary"
-                >
-                  BNB Chain
-                </a>
-              </div>
-            </div>
-            <div className="flex flex-col items-start gap-7">
-              <div className="text-base font-semibold text-primary">
-                Company
-              </div>
-              <div className="flex flex-col items-start gap-4">
-                <a
-                  href="/"
-                  className="text-base font-normal text-primary hover:text-secondary"
-                >
-                  Partnership Request
-                </a>
-                <a
-                  href="/"
-                  className="text-base font-normal text-primary hover:text-secondary"
-                >
-                  Privacy Policy
-                </a>
-                <a
-                  href="/"
-                  className="text-base font-normal text-primary hover:text-secondary"
-                >
-                  Contact us
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="mt-12 text-left text-base text-secondary">
-          © 2024 Paimon Finance. All rights reserved.
-        </div>
-      </div>
 
       <HowToJoinModal
         subscriptionStartDate={subscription.startDate}
@@ -400,6 +273,6 @@ export default function Page() {
         open={depositDialogOpen}
         onClose={() => setDepositDialogOpen(false)}
       />
-    </div>
+    </>
   );
 }

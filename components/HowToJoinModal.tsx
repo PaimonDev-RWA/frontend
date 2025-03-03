@@ -53,7 +53,7 @@ export const HowToJoinModal = (props: HowToJoinModalProps) => {
     >
       <div className="flex justify-between items-center bg-main">
         <div className="ml-5 text-xl font-medium">How to join</div>
-        <button className="btn bg-[#1539A3] h-12 w-12" onClick={props.onClose}>
+        <button className="btn bg-[#2059FF] h-12 w-12" onClick={props.onClose}>
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="26"
