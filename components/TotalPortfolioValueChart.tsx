@@ -5,11 +5,7 @@ import { formatBigNumber } from '@/utils/utils';
 import { LineChart } from '@mui/x-charts/LineChart';
 import { useQuery } from '@tanstack/react-query';
 
-export interface TotalPortfolioValueChartProps {}
-
-export const TotalPortfolioValueChart = (
-  props: TotalPortfolioValueChartProps,
-) => {
+export const TotalPortfolioValueChart = () => {
   const {
     data: {
       data: { [BCRED]: BCRED_data },
