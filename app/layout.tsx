@@ -35,6 +35,7 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <head>
+        <meta name="referrer" content="strict-origin-when-cross-origin"></meta>
         <link rel="icon" href="/favicon.svg" type="image/svg+xml"></link>
         <link rel="manifest" href="/manifest.json"></link>
 

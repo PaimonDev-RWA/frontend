@@ -46,7 +46,7 @@ msgid "Claim Rewards"
 msgstr "Claim Rewards"
 
 #: components/reward/index.tsx:92
-#: components/walletConnect/ConnectWalletBtn.tsx:67
+#: components/walletConnect/ConnectWalletBtn.tsx:157
 msgid "Connect a wallet"
 msgstr "Connect a wallet"
 
@@ -128,7 +128,7 @@ msgstr "On-chain transaction records"
 msgid "Pending"
 msgstr "Pending"
 
-#: components/walletConnect/ConnectWalletBtn.tsx:45
+#: components/walletConnect/ConnectWalletBtn.tsx:46
 msgid "pending..."
 msgstr "pending..."
 
