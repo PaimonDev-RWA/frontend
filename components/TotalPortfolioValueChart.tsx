@@ -34,7 +34,7 @@ export const TotalPortfolioValueChart = () => {
       return [];
     }
     return Object.entries(BCRED_data)
-      .map(([key, value]) => value)
+      .map(([, value]) => value)
       .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
   }, [BCRED_data]);
 
