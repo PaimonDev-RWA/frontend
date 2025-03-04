@@ -123,7 +123,7 @@ const ComingSoon: FC = () => {
           <br />
           Tokenization
         </div>
-        <div className="text-[40px] leading-[44px] font-normal">
+        <div className="text-[40px] leading-[44px] font-normal text-end">
           Fractionalized
           <br />
           Aviation Investment
@@ -193,7 +193,7 @@ const ComingSoon: FC = () => {
         </div>
       </div>
       <div className="bg-[#2059FF] min-h-[740px] flex flex-row gap-20 items-stretch">
-        <div className="flex-1 flex flex-col items-start bg-no-repeat bg-left-bottom bg-[url(/images/aircraft-foreground.png)] bg-[length:680px_638px]">
+        <div className="flex-1 flex flex-col items-start bg-no-repeat bg-left-bottom bg-[url(/images/aircraft-foreground.svg)] bg-[length:680px_638px]">
           <div className="pt-10 pl-16 text-4xl text-white font-semibold">
             Commercial Aircraft Asset
             <br />
@@ -208,7 +208,7 @@ const ComingSoon: FC = () => {
                 <div
                   key={menu.key}
                   className={clsx(
-                    'flex flex-col gap-2 text-xl cursor-pointer',
+                    'flex flex-col gap-2 text-xl cursor-pointer hover:opacity-100',
                     isActive
                       ? 'opacity-100 font-bold'
                       : 'opacity-50 font-normal',

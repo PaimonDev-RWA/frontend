@@ -33,11 +33,11 @@ export const AircraftSubscribeModal = (props: AircraftSubscribeModalProps) => {
           on factors such as investment size, and may be subject to redemption
           restrictions.
         </div>
-        <button className="mt-6 btn primary w-full h-[52px]">
+        {/* <button className="mt-6 btn primary w-full h-[52px]">
           <div className="inline-block text-lg font-medium leading-[20px]">
             Button Text
           </div>
-        </button>
+        </button> */}
       </div>
     </Dialog>
   );

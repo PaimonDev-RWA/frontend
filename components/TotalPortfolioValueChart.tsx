@@ -45,7 +45,7 @@ export const TotalPortfolioValueChart = () => {
   }
 
   return (
-    <div className="py-5 flex flex-col gap-3 items-stretch">
+    <div className="py-5 flex flex-col gap-[30px] items-stretch">
       <div className="px-5 flex items-center justify-between">
         <div className="flex flex-col items-start gap-[2px]">
           <div className="flex items-center gap-2 text-base font-medium text-secondary">
@@ -81,10 +81,9 @@ export const TotalPortfolioValueChart = () => {
       </div>
       <LineChart
         sx={{
-          '& .MuiChartsAxis-tick, & .MuiChartsAxis-line, & .MuiChartsAxis-directionY':
-            {
-              display: 'none',
-            },
+          '& .MuiChartsAxis-tick, & .MuiChartsAxis-line': {
+            display: 'none',
+          },
           [`& .MuiAreaElement-series-${BCRED_id}`]: {
             fill: "url('#myGradient1')",
           },
@@ -95,31 +94,38 @@ export const TotalPortfolioValueChart = () => {
             data: chartData
               .slice(0, chartDataLength)
               .map((item) => new Date(item.date)),
+            min: new Date(chartData[0].date),
+            max: new Date(chartData[chartData.length - 1].date),
             scaleType: 'time',
             valueFormatter: (date) => {
               return `${date.getFullYear()}-${date.getMonth() + 1}`;
             },
             tickLabelStyle: {
-              marginLeft: 12,
               fontSize: 12,
               fill: '#00000080',
               fontWeight: 500,
             },
+            tickLabelInterval: (_, index) => {
+              return index % 2 === 0;
+            },
           },
         ]}
+        leftAxis={{
+          disableLine: true,
+        }}
         series={[
           {
             id: BCRED_id,
             data: chartData.slice(0, chartDataLength).map((item) => {
-              return Number(item.rate) / 100;
+              return Number(item.rate) / 100 - 1;
             }),
             area: true,
             showMark: false,
             color: '#2059FF',
           },
         ]}
-        margin={{ left: 40, top: 0, right: 40 }}
-        height={120}
+        margin={{ left: 20, top: 0, right: 20 }}
+        height={135}
         slots={{
           axisContent: (props) => {
             const { axisData, dataIndex, series } = props;
@@ -140,7 +146,7 @@ export const TotalPortfolioValueChart = () => {
                       >
                         {dataIndex != null
                           ? `${formatBigNumber(
-                              item.data[dataIndex] as unknown as number,
+                              (item.data[dataIndex] as unknown as number) + 1,
                             )}`
                           : '-'}
                       </div>
@@ -149,6 +155,11 @@ export const TotalPortfolioValueChart = () => {
                 </div>
               </div>
             );
+          },
+        }}
+        slotProps={{
+          legend: {
+            hidden: true,
           },
         }}
       >

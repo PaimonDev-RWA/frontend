@@ -188,7 +188,7 @@ export default async function RootLayout({
                   </div>
                 </div>
                 <div className="mt-12 text-left text-base text-secondary">
-                  © 2024 Paimon Finance. All rights reserved.
+                  © 2025 Paimon Finance. All rights reserved.
                 </div>
               </footer>
             </ClientProvider>
