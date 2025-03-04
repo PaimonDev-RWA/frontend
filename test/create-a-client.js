@@ -1,0 +1,23 @@
+import { ComplyCube } from '@complycube/api';
+
+const complycube = new ComplyCube({
+  apiKey:
+    'test_U3hoaUNSeUJrSmRnRlBmRWQ6MTMyMzU3M2EwZWZkM2QyZjM3MjQ4ZWM2M2U1M2QxOTdjNmMxMGNhZDk4NmRkMzA0NGFjZjlkNmM5ZDg1Y2Q3OQ==',
+});
+
+const client = await complycube.client.create({
+  type: 'person',
+  email: 'john.doe@example.com',
+  personDetails: {
+    firstName: 'John',
+    lastName: 'Doe',
+    dob: '1990-01-01',
+  },
+});
+
+const token = await complycube.token.generate(client.id, {
+  referrer: '*://*/*',
+});
+
+// eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwYXlsb2FkIjoiWlRnd1lXVmlZamMzT0RCak9EUm1aalJtT0dKaVltTTRPR05sTlRReE9HVXdOR0UwTnpVeU1tTXpNakpqTldZd1pUVTFZakE1WldNek56UTRZemswTVRGa01XVmhZVGs1TlRRNFptWTFOR1JtTW1aalpqSmtZMlEyWVdJek1EQTJZalJtTXpGaU9XRTFPVGczWlRjelpqSTBPR05rT0RZek1qa3pOelF4TkRsbFl6TTBaRE14WWpCbE1tWmxOemN4Tm1ReVlXWXdPV0ZtWmpaa09HSmxaR0V5TmpNME5qSTVaV0UyTkRCaFpqTTVaVEExTkdFd05UZzJaall3T0RRek9EWm1NalkwWVRkbU9XUTROVGcyTkdVd09URXlNR1JtTm1WaFlXVmpOVE16TVdOaFpUWTFOVFpqWmpBeE5HUXhaamsyTmpoaVltSXpZV1l3TmpnM053PT0iLCJ1cmxzIjp7ImFwaSI6Imh0dHBzOi8vYXBpLmNvbXBseWN1YmUuY29tIiwic3luYyI6IndzczovL3hkcy5jb21wbHljdWJlLmNvbSIsImNyb3NzRGV2aWNlIjoiaHR0cHM6Ly94ZC5jb21wbHljdWJlLmNvbSJ9LCJvcHRpb25zIjp7ImhpZGVDb21wbHlDdWJlTG9nbyI6ZmFsc2UsImVuYWJsZUN1c3RvbUxvZ28iOnRydWUsImVuYWJsZVRleHRCcmFuZCI6dHJ1ZSwiZW5hYmxlQ3VzdG9tQ2FsbGJhY2tzIjp0cnVlLCJlbmFibGVOZmMiOmZhbHNlLCJpZGVudGl0eUNoZWNrTGl2ZW5lc3NBdHRlbXB0cyI6NSwiZG9jdW1lbnRJbmZsaWdodFRlc3RBdHRlbXB0cyI6MiwibmZjUmVhZEF0dGVtcHRzIjo1LCJlbmFibGVBZGRyZXNzQXV0b2NvbXBsZXRlIjp0cnVlLCJlbmFibGVXaGl0ZUxhYmVsaW5nIjpmYWxzZX0sImlhdCI6MTc0MTA3NTkwNiwiZXhwIjoxNzQxMDc5NTA2fQ.pY4_Sa0Z8y6CJR-9HoJqzWchfgCpa0M68Gb-Tsiu3io
+console.log(token);

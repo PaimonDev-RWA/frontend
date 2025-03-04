@@ -16,6 +16,7 @@ import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { getI18nInstance } from '../providers/i18n/appRouterI18n';
 import './globals.css';
+import Script from 'next/script';
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -36,6 +37,13 @@ export default async function RootLayout({
       <head>
         <link rel="icon" href="/favicon.svg" type="image/svg+xml"></link>
         <link rel="manifest" href="/manifest.json"></link>
+
+        {/* <script src="https://assets.complycube.com/web-sdk/v1/complycube.min.js"></script> */}
+        <Script src="https://assets.complycube.com/web-sdk/v1/complycube.min.js"></Script>
+        <link
+          rel="stylesheet"
+          href="https://assets.complycube.com/web-sdk/v1/style.css"
+        />
       </head>
       <body className={clsx(archivoFont.className, 'bg-main')}>
         <LinguiClientProvider
@@ -186,6 +194,8 @@ export default async function RootLayout({
             </ClientProvider>
           </Suspense>
         </LinguiClientProvider>
+
+        <div id="complycube-mount"></div>
       </body>
     </html>
   );
