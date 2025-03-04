@@ -90,6 +90,33 @@ export interface StatisticsI {
   message: string;
 }
 
+export interface StatisticsTotalPortfolioI {
+  code: number;
+  data: {
+    totalValue: string;
+    chart: {
+      /**
+       * 产品名称
+       */
+      BCRED: Record<
+        string,
+        {
+          rwaBalance: number | string;
+          usdcBalance?: string;
+          date: string;
+          rate: number;
+          value: string;
+          type: number;
+        }
+      >;
+    };
+    productFinnalValue: {
+      BCRED: string;
+    };
+  };
+  message: string;
+}
+
 type DataItem = {
   createdAt: string;
   /**

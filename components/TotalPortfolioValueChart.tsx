@@ -1,19 +1,23 @@
-import { DEFAULT_STATISTICS_CHART_DATA } from '@/constants/defaultData';
-import { STATISTICS_CHART_URL } from '@/constants/url';
-import { BCRED, BCRED_id, StatisticsChartI } from '@/utils/types';
+import { DEFAULT_STATISTICS_TOTAL_PORTFOLIO_DATA } from '@/constants/defaultData';
+import { STATISTICS_TOTAL_PORTFOLIO_URL } from '@/constants/url';
+import { BCRED, BCRED_id, StatisticsTotalPortfolioI } from '@/utils/types';
 import { formatBigNumber } from '@/utils/utils';
 import { LineChart } from '@mui/x-charts/LineChart';
 import { useQuery } from '@tanstack/react-query';
+import { useMemo } from 'react';
 
 export const TotalPortfolioValueChart = () => {
   const {
     data: {
-      data: { [BCRED]: BCRED_data },
+      data: {
+        totalValue,
+        chart: { [BCRED]: BCRED_data },
+      },
     },
-  } = useQuery<StatisticsChartI>({
-    queryKey: ['statistics', 'chart'],
+  } = useQuery<StatisticsTotalPortfolioI>({
+    queryKey: ['statistics', 'total-portfolio'],
     queryFn: async () => {
-      const response = await fetch(STATISTICS_CHART_URL, {
+      const response = await fetch(STATISTICS_TOTAL_PORTFOLIO_URL, {
         method: 'GET',
         redirect: 'follow',
       });
@@ -22,18 +26,23 @@ export const TotalPortfolioValueChart = () => {
       }
       return response.json();
     },
-    initialData: DEFAULT_STATISTICS_CHART_DATA,
+    initialData: DEFAULT_STATISTICS_TOTAL_PORTFOLIO_DATA,
   });
 
-  const chartDataLength = Math.min(BCRED_data.length);
+  const chartData = useMemo(() => {
+    if (!BCRED_data) {
+      return [];
+    }
+    return Object.entries(BCRED_data)
+      .map(([key, value]) => value)
+      .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+  }, [BCRED_data]);
 
-  // if (!BCRED_data || !BCRED_data.length) {
-  //   return null;
-  // }
+  const chartDataLength = Math.min(chartData.length);
 
-  // if (BCRED_data && BCRED_data.length) {
-  //   return null;
-  // }
+  if (!chartData.length) {
+    return null;
+  }
 
   return (
     <div className="py-5 flex flex-col gap-3 items-stretch">
@@ -54,11 +63,20 @@ export const TotalPortfolioValueChart = () => {
               />
             </svg>
           </div>
-          <div className="text-4xl font-semibold text-primary">3.44M USDC</div>
+          <div className="text-4xl font-semibold text-primary">
+            {formatBigNumber(Number(totalValue))}&nbsp;USDC
+          </div>
         </div>
         <div className="flex flex-col items-end gap-1">
-          <div className="text-xl font-medium text-[#3CA26F]">+2,000 ( 2%)</div>
-          <div className="text-base font-medium text-secondary">21/02/2025</div>
+          <div className="text-xl font-medium text-[#3CA26F]">
+            +{formatBigNumber(Number(chartData[chartData.length - 1].value))}
+            &nbsp;(&nbsp;
+            {formatBigNumber(Number(chartData[chartData.length - 1].rate))}
+            %&nbsp;)
+          </div>
+          <div className="text-base font-medium text-secondary">
+            {chartData[chartData.length - 1].date}
+          </div>
         </div>
       </div>
       <LineChart
@@ -74,9 +92,9 @@ export const TotalPortfolioValueChart = () => {
         xAxis={[
           {
             id: 'Years',
-            data: BCRED_data?.slice(0, chartDataLength).map(
-              (item) => new Date(item.date),
-            ),
+            data: chartData
+              .slice(0, chartDataLength)
+              .map((item) => new Date(item.date)),
             scaleType: 'time',
             valueFormatter: (date) => {
               return `${date.getFullYear()}-${date.getMonth() + 1}`;
@@ -92,7 +110,7 @@ export const TotalPortfolioValueChart = () => {
         series={[
           {
             id: BCRED_id,
-            data: BCRED_data?.slice(0, chartDataLength).map((item) => {
+            data: chartData.slice(0, chartDataLength).map((item) => {
               return Number(item.rate) / 100;
             }),
             area: true,
