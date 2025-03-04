@@ -55,7 +55,7 @@ let complycube = {};
 function startVerification() {
   complycube = ComplyCube.mount({
     token:
-      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwYXlsb2FkIjoiWlRnd1lXVmlZamMzT0RCak9EUm1aalJtT0dKaVltTTRPR05sTlRReE9HVXdOR0UwTnpVeU1tTXpNakpqTldZd1pUVTFZakE1WldNek56UTRZemswTVdVMk5USmhPRFprTVRZM01UTTJObVk1WXpoak0yRXdNVFpqTm1Zd056TmxNVFU1TVRSa01HTTVOREUzWkRNNE16RmlaVGhrTTJVelkySTRObVpqWkdJNE5qZzBOek15TW1KaE9EVTBNekJtWldRM05qQmhOR1F5WVRrNFptVmpPVE13WkRWbE1XUTVNMk5qTmpOaU4yRXpZV05sWkRjMk5HWXhaakE0WkdSak16QmhOV1ppTURjNU5qazVOV0ZqT0RObU5tVTNNVGN6TURrNFl6QXpZbVJpTldVd05tTTNPV0UxT0RjeU5qazFPVEF6TmpFM09XWXdZemRqT0RneE5EQTJZVE0yTURNeVpUZGxZVGd5TlRNek0ySmpZVFpoT1RWbU16TXdNbVU1IiwidXJscyI6eyJhcGkiOiJodHRwczovL2FwaS5jb21wbHljdWJlLmNvbSIsInN5bmMiOiJ3c3M6Ly94ZHMuY29tcGx5Y3ViZS5jb20iLCJjcm9zc0RldmljZSI6Imh0dHBzOi8veGQuY29tcGx5Y3ViZS5jb20ifSwib3B0aW9ucyI6eyJoaWRlQ29tcGx5Q3ViZUxvZ28iOmZhbHNlLCJlbmFibGVDdXN0b21Mb2dvIjp0cnVlLCJlbmFibGVUZXh0QnJhbmQiOnRydWUsImVuYWJsZUN1c3RvbUNhbGxiYWNrcyI6dHJ1ZSwiZW5hYmxlTmZjIjpmYWxzZSwiaWRlbnRpdHlDaGVja0xpdmVuZXNzQXR0ZW1wdHMiOjUsImRvY3VtZW50SW5mbGlnaHRUZXN0QXR0ZW1wdHMiOjIsIm5mY1JlYWRBdHRlbXB0cyI6NSwiZW5hYmxlQWRkcmVzc0F1dG9jb21wbGV0ZSI6dHJ1ZSwiZW5hYmxlV2hpdGVMYWJlbGluZyI6ZmFsc2V9LCJpYXQiOjE3NDEwODY1ODksImV4cCI6MTc0MTA5MDE4OX0.7w681SHtlHwWrcFIPJnZS1WoN3ruU4s8AazzCkulRdY',
+      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwYXlsb2FkIjoiWlRnd1lXVmlZamMzT0RCak9EUm1aalJtT0dKaVltTTRPR05sTlRReE9HVXdOR0UwTnpVeU1tTXpNakpqTldZd1pUVTFZakE1WldNek56UTRZemswTVdNNU9XTXdNRGxoWmpKaFltSmxNalppTkRBeVl6SXhOR0l4TVRWak9UWTRZVGcxWTJFd1pqTTNaRGt5WXpBeE1XWmhaVFUzTURabE1tSm1Nak0xTW1VNFpUVXpPR1l6TldVNFl6Tm1OekV6T0RRNFltWmxOR015TldVM05XWTJOVGxrWXpaak5UY3daRGhtWldWallXTXpNak5rTkdJMU5qSTNOV1U1TW1aaU1tVmxPR0k1WW1abE5UTTFabVZpT1dVMU9EVXpOR1JsWmpRMU4yUTBaR0V4TlRZM09EQXdZVEV4WVRReFpXWmtabUZtWmpRelkyRTRNR1UwTVdRMlptTmpZMkkwWTJGall6RTBObUZqTkRjek1HRm1OVGcyT1RaaU5HTm1ZelJqWWpVMU1UVmhaVEE0T0RRMU1tRTFOamcwT1dGbU9HWm1NVGMyT1dZd1lUaz0iLCJ1cmxzIjp7ImFwaSI6Imh0dHBzOi8vYXBpLmNvbXBseWN1YmUuY29tIiwic3luYyI6IndzczovL3hkcy5jb21wbHljdWJlLmNvbSIsImNyb3NzRGV2aWNlIjoiaHR0cHM6Ly94ZC5jb21wbHljdWJlLmNvbSJ9LCJvcHRpb25zIjp7ImhpZGVDb21wbHlDdWJlTG9nbyI6ZmFsc2UsImVuYWJsZUN1c3RvbUxvZ28iOnRydWUsImVuYWJsZVRleHRCcmFuZCI6dHJ1ZSwiZW5hYmxlQ3VzdG9tQ2FsbGJhY2tzIjp0cnVlLCJlbmFibGVOZmMiOmZhbHNlLCJpZGVudGl0eUNoZWNrTGl2ZW5lc3NBdHRlbXB0cyI6NSwiZG9jdW1lbnRJbmZsaWdodFRlc3RBdHRlbXB0cyI6MiwibmZjUmVhZEF0dGVtcHRzIjo1LCJlbmFibGVBZGRyZXNzQXV0b2NvbXBsZXRlIjp0cnVlLCJlbmFibGVXaGl0ZUxhYmVsaW5nIjpmYWxzZX0sImlhdCI6MTc0MTA4Njg1MCwiZXhwIjoxNzQxMDkwNDUwfQ.0MdX8Mwd9ZuHgZ0uusajxh8jhex_4H0XWHZ4_s7cc8c',
     containerId: 'complycube-mount',
     stages: [
       {
@@ -70,26 +70,26 @@ function startVerification() {
         },
       },
       'userConsentCapture',
-      // {
-      //   name: 'documentCapture',
-      //   options: {
-      //     crossDeviceOnly: true,
-      //     documentTypes: {
-      //       passport: true,
-      //       driving_license: false,
-      //       national_identity_card: true,
-      //       residence_permit: {
-      //         country: 'GB',
-      //       },
-      //     },
-      //   },
-      // },
-      // {
-      //   name: 'faceCapture',
-      //   options: {
-      //     mode: 'video',
-      //   },
-      // },
+      {
+        name: 'documentCapture',
+        options: {
+          crossDeviceOnly: true,
+          documentTypes: {
+            passport: true,
+            driving_license: false,
+            national_identity_card: true,
+            residence_permit: {
+              country: 'GB',
+            },
+          },
+        },
+      },
+      {
+        name: 'faceCapture',
+        options: {
+          mode: 'video',
+        },
+      },
       {
         name: 'poaCapture',
         options: {
