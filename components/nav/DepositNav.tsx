@@ -28,7 +28,7 @@ export const DepositNav = ({ color }: DepositNavProps) => {
             key={menu.href}
             href={menu.href}
             className={clsx(
-              'flex flex-col gap-2 text-xl',
+              'flex flex-col gap-2 text-xl hover:opacity-100',
               isActive ? 'opacity-100 font-bold' : 'opacity-50 font-normal',
             )}
             style={{
