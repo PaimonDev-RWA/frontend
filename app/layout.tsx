@@ -1,22 +1,27 @@
 import GithubLogo from '@/assets/github.svg';
 import LogoAndText from '@/assets/logo/logo-and-text.svg';
-import SingleChainLogo from '@/assets/logo/single-chain.svg';
 import MediumLogo from '@/assets/medium.svg';
 import TelegramLogo from '@/assets/telegram.svg';
 import XLogo from '@/assets/x.svg';
 import TopNav from '@/components/nav/TopNav';
 import ConnectWalletBtn from '@/components/walletConnect/ConnectWalletBtn';
-import { DESCRIPTION, SINGLE_CHAIN_NAME, TITLE } from '@/constants/config';
+import {
+  ChainConfig,
+  DESCRIPTION,
+  SINGLE_CHAIN_NAME,
+  TITLE,
+} from '@/constants/config';
 import ClientProvider from '@/providers/ClientProvider';
 import { LinguiClientProvider } from '@/providers/i18n/LinguiClientProvider';
 import { archivoFont } from '@/utils/fonts';
 import { setI18n } from '@lingui/react/server';
 import clsx from 'clsx';
 import type { Metadata } from 'next';
+import Image from 'next/image';
+import Script from 'next/script';
 import { Suspense } from 'react';
 import { getI18nInstance } from '../providers/i18n/appRouterI18n';
 import './globals.css';
-import Script from 'next/script';
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -61,7 +66,12 @@ export default async function RootLayout({
                     className="btn gap-2 bg-paperDarkContrast text-sm h-10 pr-4"
                     disabled
                   >
-                    <SingleChainLogo />
+                    <Image
+                      src={ChainConfig.logo}
+                      alt={ChainConfig.name}
+                      width={26}
+                      height={26}
+                    />
                     <div className="inline-block">{SINGLE_CHAIN_NAME}</div>
                   </button>
                   <ConnectWalletBtn />

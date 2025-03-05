@@ -1,0 +1,115 @@
+// SPDX-License-Identifier: MIT
+pragma solidity 0.8.25;
+
+import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
+
+contract Subscription is Ownable {
+    error StartTimeMustBeLaterThanCurrentTime();
+    error StartTimeMustBeLessThanEndTime();
+    error SubscriptionAlreadyStarted();
+    error TotalCapMustBeGreaterThanZero();
+    error UserCapMustBeGreaterThanZero();
+    error UserCapExceedsTotalCap();
+    error RateMustBeGreaterThanZero();
+    error OnlyManagerCanUpdateBalance();
+    error TotalCapExceeded();
+    error UserCapExceeded();
+
+    address public manager;
+    uint256 public startTime;
+    uint256 public endTime;
+    uint256 public totalCap;
+    uint256 public userCap;
+    uint256 public totalBalance;
+    uint256 public rate; // 18 decimals; 1e18 = 100%; rate = RWA value / USDC value
+    uint256 public reserveClaimTime;
+    bool public claimable;
+    mapping(address => uint256) public userUSDCBalance;
+
+    event SubscriptionTimeUpdated(uint256 newStartTime, uint256 newEndTime);
+    event CapsUpdated(uint256 newTotalCap, uint256 newUserCap);
+    event ExchangeRateSet(uint256 rate);
+    event ClaimableSet(bool status);
+    event UserUSDCBalanceUpdated(address user, uint256 amount);
+
+    constructor(uint256 _startTime, uint256 _endTime, uint256 _totalCap, uint256 _userCap, address _owner, address _manager) Ownable(_owner) {
+        if (block.timestamp >= _startTime) revert StartTimeMustBeLaterThanCurrentTime();
+        if (_startTime >= _endTime) revert StartTimeMustBeLessThanEndTime();
+        startTime = _startTime;
+        endTime = _endTime;
+        reserveClaimTime = _endTime + 365 days;
+        totalCap = _totalCap;
+        userCap = _userCap;
+        manager = _manager;
+    }
+
+    function setSubscriptionTime(uint256 _startTime, uint256 _endTime) external onlyOwner {
+        if (block.timestamp >= startTime) revert SubscriptionAlreadyStarted();
+        if (_startTime >= _endTime) revert StartTimeMustBeLessThanEndTime();
+        startTime = _startTime;
+        endTime = _endTime;
+        reserveClaimTime = _endTime + 365 days;
+        emit SubscriptionTimeUpdated(_startTime, _endTime);
+    }
+
+    function setCaps(uint256 _totalCap, uint256 _userCap) external onlyOwner {
+        if (_totalCap == 0) revert TotalCapMustBeGreaterThanZero();
+        if (_userCap == 0) revert UserCapMustBeGreaterThanZero();
+        if (_userCap > _totalCap) revert UserCapExceedsTotalCap();
+        if (block.timestamp >= startTime) revert SubscriptionAlreadyStarted();
+        totalCap = _totalCap;
+        userCap = _userCap;
+        emit CapsUpdated(_totalCap, _userCap);
+    }
+
+    function setExchangeRate(uint256 _rate) external onlyOwner {
+        if (_rate == 0) revert RateMustBeGreaterThanZero();
+        rate = _rate;
+        emit ExchangeRateSet(_rate);
+    }
+
+    function setClaimable(bool _claimable) external onlyOwner {
+        claimable = _claimable;
+        emit ClaimableSet(_claimable);
+    }
+
+    function addUserUSDCBalance(address user, uint256 amount) external {
+        if (msg.sender != manager) revert OnlyManagerCanUpdateBalance();
+        if (totalBalance + amount > totalCap) revert TotalCapExceeded();
+        if (userUSDCBalance[user] + amount > userCap) revert UserCapExceeded();
+        userUSDCBalance[user] = userUSDCBalance[user] + amount;
+        totalBalance = totalBalance + amount;
+        emit UserUSDCBalanceUpdated(user, userUSDCBalance[user]);
+    }
+
+    // Due to Blackstone's policy, "Shares not held for one year will be repurchased at 98% of NAV"
+    // In the first year, only 98% of RWAToken can be claimed.
+    function claim(address user) external {
+        if (msg.sender != manager) revert OnlyManagerCanUpdateBalance();
+        uint256 userBalance = userUSDCBalance[user];
+        uint256 claimableBalance = userBalance * 98 / 100;
+        if (totalBalance < claimableBalance) {
+            totalBalance = 0;
+        } else {
+            totalBalance = totalBalance - claimableBalance;
+        }
+        uint256 newBalance = userUSDCBalance[user] - claimableBalance;
+        userUSDCBalance[user] = newBalance;
+        emit UserUSDCBalanceUpdated(user, newBalance);
+    }
+
+    function resetUserUSDCBalance(address user) external {
+        if (msg.sender != manager) revert OnlyManagerCanUpdateBalance();
+        if (totalBalance < userUSDCBalance[user]) {
+            totalBalance = 0;
+        } else {
+            totalBalance = totalBalance - userUSDCBalance[user];
+        }
+        userUSDCBalance[user] = 0;
+        emit UserUSDCBalanceUpdated(user, 0);
+    }
+
+    function isActive() public view returns (bool) {
+        return block.timestamp >= startTime && block.timestamp <= endTime;
+    }
+}

@@ -178,7 +178,7 @@ function AccountCardInfo({
   allFiatPriceBalanceLoading: boolean;
 }) {
   const operateCardClassName =
-    'flex-1 flex flex-col gap-3 px-5 py-3 text-sm bg-paperDarkContrast rounded-xl hover:bg-primary';
+    'flex-1 flex flex-col gap-3 px-5 py-3 text-sm bg-paperDarkContrast rounded-xl hover:bg-main';
   return (
     <AccountCardInfoBg>
       <div className="text-sm text-secondary font-semibold">

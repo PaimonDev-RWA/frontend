@@ -7,10 +7,10 @@ const complycube = new ComplyCube({
 
 const client = await complycube.client.create({
   type: 'person',
-  email: 'john.doe@example.com',
+  email: 'test1@example.com',
   personDetails: {
-    firstName: 'John',
-    lastName: 'Doe',
+    firstName: 'Test',
+    lastName: 'User',
     dob: '1990-01-01',
   },
 });

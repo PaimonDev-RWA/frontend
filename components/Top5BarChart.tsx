@@ -12,7 +12,6 @@ export const Top5BarChart = ({ data }: Top5BarChartProps) => {
   const barData = Object.entries(data).map(([key, value]) => ({
     value: value,
     label: key,
-    color: '#1539A3',
   }));
 
   return (
@@ -24,7 +23,7 @@ export const Top5BarChart = ({ data }: Top5BarChartProps) => {
               {d.label}
             </div>
             <div
-              className={`h-[30px] bg-[${d.color}]`}
+              className={`h-[30px] bg-[#1539A3]`}
               style={{ width: `${(d.value / maxValue) * maxWidth}px` }}
             />
             <div className="flex-1 text-lg font-semibold text-primary text-left">
