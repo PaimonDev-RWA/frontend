@@ -4,9 +4,9 @@ import { useSubmissionExecute } from '@/submission/useSubmissionExecute';
 import { formatDate } from '@/utils/time';
 import { StatisticsI } from '@/utils/types';
 import {
+  encodeRWAManagerRedeem,
   encodeRWAManagerSubscribe,
   fetchERC20HelperIsERC20,
-  getFetchERC20HelperIsERC20QueryOptions,
 } from '@dodoex/dodo-contract-request';
 import { useWalletStore } from '@dodoex/wallet-web3';
 import { formatTokenAmountNumber } from '@dodoex/widgets';
@@ -126,22 +126,22 @@ export const DepositOrWithdrawForm = ({
     queryKey: [
       'contract-request',
       'fetchERC20HelperIsERC20',
-      subscriptionConfig?.RWAToken.chainId,
-      subscriptionConfig?.RWAToken.address,
+      redemptionConfig?.RWAToken.chainId,
+      redemptionConfig?.RWAToken.address,
       account,
-      subscriptionConfig?.manager,
+      redemptionConfig?.manager,
     ],
     enabled:
-      subscriptionConfig?.RWAToken.chainId != null &&
-      subscriptionConfig?.RWAToken.address != null &&
+      redemptionConfig?.RWAToken.chainId != null &&
+      redemptionConfig?.RWAToken.address != null &&
       account != null &&
-      subscriptionConfig?.manager != null,
+      redemptionConfig?.manager != null,
     queryFn: async () => {
       const result = await fetchERC20HelperIsERC20(
-        subscriptionConfig?.RWAToken.chainId as number,
-        subscriptionConfig?.RWAToken.address as string,
+        redemptionConfig?.RWAToken.chainId as number,
+        redemptionConfig?.RWAToken.address as string,
         account as string,
-        subscriptionConfig?.manager as string,
+        redemptionConfig?.manager as string,
       );
       return { balance: result.balance, allownance: result.allownance };
     },
@@ -168,13 +168,13 @@ export const DepositOrWithdrawForm = ({
     }
     return [
       new BigNumber(RWATokenQuery.data?.balance.toString() ?? 0).div(
-        `1e${subscriptionConfig?.RWAToken.decimals}`,
+        `1e${redemptionConfig?.RWAToken.decimals}`,
       ),
       new BigNumber(RWATokenQuery.data?.allownance.toString() ?? 0).div(
-        `1e${subscriptionConfig?.RWAToken.decimals}`,
+        `1e${redemptionConfig?.RWAToken.decimals}`,
       ),
     ];
-  }, [RWATokenQuery.data, subscriptionConfig?.RWAToken.decimals]);
+  }, [RWATokenQuery.data, redemptionConfig?.RWAToken.decimals]);
 
   const isWithdraw = type === 'withdraw';
 
@@ -223,11 +223,47 @@ export const DepositOrWithdrawForm = ({
         usdcAmountFixed,
       );
       const result = await execute({
-        brief: 'Invest',
+        brief: 'subscribe',
         spec: {
           opcode: OpCode.TX,
           data,
           to: subscriptionConfig.manager,
+          value: '0x0',
+        },
+        successBack: () => {
+          USDCQuery.refetch();
+          RWATokenQuery.refetch();
+        },
+      });
+      return result;
+    },
+  });
+
+  const redeemMutation = useMutation({
+    mutationFn: async () => {
+      if (
+        !account ||
+        !redemptionConfig ||
+        !redemptionConfig.manager ||
+        redemptionConfig.period == null
+      ) {
+        return;
+      }
+      const rwaTokenAmountBN = new BigNumber(rwaTokenAmount);
+      const rwaTokenAmountFixed = rwaTokenAmountBN
+        .dp(redemptionConfig.RWAToken.decimals, BigNumber.ROUND_DOWN)
+        .multipliedBy(10 ** redemptionConfig.RWAToken.decimals)
+        .toString();
+      const data = encodeRWAManagerRedeem(
+        redemptionConfig.period,
+        rwaTokenAmountFixed,
+      );
+      const result = await execute({
+        brief: 'redeem',
+        spec: {
+          opcode: OpCode.TX,
+          data,
+          to: redemptionConfig.manager,
           value: '0x0',
         },
         successBack: () => {
@@ -303,12 +339,56 @@ export const DepositOrWithdrawForm = ({
   ]);
 
   const withdrawBtn = useMemo(() => {
+    if (!account) {
+      return {
+        disabled: true,
+        text: 'Connect wallet',
+      };
+    }
+    if (!redemptionConfig) {
+      return {
+        disabled: true,
+        text: 'Invest',
+      };
+    }
+    const rwaTokenAmountBN = new BigNumber(rwaTokenAmount).dp(
+      redemptionConfig.RWAToken.decimals,
+      BigNumber.ROUND_DOWN,
+    );
+    if (
+      rwaTokenAmount === '' ||
+      !rwaTokenAmountBN.isFinite() ||
+      rwaTokenAmountBN.lte(0)
+    ) {
+      return {
+        disabled: true,
+        text: 'Enter amount',
+      };
+    }
+    if (rwaTokenAmountBN.gt(RWATokenBalance)) {
+      return {
+        disabled: true,
+        text: 'Insufficient balance',
+      };
+    }
+    if (redeemMutation.isPending) {
+      return {
+        disabled: true,
+        text: 'Investing...',
+      };
+    }
     return {
       disabled: false,
       text: 'Invest',
-      onClick: () => {},
+      onClick: () => redeemMutation.mutate(),
     };
-  }, []);
+  }, [
+    account,
+    redemptionConfig,
+    rwaTokenAmount,
+    RWATokenBalance,
+    redeemMutation,
+  ]);
 
   return (
     <>
@@ -425,7 +505,7 @@ export const DepositOrWithdrawForm = ({
                     {formatTokenAmountNumber({
                       input: isWithdraw ? RWATokenBalance : USDCBalance,
                       decimals: isWithdraw
-                        ? subscriptionConfig?.RWAToken.decimals
+                        ? redemptionConfig?.RWAToken.decimals
                         : subscriptionConfig?.USDCMock.decimals,
                     })}
                   </div>
@@ -452,28 +532,28 @@ export const DepositOrWithdrawForm = ({
                 />
 
                 <div className="shrink-0 flex items-center gap-1">
-                  {subscriptionConfig ? (
+                  {isWithdraw ? (
+                    redemptionConfig ? (
+                      <Image
+                        src={redemptionConfig.RWAToken.logoURI}
+                        alt={redemptionConfig.RWAToken.name}
+                        width={24}
+                        height={24}
+                      />
+                    ) : null
+                  ) : subscriptionConfig ? (
                     <Image
-                      src={
-                        isWithdraw
-                          ? subscriptionConfig.RWAToken.logoURI
-                          : subscriptionConfig.USDCMock.logoURI
-                      }
-                      alt={
-                        isWithdraw
-                          ? subscriptionConfig.RWAToken.name
-                          : subscriptionConfig.USDCMock.name
-                      }
+                      src={subscriptionConfig.USDCMock.logoURI}
+                      alt={subscriptionConfig.USDCMock.name}
                       width={24}
                       height={24}
                     />
                   ) : null}
+
                   <div className="text-base font-semibold">
-                    {subscriptionConfig
-                      ? isWithdraw
-                        ? subscriptionConfig?.RWAToken.symbol
-                        : subscriptionConfig?.USDCMock.symbol
-                      : '-'}
+                    {(isWithdraw
+                      ? redemptionConfig?.RWAToken.symbol
+                      : subscriptionConfig?.USDCMock.symbol) ?? '-'}
                   </div>
                 </div>
               </div>
