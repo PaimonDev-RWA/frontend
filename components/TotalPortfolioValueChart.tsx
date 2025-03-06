@@ -15,7 +15,7 @@ export const TotalPortfolioValueChart = () => {
       },
     },
   } = useQuery<StatisticsTotalPortfolioI>({
-    queryKey: ['statistics', 'total-portfolio'],
+    queryKey: ['statistics-total-portfolio'],
     queryFn: async () => {
       const response = await fetch(STATISTICS_TOTAL_PORTFOLIO_URL, {
         method: 'GET',

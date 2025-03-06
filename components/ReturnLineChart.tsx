@@ -30,7 +30,7 @@ export default function ReturnLineChart() {
       },
     },
   } = useQuery<StatisticsChartI>({
-    queryKey: ['statistics', 'chart'],
+    queryKey: ['statistics-chart'],
     queryFn: async () => {
       const response = await fetch(STATISTICS_CHART_URL, {
         method: 'GET',

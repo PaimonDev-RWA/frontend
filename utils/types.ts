@@ -142,6 +142,69 @@ export interface StatisticsTotalPortfolioI {
   message: string;
 }
 
+export interface StatisticsUserTotalPortfolioI {
+  code: number;
+  data: {
+    userTotalValue: string;
+    chart: {
+      /**
+       * 产品名称
+       */
+      BCRED: Record<
+        string,
+        {
+          rwaBalance: number | string;
+          usdcBalance?: number | string;
+          date: string;
+          rate: number;
+          value: string;
+          type: number;
+        }
+      >;
+    };
+    productFinnalValue: {
+      BCRED: string;
+    };
+  };
+  message: string;
+}
+
+export interface ProductListI {
+  code: number;
+  data: {
+    id: number;
+    name: string;
+    fullName: string;
+    logo: string | null;
+    lockAmount: string;
+    assetAmount: string;
+    apy: number;
+    status: number;
+    createdAt: string;
+    updatedAt: string;
+  }[];
+  message: string;
+}
+
+export interface UserRequestI {
+  code: number;
+  data: {
+    productId: string;
+    productName: string;
+    productLogo: string;
+    chainId: string;
+    chainName: string;
+    chainLogo: string;
+    type: string;
+    startTime: string;
+    endTime: string;
+    blance: string;
+    rate: string;
+    claimableTime: string;
+  }[];
+  message: string;
+}
+
 type DataItem = {
   createdAt: string;
   /**

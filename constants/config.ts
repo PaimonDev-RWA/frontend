@@ -1,6 +1,7 @@
 import { ChainConfigI } from '@/utils/types';
 import { ChainId } from '@dodoex/api';
 import type { WidgetProps } from '@dodoex/widgets';
+import BCRED from '@/assets/BCRED.svg';
 
 export const TITLE = 'Paimon';
 export const DESCRIPTION = 'Paimon';
@@ -19,6 +20,16 @@ export const WIDGET_CURRENT_CONFIG = {
   supportAMMV3: false,
 } as Partial<WidgetProps>;
 
+export const RWAToken = {
+  decimals: 18,
+  logoURI:
+    'https://images.dodoex.io/DEBeLu0yv5D4DUPkL-DJyv1b_LA9Vyc4j83nGteTGwE/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy9kZXYvMTExNTUxMTEvMHhjM2NjOTAzZTllOGQ3ZmFlMTQxOTJmYzQ0NWUxNGQwM2ZkNWZkYzA5.webp',
+  name: 'Paimon BCRED',
+  address: '0xc3cc903e9E8D7fAe14192fc445E14D03fd5fDC09',
+  symbol: 'PAIBX',
+  chainId: ChainId.SEPOLIA,
+};
+
 const SepoliaChainConfig: ChainConfigI = {
   name: 'Sepolia',
   shortName: 'sepolia',
@@ -35,15 +46,7 @@ const SepoliaChainConfig: ChainConfigI = {
         symbol: 'USDC',
         chainId: ChainId.SEPOLIA,
       },
-      RWAToken: {
-        decimals: 18,
-        logoURI:
-          'https://images.dodoex.io/DEBeLu0yv5D4DUPkL-DJyv1b_LA9Vyc4j83nGteTGwE/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy9kZXYvMTExNTUxMTEvMHhjM2NjOTAzZTllOGQ3ZmFlMTQxOTJmYzQ0NWUxNGQwM2ZkNWZkYzA5.webp',
-        name: 'Paimon BCRED',
-        address: '0xc3cc903e9E8D7fAe14192fc445E14D03fd5fDC09',
-        symbol: 'PAIBX',
-        chainId: ChainId.SEPOLIA,
-      },
+      RWAToken,
     },
   },
 };
@@ -88,3 +91,9 @@ export const ChainConfig: ChainConfigI = {
 }[SINGLE_CHAIN_ID];
 
 export const SINGLE_CHAIN_NAME = ChainConfig.name;
+
+export const PRODUCT_LOGO_LIST: Record<number, { ICON: React.FC }> = {
+  1: {
+    ICON: BCRED,
+  },
+};
