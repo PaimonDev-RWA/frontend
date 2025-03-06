@@ -2557,10 +2557,10 @@
     ethers "^6.13.2"
     https-proxy-agent "^7.0.5"
 
-"@dodoex/dodo-contract-request@^1.9.0-alpha.9":
-  version "1.9.0-alpha.12"
-  resolved "https://registry.yarnpkg.com/@dodoex/dodo-contract-request/-/dodo-contract-request-1.9.0-alpha.12.tgz#857b6f81d7425a65b329fac60fd8700603b49576"
-  integrity sha512-6vBVm+8CWtau38JgL5bXYrfOfuonO8tUQ8j87qbA53p5UbkefrkXZW6NWfnFA2Z3fYsXG22pJv37hhxnASPvyw==
+"@dodoex/dodo-contract-request@^1.9.0-alpha.13":
+  version "1.9.0-alpha.13"
+  resolved "https://registry.yarnpkg.com/@dodoex/dodo-contract-request/-/dodo-contract-request-1.9.0-alpha.13.tgz#c0e35fd80f1263c66e565fee26336fa90120e978"
+  integrity sha512-5aAz2Ho3xvO/my1JJM7mZYhEjiTi3v+fu8XTCkIrhhavpRtvQCNnlCiXTMO78mq4dCuPQA/Xx3j7zS1+4X8yTQ==
   dependencies:
     typescript "^5"
 
@@ -2622,16 +2622,16 @@
     json-rpc-engine "^6.1.0"
     viem "^2.13.7"
 
-"@dodoex/widgets@3.0.2-beta.14":
-  version "3.0.2-beta.14"
-  resolved "https://registry.yarnpkg.com/@dodoex/widgets/-/widgets-3.0.2-beta.14.tgz#728b9af31470d9071798c31f1cb8f2c9ca2698fb"
-  integrity sha512-VXTxVYSJJY7I8+/Q0RaQ3tuga3dEcx9iR6ZylMP2K49Wt5CBthfxtYwaUoVZWT9YjJ8mu8nECrwDJJDeM8/a7A==
+"@dodoex/widgets@3.0.2-beta.15":
+  version "3.0.2-beta.15"
+  resolved "https://registry.yarnpkg.com/@dodoex/widgets/-/widgets-3.0.2-beta.15.tgz#4627e9d15741fab00f187f3226726d9fade437d0"
+  integrity sha512-Rl+NPjbYAg0oo1buy7LEfy2plDB5n504MuDbXGUxr7PiRzldsUkghW5O8vl+Y3ldIMrk0WCuh1dVVB/Cmj2Akw==
   dependencies:
     "@babel/runtime" "^7.17.0"
     "@dodoex/api" "3.0.3-morph.7"
     "@dodoex/components" "3.0.3"
     "@dodoex/contract-request" "^1.3.0"
-    "@dodoex/dodo-contract-request" "^1.9.0-alpha.9"
+    "@dodoex/dodo-contract-request" "^1.9.0-alpha.13"
     "@dodoex/icons" "^2.0.2"
     "@emotion/react" "^11.10.0"
     "@emotion/styled" "^11.10.0"

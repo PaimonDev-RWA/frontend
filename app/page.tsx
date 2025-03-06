@@ -5,7 +5,7 @@ import BlackstoneLogo from '@/assets/blackstone-logo.svg';
 import deviesImg from '@/assets/devies.jpeg';
 import norstellaImg from '@/assets/norstella.jpeg';
 import AssetAllocationPieChart from '@/components/AssetAllocationPieChart';
-import { DepositForm } from '@/components/DepositForm';
+import { DepositOrWithdrawForm } from '@/components/DepositOrWithdrawForm';
 import { HowToJoinModal } from '@/components/HowToJoinModal';
 import { DepositNav } from '@/components/nav/DepositNav';
 import { QAList } from '@/components/QAList';
@@ -29,7 +29,7 @@ function NumCard({
   children: ReactNode;
 }) {
   return (
-    <div className="min-h-[148px] bg-[#0000000F] p-7 flex flex-col justify-center items-center gap-2 flex-1 self-stretch">
+    <div className="min-h-[186px] bg-[#0000000F] p-7 flex flex-col justify-center items-center gap-2 flex-1 self-stretch">
       <div className="text-[#1539A3] font-semibold text-4xl">{children}</div>
       <div className="text-[#000] font-medium text-sm">{title}</div>
     </div>
@@ -139,7 +139,7 @@ export default function Page() {
               <div>${formatBigNumber(assetAmount)}</div>
             </NumCard>
           </div>
-          <div className="min-h-[109px] bg-[#0000000F] p-7 flex flex-row justify-center items-center gap-5 flex-1 self-stretch">
+          <div className="min-h-[100px] bg-[#0000000F] p-7 flex flex-row justify-center items-center gap-5 flex-1 self-stretch">
             <div className="text-[#000] text-sm font-medium">
               Learn more about the subscription and redemption process
             </div>
@@ -163,13 +163,11 @@ export default function Page() {
             </button>
           </div>
         </div>
-        <div className="max-w-[400px] w-full min-h-[429px] flex flex-col justify-between items-stretch gap-5 bg-white p-5 shadow-[0_4px_10px_0px_rgba(0,0,0,0.1)]">
-          <div className="text-xl font-semibold">Deposit USDC</div>
-          <DepositForm
-            subscriptionStartDate={subscription.startDate}
-            redemptionStartDate={redemption.startDate}
-          />
-        </div>
+        <DepositOrWithdrawForm
+          subscription={subscription[0]}
+          redemption={redemption[0]}
+          infoVisible={false}
+        />
       </div>
       <div className="bg-[#000] text-white text-center pt-16 pb-20 text-4xl font-semibold">
         Why chose BCRED？
@@ -268,11 +266,15 @@ export default function Page() {
       </div>
 
       <HowToJoinModal
-        subscriptionStartDate={subscription.startDate}
-        redemptionStartDate={redemption.startDate}
         open={depositDialogOpen}
         onClose={() => setDepositDialogOpen(false)}
-      />
+      >
+        <DepositOrWithdrawForm
+          subscription={subscription[0]}
+          redemption={redemption[0]}
+          infoVisible={true}
+        />
+      </HowToJoinModal>
     </>
   );
 }

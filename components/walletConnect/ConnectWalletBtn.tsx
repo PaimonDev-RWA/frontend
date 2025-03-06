@@ -132,16 +132,16 @@ export default function ConnectWalletBtn() {
   const account = useWalletStore((state) => state.account);
   const open = useGlobalStatus((state) => state.openConnectWallet);
 
-  if (account) {
-    return (
-      <button
-        className="btn gap-2 bg-paperDarkContrast text-sm h-10 pr-4"
-        onClick={() => startVerification()}
-      >
-        Start verification
-      </button>
-    );
-  }
+  // if (account) {
+  //   return (
+  //     <button
+  //       className="btn gap-2 bg-paperDarkContrast text-sm h-10 pr-4"
+  //       onClick={() => startVerification()}
+  //     >
+  //       Start verification
+  //     </button>
+  //   );
+  // }
 
   return (
     <>

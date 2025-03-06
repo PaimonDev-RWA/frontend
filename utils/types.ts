@@ -1,3 +1,6 @@
+import { ChainId } from '@dodoex/api';
+import type { TokenInfo } from '@dodoex/widgets';
+
 export interface StatisticsI {
   /**
    * 0 success
@@ -12,6 +15,10 @@ export interface StatisticsI {
      * total assets
      */
     assetAmount: string;
+    /**
+     * total locked amount
+     */
+    lockAmount: string;
     chains: {
       chainId: string;
       createdAt: string;
@@ -51,41 +58,59 @@ export interface StatisticsI {
       totalValue: string;
     };
     /**
-     * total locked amount
-     */
-    lockAmount: string;
-    /**
      * 最近赎回期
      */
     redemption: {
-      chains: string[];
-      contracts: { [key: string]: any };
-      createdAt: string;
-      endDate: string;
       id: number;
       productId: number;
       productName: string;
-      rate: number;
-      roundId: number;
-      startDate: string;
+      rwaManagerId: number;
+      chainId: number;
+      address: string;
+      manager: string;
+      period: number;
+      startTime: number;
+      endTime: number;
+      totalCap: string;
+      userCap: string;
+      totalBalance: string;
+      rate: string;
+      claimRatio: number;
+      claimable: boolean;
+      userRWABalance: string | null;
+      createBlock: string;
+      claimableTime: number;
+      display: boolean;
+      createdAt: string;
       updatedAt: string;
-    };
+    }[];
     /**
      * 最近申购期
      */
     subscription: {
-      chains: string[];
-      contracts: { [key: string]: any };
-      createdAt: string;
-      endDate: string;
       id: number;
       productId: number;
       productName: string;
-      rate: number;
-      roundId: number;
-      startDate: string;
+      rwaManagerId: number;
+      chainId: number;
+      address: string;
+      manager: string;
+      period: number;
+      startTime: number;
+      endTime: number;
+      totalCap: string;
+      userCap: string;
+      totalBalance: string;
+      rate: string;
+      reserveClaimTime: number;
+      claimable: boolean;
+      userUSDCBalance: string | null;
+      createBlock: string;
+      claimableTime: number;
+      display: boolean;
+      createdAt: string;
       updatedAt: string;
-    };
+    }[];
   };
   message: string;
 }
@@ -166,4 +191,28 @@ export interface StatisticsChartI {
     [KKR]: DataItem[];
   };
   message: string;
+}
+
+export interface RWATokenI {
+  chainId: number;
+  address: string;
+  name: string;
+  decimals: number;
+  symbol: string;
+  logoURI: string;
+}
+
+type RWAManager = StatisticsI['data']['subscription'][number]['manager'];
+export interface ChainConfigI {
+  name: string;
+  shortName: string;
+  chainId: ChainId;
+  logo: string;
+  RWAManagerConfig: Record<
+    RWAManager,
+    {
+      USDCMock: RWATokenI;
+      RWAToken: RWATokenI;
+    }
+  >;
 }

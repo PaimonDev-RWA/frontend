@@ -20,6 +20,8 @@ export function formatReadableTimeAgo({ time }: { time: number }) {
   return `${end.diff(start, 's')}s`;
 }
 
-export function formatDate(date: string) {
-  return dayjs(date).format('MM/DD/YYYY');
+export function formatDate(timestamp: number) {
+  // Convert seconds to milliseconds by multiplying by 1000
+  const milliseconds = timestamp * 1000;
+  return dayjs(milliseconds).format('MM/DD/YYYY');
 }
