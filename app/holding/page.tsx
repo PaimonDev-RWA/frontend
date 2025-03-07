@@ -3,16 +3,22 @@
 import { CardContainer } from '@/components/operation-cards/CardContainer';
 import { CardListEmpty } from '@/components/operation-cards/CardListEmpty';
 import { CardLoading } from '@/components/operation-cards/CardLoading';
-import { DepositCard } from '@/components/operation-cards/DepositCard';
-import { Skeleton } from '@/components/operation-cards/Skeleton';
+import { ClaimModal } from '@/components/operation-cards/ClaimModal';
+import { Countdown } from '@/components/operation-cards/Countdown';
+import { OperationRowContainer } from '@/components/operation-cards/OperationRowContainer';
+import { RedeemModal } from '@/components/operation-cards/RedeemModal';
 import { UserTotalPortfolioValueChart } from '@/components/UserTotalPortfolioValueChart';
-import { PRODUCT_LOGO_LIST } from '@/constants/config';
+import { ChainConfig, PRODUCT_LOGO_LIST } from '@/constants/config';
 import { DEFAULT_PRODUCT_LIST_DATA } from '@/constants/defaultData';
 import { PRODUCT_LIST_URL, USER_REQUEST_URL } from '@/constants/url';
+import { formatDate } from '@/utils/time';
 import { ProductListI, UserRequestDataI } from '@/utils/types';
+import { formatBigNumber } from '@/utils/utils';
 import { useWalletStore } from '@dodoex/wallet-web3';
 import { useQuery } from '@tanstack/react-query';
+import BigNumber from 'bignumber.js';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
 const filterList = [
@@ -37,6 +43,8 @@ const filterList = [
 export default function Holding() {
   const { account } = useWalletStore();
 
+  const router = useRouter();
+
   const [type, setType] = useState<'ongoing' | 'finished'>('ongoing');
   const [filter, setFilter] = useState<
     (typeof filterList)[number]['id'] | null
@@ -60,7 +68,7 @@ export default function Holding() {
     initialData: DEFAULT_PRODUCT_LIST_DATA,
   });
 
-  const { data, isLoading } = useQuery<UserRequestDataI>({
+  const { data, isLoading, refetch } = useQuery<UserRequestDataI>({
     queryKey: ['user-request', account, type, filter, productId],
     enabled: !!account,
     queryFn: async () => {
@@ -223,6 +231,24 @@ export default function Holding() {
                 />
               );
 
+              const now = Date.now() / 1000;
+              const isDeposit = item.type === 'sub';
+
+              const row1Disabled =
+                item.startTime <= 0 ||
+                item.endTime <= 0 ||
+                now < item.startTime ||
+                now > item.endTime;
+
+              const row2Disabled =
+                item.claimableTime <= 0 || item.claimableTime > now;
+
+              const config = ChainConfig.RWAManagerConfig[item.rwaManager];
+
+              const balanceBN = new BigNumber(item.blance).div(
+                `1e${isDeposit ? config.USDCMock.decimals : config.RWAToken.decimals}`,
+              );
+
               return (
                 <CardContainer
                   key={`${item.productId}-${item.startTime}`}
@@ -231,12 +257,165 @@ export default function Holding() {
                   chainLogo={chainLogo}
                   chainName={chainName}
                   cardTopRight={
-                    <Skeleton variant="rectangular" width={200} height={15} />
+                    <div>
+                      <span className="text-sm leading-[15px] text-secondary font-medium">
+                        {isDeposit
+                          ? 'Deposit open date:'
+                          : 'Withdraw open date:'}
+                      </span>
+                      &nbsp;
+                      <span className="text-sm leading-[15px] text-primary font-bold">
+                        {formatDate(item.startTime)}
+                      </span>
+                    </div>
                   }
                 >
-                  <Skeleton variant="rectangular" width="100%" height={48} />
-                  <div className="w-full h-7" />
-                  <Skeleton variant="rectangular" width="100%" height={48} />
+                  <OperationRowContainer
+                    disabled={row1Disabled}
+                    title={
+                      isDeposit
+                        ? `Deposit ${config.USDCMock.symbol}`
+                        : 'Request Withdraw'
+                    }
+                    icon={
+                      isDeposit ? (
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 25"
+                          fill="none"
+                        >
+                          <path
+                            d="M21 12.5C21 13.75 20.7625 14.9208 20.2875 16.0125C19.8125 17.1042 19.1708 18.0542 18.3625 18.8625C17.5542 19.6708 16.6042 20.3125 15.5125 20.7875C14.4208 21.2625 13.25 21.5 12 21.5C10.75 21.5 9.57917 21.2625 8.4875 20.7875C7.39583 20.3125 6.44583 19.6708 5.6375 18.8625C4.82917 18.0542 4.1875 17.1042 3.7125 16.0125C3.2375 14.9208 3 13.75 3 12.5L5 12.5C5 14.45 5.67917 16.1042 7.0375 17.4625C8.39583 18.8208 10.05 19.5 12 19.5C13.95 19.5 15.6042 18.8208 16.9625 17.4625C18.3208 16.1042 19 14.45 19 12.5L21 12.5Z"
+                            fill="#3CA26F"
+                          />
+                          <path
+                            d="M8.42891 9.1L7.00391 10.5L12.0039 15.5L17.0039 10.5L15.6039 9.1L13.0039 11.675L13.0039 3.5L11.0039 3.5L11.0039 11.675L8.42891 9.1Z"
+                            fill="#3CA26F"
+                          />
+                        </svg>
+                      ) : (
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                        >
+                          <path
+                            d="M21 12C21 13.25 20.7625 14.4208 20.2875 15.5125C19.8125 16.6042 19.1708 17.5542 18.3625 18.3625C17.5542 19.1708 16.6042 19.8125 15.5125 20.2875C14.4208 20.7625 13.25 21 12 21C10.75 21 9.57917 20.7625 8.4875 20.2875C7.39583 19.8125 6.44583 19.1708 5.6375 18.3625C4.82917 17.5542 4.1875 16.6042 3.7125 15.5125C3.2375 14.4208 3 13.25 3 12L5 12C5 13.95 5.67917 15.6042 7.0375 16.9625C8.39583 18.3208 10.05 19 12 19C13.95 19 15.6042 18.3208 16.9625 16.9625C18.3208 15.6042 19 13.95 19 12L21 12Z"
+                            fill="#EFAF09"
+                          />
+                          <path
+                            d="M15.575 9.4L17 8L12 3L7 8L8.4 9.4L11 6.825V15H13V6.825L15.575 9.4Z"
+                            fill="#EFAF09"
+                          />
+                        </svg>
+                      )
+                    }
+                    backgroundColor={isDeposit ? '#3CA26F1A' : '#EFAF091A'}
+                    column1Title={
+                      isDeposit ? 'Deposit ends in' : 'Request ends in'
+                    }
+                    column1Value={
+                      row1Disabled ? (
+                        formatDate(item.endTime)
+                      ) : (
+                        <Countdown
+                          currentTimestamp={now}
+                          endTimestamp={item.endTime}
+                          onComplete={refetch}
+                        />
+                      )
+                    }
+                    column2Title={
+                      isDeposit ? 'You have deposited' : 'You have requested'
+                    }
+                    column2Value={formatBigNumber(balanceBN)}
+                    token={isDeposit ? config.USDCMock : config.RWAToken}
+                  >
+                    <RedeemModal
+                      account={account}
+                      disabled={row1Disabled}
+                      userRequest={item}
+                      config={config}
+                      refetch={refetch}
+                    />
+                    <button
+                      className="btn blue"
+                      disabled={row1Disabled}
+                      onClick={() => {
+                        router.push('/');
+                      }}
+                    >
+                      {isDeposit ? 'Deposit more' : 'Request more'}
+                    </button>
+                  </OperationRowContainer>
+
+                  <div className="w-[3px] h-[56px] ml-[19px] bg-[#0000001A]" />
+
+                  <OperationRowContainer
+                    disabled={row2Disabled}
+                    title={
+                      isDeposit
+                        ? `Claim ${config.RWAToken.symbol}`
+                        : `Claim ${config.USDCMock.symbol}`
+                    }
+                    icon={
+                      isDeposit ? (
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="24"
+                          height="25"
+                          viewBox="0 0 24 25"
+                          fill="none"
+                        >
+                          <path
+                            d="M21 12.5C21 13.75 20.7625 14.9208 20.2875 16.0125C19.8125 17.1042 19.1708 18.0542 18.3625 18.8625C17.5542 19.6708 16.6042 20.3125 15.5125 20.7875C14.4208 21.2625 13.25 21.5 12 21.5C10.75 21.5 9.57917 21.2625 8.4875 20.7875C7.39583 20.3125 6.44583 19.6708 5.6375 18.8625C4.82917 18.0542 4.1875 17.1042 3.7125 16.0125C3.2375 14.9208 3 13.75 3 12.5L5 12.5C5 14.45 5.67917 16.1042 7.0375 17.4625C8.39583 18.8208 10.05 19.5 12 19.5C13.95 19.5 15.6042 18.8208 16.9625 17.4625C18.3208 16.1042 19 14.45 19 12.5L21 12.5Z"
+                            fill="black"
+                          />
+                          <path
+                            d="M8.42891 9.1L7.00391 10.5L12.0039 15.5L17.0039 10.5L15.6039 9.1L13.0039 11.675L13.0039 3.5L11.0039 3.5L11.0039 11.675L8.42891 9.1Z"
+                            fill="black"
+                          />
+                        </svg>
+                      ) : (
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="24"
+                          height="25"
+                          viewBox="0 0 24 25"
+                          fill="none"
+                        >
+                          <path
+                            d="M21 12.5C21 13.75 20.7625 14.9208 20.2875 16.0125C19.8125 17.1042 19.1708 18.0542 18.3625 18.8625C17.5542 19.6708 16.6042 20.3125 15.5125 20.7875C14.4208 21.2625 13.25 21.5 12 21.5C10.75 21.5 9.57917 21.2625 8.4875 20.7875C7.39583 20.3125 6.44583 19.6708 5.6375 18.8625C4.82917 18.0542 4.1875 17.1042 3.7125 16.0125C3.2375 14.9208 3 13.75 3 12.5L5 12.5C5 14.45 5.67917 16.1042 7.0375 17.4625C8.39583 18.8208 10.05 19.5 12 19.5C13.95 19.5 15.6042 18.8208 16.9625 17.4625C18.3208 16.1042 19 14.45 19 12.5L21 12.5Z"
+                            fill="#EFAF09"
+                          />
+                          <path
+                            d="M15.575 9.9L17 8.5L12 3.5L7 8.5L8.4 9.9L11 7.325V15.5H13V7.325L15.575 9.9Z"
+                            fill="#EFAF09"
+                          />
+                        </svg>
+                      )
+                    }
+                    backgroundColor={isDeposit ? '#3CA26F1A' : '#EFAF091A'}
+                    column1Title="Claim open date"
+                    column1Value={
+                      row2Disabled ? '--/--/--' : formatDate(item.claimableTime)
+                    }
+                    column2Title="Claimable amount"
+                    column2Value="--"
+                    token={isDeposit ? config.RWAToken : config.USDCMock}
+                  >
+                    <ClaimModal
+                      account={account}
+                      disabled={row2Disabled}
+                      userRequest={item}
+                      config={config}
+                      refetch={refetch}
+                    />
+                  </OperationRowContainer>
                 </CardContainer>
               );
             })

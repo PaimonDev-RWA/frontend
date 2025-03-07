@@ -27,7 +27,10 @@ wcm-modal {
     @apply bg-primary text-primary-contrastText disabled:bg-[#0000001A] disabled:text-disabled;
   }
   .btn.secondary {
-    @apply border;
+    @apply bg-[#D8D8D8] text-primary px-4 py-2 text-lg font-medium leading-[20px] disabled:opacity-30;
+  }
+  .btn.blue {
+    @apply bg-[#2059FF] text-white px-4 py-2 text-lg font-medium leading-[20px] disabled:opacity-30;
   }
 
   .highlight-color-transparent {

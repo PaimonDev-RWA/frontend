@@ -195,7 +195,20 @@ export interface UserRequestDataI {
     chainId: number;
     chainName: string;
     chainLogo: string;
+    /**
+     * sub/redem
+     */
     type: string;
+    subId: number;
+    period: number;
+    /**
+     * 申购/赎回合约地址
+     */
+    address: string;
+    /**
+     * rwa合约地址
+     */
+    rwaManager: string;
     startTime: number;
     endTime: number;
     blance: string;

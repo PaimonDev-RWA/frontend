@@ -1,15 +1,16 @@
 'use client';
+
 import { queryClient } from '@/constants/api';
 import { palette } from '@/constants/theme';
 import { useInitMessageClient } from '@/hooks/messageClient/useInitMessageClient';
 import { useSubscribeGraphql } from '@/hooks/messageClient/useSubscribeGraphql';
-import { useInitContractRequest } from '@/hooks/useInitContractRequest';
 import { useNProgress } from '@/hooks/useNProgress';
 import { useSubmitUserTxTrackingRetry } from '@/submission/submitTx/useSubmitUserTxTrackingRetry';
 import { archivoFont } from '@/utils/fonts';
 import { createTheme, CssBaseline, ThemeProvider } from '@dodoex/components';
 import { QueryClientProvider } from '@tanstack/react-query';
 import React from 'react';
+import { ContractRequestProvider } from './ContractRequestProvider';
 
 function QueryClientAfterProvider({ children }: React.PropsWithChildren) {
   useSubscribeGraphql();
@@ -21,7 +22,7 @@ export default function ClientProvider({ children }: React.PropsWithChildren) {
   useNProgress();
   useInitMessageClient();
   useSubmitUserTxTrackingRetry();
-  useInitContractRequest();
+
   const theme = createTheme({
     mode: 'light',
     lang: 'en',
@@ -36,9 +37,11 @@ export default function ClientProvider({ children }: React.PropsWithChildren) {
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
-      <QueryClientProvider client={queryClient}>
-        <QueryClientAfterProvider>{children}</QueryClientAfterProvider>
-      </QueryClientProvider>
+      <ContractRequestProvider>
+        <QueryClientProvider client={queryClient}>
+          <QueryClientAfterProvider>{children}</QueryClientAfterProvider>
+        </QueryClientProvider>
+      </ContractRequestProvider>
     </ThemeProvider>
   );
 }
