@@ -1,14 +1,19 @@
 'use client';
 
+import { CardContainer } from '@/components/operation-cards/CardContainer';
+import { CardListEmpty } from '@/components/operation-cards/CardListEmpty';
+import { CardLoading } from '@/components/operation-cards/CardLoading';
+import { DepositCard } from '@/components/operation-cards/DepositCard';
+import { Skeleton } from '@/components/operation-cards/Skeleton';
 import { UserTotalPortfolioValueChart } from '@/components/UserTotalPortfolioValueChart';
 import { PRODUCT_LOGO_LIST } from '@/constants/config';
 import { DEFAULT_PRODUCT_LIST_DATA } from '@/constants/defaultData';
 import { PRODUCT_LIST_URL, USER_REQUEST_URL } from '@/constants/url';
-import { ProductListI, UserRequestI } from '@/utils/types';
+import { ProductListI, UserRequestDataI } from '@/utils/types';
 import { useWalletStore } from '@dodoex/wallet-web3';
 import { useQuery } from '@tanstack/react-query';
-import { useState } from 'react';
 import Image from 'next/image';
+import { useState } from 'react';
 
 const filterList = [
   {
@@ -55,7 +60,7 @@ export default function Holding() {
     initialData: DEFAULT_PRODUCT_LIST_DATA,
   });
 
-  const { data, isLoading } = useQuery<UserRequestI>({
+  const { data, isLoading } = useQuery<UserRequestDataI>({
     queryKey: ['user-request', account, type, filter, productId],
     enabled: !!account,
     queryFn: async () => {
@@ -83,7 +88,11 @@ export default function Holding() {
         if (!response.ok) {
           throw new Error('Network response was not ok');
         }
-        return response.json();
+        const result = await response.json();
+        if (result.code !== 0) {
+          throw new Error(result.message);
+        }
+        return result;
       } catch (error) {
         console.error(error);
         return null;
@@ -96,7 +105,7 @@ export default function Holding() {
     <>
       <UserTotalPortfolioValueChart account={account} />
 
-      <div className="mt-7 px-16">
+      <div className="my-7 px-16">
         <div className="flex justify-start items-center gap-7 border-b border-[#D9D9D9]">
           <button
             className={`btn px-0 pb-2 relative ${
@@ -166,14 +175,72 @@ export default function Holding() {
                 }}
               >
                 {logo ? (
-                  <Image src={logo} alt={name} width={24} height={24} />
+                  <Image src={logo} alt={name} width={20} height={20} />
                 ) : (
-                  ICON && <ICON />
+                  ICON && <ICON width={20} height={20} />
                 )}
                 <div className="text-lg leading-[20px]">{name}</div>
               </button>
             );
           })}
+        </div>
+
+        <div className="mt-5 flex flex-col items-stretch gap-5">
+          {isLoading ? (
+            <CardLoading />
+          ) : !data || !data.data || data.data.length === 0 ? (
+            <CardListEmpty />
+          ) : (
+            data.data.map((item) => {
+              const ICON = PRODUCT_LOGO_LIST[item.productId]?.ICON;
+              const productLogo = item.productLogo ? (
+                <Image
+                  src={item.productLogo}
+                  alt={item.productName}
+                  width={36}
+                  height={36}
+                />
+              ) : ICON ? (
+                <ICON width={36} height={36} />
+              ) : null;
+              const productName =
+                productList.find((product) => product.id === item.productId)
+                  ?.fullName ?? item.productName;
+              const productFullname = (
+                <div className="text-lg leading-[20px]">{productName}</div>
+              );
+              const chainName = (
+                <div className="text-xs leading-[13px] text-secondary">
+                  {item.chainName}
+                </div>
+              );
+              const chainLogo = (
+                <Image
+                  src={item.chainLogo}
+                  alt={item.chainName}
+                  width={16}
+                  height={16}
+                />
+              );
+
+              return (
+                <CardContainer
+                  key={`${item.productId}-${item.startTime}`}
+                  productLogo={productLogo}
+                  productFullname={productFullname}
+                  chainLogo={chainLogo}
+                  chainName={chainName}
+                  cardTopRight={
+                    <Skeleton variant="rectangular" width={200} height={15} />
+                  }
+                >
+                  <Skeleton variant="rectangular" width="100%" height={48} />
+                  <div className="w-full h-7" />
+                  <Skeleton variant="rectangular" width="100%" height={48} />
+                </CardContainer>
+              );
+            })
+          )}
         </div>
       </div>
     </>

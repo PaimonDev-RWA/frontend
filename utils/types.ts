@@ -186,24 +186,26 @@ export interface ProductListI {
   message: string;
 }
 
-export interface UserRequestI {
+export interface UserRequestDataI {
   code: number;
   data: {
-    productId: string;
+    productId: number;
     productName: string;
     productLogo: string;
-    chainId: string;
+    chainId: number;
     chainName: string;
     chainLogo: string;
     type: string;
-    startTime: string;
-    endTime: string;
+    startTime: number;
+    endTime: number;
     blance: string;
     rate: string;
-    claimableTime: string;
+    claimableTime: number;
   }[];
   message: string;
 }
+
+export type UserRequestI = UserRequestDataI['data'][number];
 
 type DataItem = {
   createdAt: string;

@@ -92,7 +92,10 @@ export const ChainConfig: ChainConfigI = {
 
 export const SINGLE_CHAIN_NAME = ChainConfig.name;
 
-export const PRODUCT_LOGO_LIST: Record<number, { ICON: React.FC }> = {
+export const PRODUCT_LOGO_LIST: Record<
+  number,
+  { ICON: React.FC<React.ComponentProps<'svg'>> }
+> = {
   1: {
     ICON: BCRED,
   },

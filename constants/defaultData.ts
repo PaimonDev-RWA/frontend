@@ -2851,18 +2851,18 @@ export const DEFAULT_STATISTICS_USER_TOTAL_PORTFOLIO_DATA: StatisticsUserTotalPo
 export const DEFAULT_PRODUCT_LIST_DATA: ProductListI = {
   code: 0,
   data: [
-    {
-      id: 1,
-      name: 'BCRED',
-      fullName: 'Blackstone-BCRED',
-      logo: null,
-      lockAmount: '12000000',
-      assetAmount: '64400000000',
-      apy: 0.103,
-      status: 1,
-      createdAt: '2025-02-24T01:45:30.164Z',
-      updatedAt: '2025-02-24T01:45:30.164Z',
-    },
+    // {
+    //   id: 1,
+    //   name: 'BCRED',
+    //   fullName: 'Blackstone-BCRED',
+    //   logo: null,
+    //   lockAmount: '12000000',
+    //   assetAmount: '64400000000',
+    //   apy: 0.103,
+    //   status: 1,
+    //   createdAt: '2025-02-24T01:45:30.164Z',
+    //   updatedAt: '2025-02-24T01:45:30.164Z',
+    // },
   ],
   message: '请求成功',
 };
