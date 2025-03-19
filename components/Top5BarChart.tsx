@@ -3,10 +3,14 @@ import { StatisticsI } from '@/utils/types';
 const maxWidth = 200;
 
 export interface Top5BarChartProps {
-  data: StatisticsI['data']['intro']['topFiveIndustries'];
+  data: StatisticsI['data']['intro']['topFiveIndustries'] | undefined;
 }
 
 export const Top5BarChart = ({ data }: Top5BarChartProps) => {
+  if (!data) {
+    return null;
+  }
+
   const maxValue = Math.max(...Object.values(data));
 
   const barData = Object.entries(data).map(([key, value]) => ({

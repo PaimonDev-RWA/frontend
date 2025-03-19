@@ -2,12 +2,16 @@ import { StatisticsI } from '@/utils/types';
 import { PieChart } from '@mui/x-charts/PieChart';
 
 export interface AssetAllocationPieChartProps {
-  data: StatisticsI['data']['intro']['assetAllocation'];
+  data: StatisticsI['data']['intro']['assetAllocation'] | undefined;
 }
 
 export default function AssetAllocationPieChart({
   data,
 }: AssetAllocationPieChartProps) {
+  if (!data) {
+    return null;
+  }
+
   const maxValue = Math.max(...Object.values(data));
 
   const pieData = Object.entries(data).map(([key, value]) => ({

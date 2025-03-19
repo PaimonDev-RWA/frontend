@@ -59,15 +59,25 @@ export const UserTotalPortfolioValueChart = ({
   }, [BCRED_data]);
 
   const chartDataLength = Math.min(chartData.length);
+  const userTotalValueNumber = Number(userTotalValue);
+  const isUserTotalValueZero = userTotalValueNumber === 0;
 
   const pieData = useMemo(() => {
-    return Object.entries(productFinnalValue).map(([key, value]) => ({
-      value: Number(value),
-      label: key,
-      color: pieChartColors[key as keyof typeof pieChartColors],
-      percentage: Number(value) / Number(userTotalValue),
-    }));
-  }, [productFinnalValue, userTotalValue]);
+    return Object.entries(productFinnalValue).map(([key, value]) => {
+      const valueNumber = Number(value);
+
+      return {
+        value: isUserTotalValueZero ? 1 : valueNumber,
+        label: key,
+        color: isUserTotalValueZero
+          ? '#0000004D'
+          : pieChartColors[key as keyof typeof pieChartColors],
+        percentage: isUserTotalValueZero
+          ? 1
+          : valueNumber / userTotalValueNumber,
+      };
+    });
+  }, [isUserTotalValueZero, productFinnalValue, userTotalValueNumber]);
 
   if (!chartData.length) {
     return null;
@@ -275,23 +285,29 @@ export const UserTotalPortfolioValueChart = ({
                           style={{ backgroundColor: item.color }}
                         />
                         <div className="text-base font-medium text-primary min-w-[68px]">
-                          {item.label}
+                          {isUserTotalValueZero ? 'No assets' : item.label}
                         </div>
                         <div className="text-base font-semibold text-secondary min-w-[68px]">
-                          {formatPercentageNumber({ input: item.percentage })}
+                          {isUserTotalValueZero
+                            ? '-%'
+                            : formatPercentageNumber({
+                                input: item.percentage,
+                              })}
                         </div>
                       </div>
-                      <div className="flex items-center gap-1">
-                        <div className="text-base font-medium text-primary">
-                          {formatBigNumber(item.value)}
+                      {isUserTotalValueZero ? null : (
+                        <div className="flex items-center gap-1">
+                          <div className="text-base font-medium text-primary">
+                            {formatBigNumber(item.value)}
+                          </div>
+                          <Image
+                            src={RWAToken.logoURI}
+                            alt={RWAToken.name}
+                            width={16}
+                            height={16}
+                          />
                         </div>
-                        <Image
-                          src={RWAToken.logoURI}
-                          alt={RWAToken.name}
-                          width={16}
-                          height={16}
-                        />
-                      </div>
+                      )}
                     </div>
                   );
                 })}

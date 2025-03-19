@@ -1,4 +1,4 @@
-import { ChainConfig } from '@/constants/config';
+import { ChainConfig, RWAToken } from '@/constants/config';
 import { OpCode } from '@/submission/spec';
 import { useSubmissionExecute } from '@/submission/useSubmissionExecute';
 import { formatDate } from '@/utils/time';
@@ -285,7 +285,7 @@ export const DepositOrWithdrawForm = ({
     if (!subscriptionConfig) {
       return {
         disabled: true,
-        text: 'Invest',
+        text: 'Deposit USDC',
       };
     }
     const usdcAmountBN = new BigNumber(usdcAmount).dp(
@@ -320,12 +320,12 @@ export const DepositOrWithdrawForm = ({
     if (subscribeMutation.isPending) {
       return {
         disabled: true,
-        text: 'Investing...',
+        text: 'Depositing...',
       };
     }
     return {
       disabled: false,
-      text: 'Invest',
+      text: 'Deposit USDC',
       onClick: () => subscribeMutation.mutate(),
     };
   }, [
@@ -348,7 +348,7 @@ export const DepositOrWithdrawForm = ({
     if (!redemptionConfig) {
       return {
         disabled: true,
-        text: 'Invest',
+        text: `Provide ${RWAToken.symbol}`,
       };
     }
     const rwaTokenAmountBN = new BigNumber(rwaTokenAmount).dp(
@@ -374,12 +374,12 @@ export const DepositOrWithdrawForm = ({
     if (redeemMutation.isPending) {
       return {
         disabled: true,
-        text: 'Investing...',
+        text: 'Providing...',
       };
     }
     return {
       disabled: false,
-      text: 'Invest',
+      text: `Provide ${redemptionConfig.RWAToken.symbol}`,
       onClick: () => redeemMutation.mutate(),
     };
   }, [
