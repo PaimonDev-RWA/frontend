@@ -6,3 +6,4 @@ export const STATISTICS_TOTAL_PORTFOLIO_URL = `https://paimon-server.${API_DOMAI
 export const STATISTICS_USER_TOTAL_PORTFOLIO_URL = `https://paimon-server.${API_DOMAIN}/api/v1/user/portfolio`;
 export const PRODUCT_LIST_URL = `https://paimon-server.${API_DOMAIN}/api/v1/common/products`;
 export const USER_REQUEST_URL = `https://paimon-server.${API_DOMAIN}/api/v1/user/request`;
+export const KYC_URL = `https://paimon-server.${API_DOMAIN}/api/v1/common/kyc`;
