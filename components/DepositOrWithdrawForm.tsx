@@ -1,4 +1,5 @@
 import { ChainConfig, RWAToken } from '@/constants/config';
+import { useContractRequest } from '@/providers/ContractRequestProvider';
 import { startVerification, useKYC } from '@/providers/KYCProvider';
 import { OpCode } from '@/submission/spec';
 import { useSubmissionExecute } from '@/submission/useSubmissionExecute';
@@ -12,6 +13,7 @@ import {
 import { Loading } from '@dodoex/icons';
 import { useWalletStore } from '@dodoex/wallet-web3';
 import { formatTokenAmountNumber } from '@dodoex/widgets';
+import { Interface } from '@ethersproject/abi';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import BigNumber from 'bignumber.js';
 import clsx from 'clsx';
@@ -67,6 +69,7 @@ export const DepositOrWithdrawForm = ({
 }: DepositFormProps) => {
   const { account } = useWalletStore();
   const execute = useSubmissionExecute();
+  const { contractRequests } = useContractRequest();
 
   const [type, setType] = useState<'deposit' | 'withdraw'>('deposit');
   const [usdcAmount, setUsdcAmount] = useState('');
@@ -155,6 +158,148 @@ export const DepositOrWithdrawForm = ({
     refetchInterval: 12000,
   });
 
+  const userDepositQuery = useQuery({
+    queryKey: [
+      'contract-request',
+      'userUSDCBalance-userCap-totalCap-totalBalance',
+      account,
+      subscriptionConfig?.address,
+    ],
+    enabled: !!account && subscriptionConfig?.address != null,
+    queryFn: async () => {
+      if (!contractRequests || !account || !subscriptionConfig) {
+        return null;
+      }
+      const iface = new Interface([
+        'function userUSDCBalance(address) external view returns (uint256)',
+        'function userCap() external view returns (uint256)',
+        'function totalCap() external view returns (uint256)',
+        'function totalBalance() external view returns (uint256)',
+      ]);
+      const userUSDCBalance = await contractRequests.batchCall<bigint>(
+        subscriptionConfig.chainId,
+        subscriptionConfig.address,
+        iface.encodeFunctionData('userUSDCBalance', [account]),
+        [{ internalType: 'uint256', name: 'userUSDCBalance', type: 'uint256' }],
+      );
+      const userCap = await contractRequests.batchCall<bigint>(
+        subscriptionConfig.chainId,
+        subscriptionConfig.address,
+        iface.encodeFunctionData('userCap'),
+        [{ internalType: 'uint256', name: 'userCap', type: 'uint256' }],
+      );
+      const totalCap = await contractRequests.batchCall<bigint>(
+        subscriptionConfig.chainId,
+        subscriptionConfig.address,
+        iface.encodeFunctionData('totalCap'),
+        [{ internalType: 'uint256', name: 'totalCap', type: 'uint256' }],
+      );
+      const totalBalance = await contractRequests.batchCall<bigint>(
+        subscriptionConfig.chainId,
+        subscriptionConfig.address,
+        iface.encodeFunctionData('totalBalance'),
+        [{ internalType: 'uint256', name: 'totalBalance', type: 'uint256' }],
+      );
+      if (
+        userUSDCBalance == null ||
+        userCap == null ||
+        totalCap == null ||
+        totalBalance == null
+      ) {
+        return null;
+      }
+      const userUSDCBalanceBN = new BigNumber(userUSDCBalance.toString()).div(
+        `1e${subscriptionConfig.USDCMock.decimals}`,
+      );
+      const userCapBN = new BigNumber(userCap.toString()).div(
+        `1e${subscriptionConfig.USDCMock.decimals}`,
+      );
+      const totalCapBN = new BigNumber(totalCap.toString()).div(
+        `1e${subscriptionConfig.USDCMock.decimals}`,
+      );
+      const totalBalanceBN = new BigNumber(totalBalance.toString()).div(
+        `1e${subscriptionConfig.USDCMock.decimals}`,
+      );
+      return {
+        userUSDCBalanceBN,
+        userCapBN,
+        totalCapBN,
+        totalBalanceBN,
+      };
+    },
+  });
+
+  const userRedeemQuery = useQuery({
+    queryKey: [
+      'contract-request',
+      'userRWABalance-userCap-totalCap-totalBalance',
+      account,
+      redemptionConfig?.address,
+    ],
+    enabled: !!account && redemptionConfig?.address != null,
+    queryFn: async () => {
+      if (!contractRequests || !account || !redemptionConfig) {
+        return null;
+      }
+      const iface = new Interface([
+        'function userRWABalance(address) external view returns (uint256)',
+        'function userCap() external view returns (uint256)',
+        'function totalCap() external view returns (uint256)',
+        'function totalBalance() external view returns (uint256)',
+      ]);
+      const userRWABalance = await contractRequests.batchCall<bigint>(
+        redemptionConfig.chainId,
+        redemptionConfig.address,
+        iface.encodeFunctionData('userRWABalance', [account]),
+        [{ internalType: 'uint256', name: 'userRWABalance', type: 'uint256' }],
+      );
+      const userCap = await contractRequests.batchCall<bigint>(
+        redemptionConfig.chainId,
+        redemptionConfig.address,
+        iface.encodeFunctionData('userCap'),
+        [{ internalType: 'uint256', name: 'userCap', type: 'uint256' }],
+      );
+      const totalCap = await contractRequests.batchCall<bigint>(
+        redemptionConfig.chainId,
+        redemptionConfig.address,
+        iface.encodeFunctionData('totalCap'),
+        [{ internalType: 'uint256', name: 'totalCap', type: 'uint256' }],
+      );
+      const totalBalance = await contractRequests.batchCall<bigint>(
+        redemptionConfig.chainId,
+        redemptionConfig.address,
+        iface.encodeFunctionData('totalBalance'),
+        [{ internalType: 'uint256', name: 'totalBalance', type: 'uint256' }],
+      );
+      if (
+        userRWABalance == null ||
+        userCap == null ||
+        totalCap == null ||
+        totalBalance == null
+      ) {
+        return null;
+      }
+      const userRWABalanceBN = new BigNumber(userRWABalance.toString()).div(
+        `1e${redemptionConfig.RWAToken.decimals}`,
+      );
+      const userCapBN = new BigNumber(userCap.toString()).div(
+        `1e${redemptionConfig.RWAToken.decimals}`,
+      );
+      const totalCapBN = new BigNumber(totalCap.toString()).div(
+        `1e${redemptionConfig.RWAToken.decimals}`,
+      );
+      const totalBalanceBN = new BigNumber(totalBalance.toString()).div(
+        `1e${redemptionConfig.RWAToken.decimals}`,
+      );
+      return {
+        userRWABalanceBN,
+        userCapBN,
+        totalCapBN,
+        totalBalanceBN,
+      };
+    },
+  });
+
   const [USDCBalance, USDCAllowance] = useMemo(() => {
     if (!USDCQuery.data) {
       return [new BigNumber(0), new BigNumber(0)];
@@ -215,9 +360,66 @@ export const DepositOrWithdrawForm = ({
     },
   });
 
+  const [isDepositExceeded, maxDepositAmount] = useMemo(() => {
+    if (!userDepositQuery.data || !subscriptionConfig) {
+      return [false, new BigNumber(Infinity)];
+    }
+    const { userUSDCBalanceBN, userCapBN, totalCapBN, totalBalanceBN } =
+      userDepositQuery.data;
+    const usdcAmountBN = new BigNumber(usdcAmount).dp(
+      subscriptionConfig.USDCMock.decimals,
+      BigNumber.ROUND_DOWN,
+    );
+    if (
+      totalBalanceBN.plus(usdcAmountBN).gt(totalCapBN) ||
+      userUSDCBalanceBN.plus(usdcAmountBN).gt(userCapBN)
+    ) {
+      return [
+        true,
+        BigNumber.min(
+          totalCapBN.minus(totalBalanceBN),
+          userCapBN.minus(userUSDCBalanceBN),
+        ),
+      ];
+    }
+
+    return [false, new BigNumber(Infinity)];
+  }, [userDepositQuery.data, usdcAmount, subscriptionConfig]);
+
+  const [isWithdrawExceeded, maxWithdrawAmount] = useMemo(() => {
+    if (!userRedeemQuery.data || !redemptionConfig) {
+      return [false, new BigNumber(Infinity)];
+    }
+    const { userRWABalanceBN, userCapBN, totalCapBN, totalBalanceBN } =
+      userRedeemQuery.data;
+    const rwaTokenAmountBN = new BigNumber(rwaTokenAmount).dp(
+      redemptionConfig.RWAToken.decimals,
+      BigNumber.ROUND_DOWN,
+    );
+    if (
+      totalBalanceBN.plus(rwaTokenAmountBN).gt(totalCapBN) ||
+      userRWABalanceBN.plus(rwaTokenAmountBN).gt(userCapBN)
+    ) {
+      return [
+        true,
+        BigNumber.min(
+          totalCapBN.minus(totalBalanceBN),
+          userCapBN.minus(userRWABalanceBN),
+        ),
+      ];
+    }
+    return [false, new BigNumber(Infinity)];
+  }, [userRedeemQuery.data, rwaTokenAmount, redemptionConfig]);
+
   const subscribeMutation = useMutation({
     mutationFn: async () => {
-      if (!account || !subscriptionConfig || !subscriptionConfig.manager) {
+      if (
+        !account ||
+        !subscriptionConfig ||
+        !subscriptionConfig.manager ||
+        isDepositExceeded ||
+        kyc.type !== 'verified'
+      ) {
         return;
       }
       const usdcAmountBN = new BigNumber(usdcAmount);
@@ -228,6 +430,7 @@ export const DepositOrWithdrawForm = ({
       const data = encodeRWAManagerSubscribe(
         subscriptionConfig.period,
         usdcAmountFixed,
+        kyc.proofs,
       );
       const result = await execute({
         brief: 'subscribe',
@@ -240,6 +443,7 @@ export const DepositOrWithdrawForm = ({
         successBack: () => {
           USDCQuery.refetch();
           RWATokenQuery.refetch();
+          userDepositQuery.refetch();
         },
       });
       return result;
@@ -252,7 +456,9 @@ export const DepositOrWithdrawForm = ({
         !account ||
         !redemptionConfig ||
         !redemptionConfig.manager ||
-        redemptionConfig.period == null
+        redemptionConfig.period == null ||
+        isWithdrawExceeded ||
+        kyc.type !== 'verified'
       ) {
         return;
       }
@@ -264,6 +470,7 @@ export const DepositOrWithdrawForm = ({
       const data = encodeRWAManagerRedeem(
         redemptionConfig.period,
         rwaTokenAmountFixed,
+        kyc.proofs,
       );
       const result = await execute({
         brief: 'redeem',
@@ -276,6 +483,7 @@ export const DepositOrWithdrawForm = ({
         successBack: () => {
           USDCQuery.refetch();
           RWATokenQuery.refetch();
+          userRedeemQuery.refetch();
         },
       });
       return result;
@@ -317,6 +525,12 @@ export const DepositOrWithdrawForm = ({
         text: 'Enter amount',
       };
     }
+    if (isDepositExceeded) {
+      return {
+        disabled: true,
+        text: 'Deposit USDC',
+      };
+    }
     if (usdcAmountBN.gt(USDCBalance)) {
       return {
         disabled: true,
@@ -352,6 +566,7 @@ export const DepositOrWithdrawForm = ({
     kyc.type,
     subscriptionConfig,
     usdcAmount,
+    isDepositExceeded,
     USDCBalance,
     approveUSDCMutation,
     USDCAllowance,
@@ -385,6 +600,12 @@ export const DepositOrWithdrawForm = ({
         text: 'Enter amount',
       };
     }
+    if (isWithdrawExceeded) {
+      return {
+        disabled: true,
+        text: `Provide ${redemptionConfig.RWAToken.symbol}`,
+      };
+    }
     if (rwaTokenAmountBN.gt(RWATokenBalance)) {
       return {
         disabled: true,
@@ -406,6 +627,7 @@ export const DepositOrWithdrawForm = ({
     account,
     redemptionConfig,
     rwaTokenAmount,
+    isWithdrawExceeded,
     RWATokenBalance,
     redeemMutation,
   ]);
@@ -514,69 +736,89 @@ export const DepositOrWithdrawForm = ({
             </button> */}
               </div>
             </div>
-            <div className="bg-main px-3 pt-3 pb-5 flex flex-col gap-5">
-              <div className="flex justify-between items-center">
-                <div className="text-sm font-medium text-secondary leading-[15px]">
-                  {isWithdraw ? 'Withdraw token' : 'Deposit token'}
-                </div>
-                <div className="flex gap-1 items-center">
-                  <div className="text-xs font-medium text-secondary leading-[13px]">
-                    Balance:&nbsp;
-                    {formatTokenAmountNumber({
-                      input: isWithdraw ? RWATokenBalance : USDCBalance,
-                      decimals: isWithdraw
-                        ? redemptionConfig?.RWAToken.decimals
-                        : subscriptionConfig?.USDCMock.decimals,
-                    })}
+            <div>
+              <div
+                className={clsx(
+                  'bg-main px-[11px] pt-[11px] pb-[19px] flex flex-col gap-5 border border-[#F0F0F0]',
+                  (isWithdraw ? isWithdrawExceeded : isDepositExceeded)
+                    ? 'border-[#FF4545]'
+                    : undefined,
+                )}
+              >
+                <div className="flex justify-between items-center">
+                  <div className="text-sm font-medium text-secondary leading-[15px]">
+                    {isWithdraw ? 'Withdraw token' : 'Deposit token'}
                   </div>
-                  <button
-                    className="btn px-0 text-xs font-medium text-active leading-[14px]"
-                    onClick={() => {
-                      if (isWithdraw) {
-                        setRwaTokenAmount(RWATokenBalance.toString());
-                      } else {
-                        setUsdcAmount(USDCBalance.toString());
-                      }
-                    }}
-                  >
-                    Max
-                  </button>
+                  <div className="flex gap-1 items-center">
+                    <div className="text-xs font-medium text-secondary leading-[13px]">
+                      Balance:&nbsp;
+                      {formatTokenAmountNumber({
+                        input: isWithdraw ? RWATokenBalance : USDCBalance,
+                        decimals: isWithdraw
+                          ? redemptionConfig?.RWAToken.decimals
+                          : subscriptionConfig?.USDCMock.decimals,
+                      })}
+                    </div>
+                    <button
+                      className="btn px-0 text-xs font-medium text-active leading-[14px]"
+                      onClick={() => {
+                        if (isWithdraw) {
+                          setRwaTokenAmount(RWATokenBalance.toString());
+                        } else {
+                          setUsdcAmount(USDCBalance.toString());
+                        }
+                      }}
+                    >
+                      Max
+                    </button>
+                  </div>
                 </div>
-              </div>
-              <div className="flex justify-between items-center gap-2 h-[43px]">
-                <NumberInput
-                  sx={{ backgroundColor: 'transparent' }}
-                  typography="h1"
-                  value={isWithdraw ? rwaTokenAmount : usdcAmount}
-                  onChange={isWithdraw ? setRwaTokenAmount : setUsdcAmount}
-                />
+                <div className="flex justify-between items-center gap-2 h-[43px]">
+                  <NumberInput
+                    sx={{ backgroundColor: 'transparent' }}
+                    typography="h1"
+                    value={isWithdraw ? rwaTokenAmount : usdcAmount}
+                    onChange={isWithdraw ? setRwaTokenAmount : setUsdcAmount}
+                  />
 
-                <div className="shrink-0 flex items-center gap-1">
-                  {isWithdraw ? (
-                    redemptionConfig ? (
+                  <div className="shrink-0 flex items-center gap-1">
+                    {isWithdraw ? (
+                      redemptionConfig ? (
+                        <Image
+                          src={redemptionConfig.RWAToken.logoURI}
+                          alt={redemptionConfig.RWAToken.name}
+                          width={24}
+                          height={24}
+                        />
+                      ) : null
+                    ) : subscriptionConfig ? (
                       <Image
-                        src={redemptionConfig.RWAToken.logoURI}
-                        alt={redemptionConfig.RWAToken.name}
+                        src={subscriptionConfig.USDCMock.logoURI}
+                        alt={subscriptionConfig.USDCMock.name}
                         width={24}
                         height={24}
                       />
-                    ) : null
-                  ) : subscriptionConfig ? (
-                    <Image
-                      src={subscriptionConfig.USDCMock.logoURI}
-                      alt={subscriptionConfig.USDCMock.name}
-                      width={24}
-                      height={24}
-                    />
-                  ) : null}
+                    ) : null}
 
-                  <div className="text-base font-semibold">
-                    {(isWithdraw
-                      ? redemptionConfig?.RWAToken.symbol
-                      : subscriptionConfig?.USDCMock.symbol) ?? '-'}
+                    <div className="text-base font-semibold">
+                      {(isWithdraw
+                        ? redemptionConfig?.RWAToken.symbol
+                        : subscriptionConfig?.USDCMock.symbol) ?? '-'}
+                    </div>
                   </div>
                 </div>
               </div>
+              {(isWithdraw ? isWithdrawExceeded : isDepositExceeded) && (
+                <div className="pt-1 text-xs text-[#FF4545] leading-[13px]">
+                  Maximum {isWithdraw ? 'withdraw' : 'deposit'}:&nbsp;
+                  {formatTokenAmountNumber({
+                    input: isWithdraw ? maxWithdrawAmount : maxDepositAmount,
+                    decimals: isWithdraw
+                      ? redemptionConfig?.RWAToken.decimals
+                      : subscriptionConfig?.USDCMock.decimals,
+                  })}
+                </div>
+              )}
             </div>
           </div>
           <div className="flex flex-col items-stretch gap-2">

@@ -33,6 +33,11 @@ contract Redemption is Ownable {
     event ExchangeRateSet(uint256 rate);
     event ClaimableSet(bool status);
     event UserRWABalanceUpdated(address user, uint256 amount);
+
+    modifier onlyManager() {
+        if (msg.sender != manager) revert OnlyManagerCanUpdateBalance();
+        _;
+    }
     
     constructor(uint256 _startTime, uint256 _endTime, uint256 _totalCap, uint256 _userCap, address _owner, address _manager) Ownable(_owner) {
         if (block.timestamp >= _startTime) revert StartTimeMustBeLaterThanCurrentTime();
@@ -80,8 +85,7 @@ contract Redemption is Ownable {
         claimRatio = _claimRatio;
     }
 
-    function addUserRWABalance(address user, uint256 amount) external {
-        if (msg.sender != manager) revert OnlyManagerCanUpdateBalance();
+    function addUserRWABalance(address user, uint256 amount) external onlyManager {
         if (totalBalance + amount > totalCap) revert TotalCapExceeded();
         if (userRWABalance[user] + amount > userCap) revert UserCapExceeded();
         userRWABalance[user] = userRWABalance[user] + amount;
@@ -89,8 +93,7 @@ contract Redemption is Ownable {
         emit UserRWABalanceUpdated(user, userRWABalance[user]);
     }
 
-    function resetUserRWABalance(address user) external {
-        if (msg.sender != manager) revert OnlyManagerCanUpdateBalance();
+    function resetUserRWABalance(address user) external onlyManager {
         if (totalBalance < userRWABalance[user]) {
             totalBalance = 0;
         } else {
@@ -100,7 +103,13 @@ contract Redemption is Ownable {
         emit UserRWABalanceUpdated(user, 0);
     }
 
+    // ========== View ==========
+
     function isActive() public view returns (bool) {
         return block.timestamp >= startTime && block.timestamp <= endTime;
+    }
+
+    function getUserBalance(address account) external view returns (uint256) {
+        return userRWABalance[account];
     }
 }

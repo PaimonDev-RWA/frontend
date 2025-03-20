@@ -32,6 +32,11 @@ contract Subscription is Ownable {
     event ClaimableSet(bool status);
     event UserUSDCBalanceUpdated(address user, uint256 amount);
 
+    modifier onlyManager() {
+        if (msg.sender != manager) revert OnlyManagerCanUpdateBalance();
+        _;
+    }
+
     constructor(uint256 _startTime, uint256 _endTime, uint256 _totalCap, uint256 _userCap, address _owner, address _manager) Ownable(_owner) {
         if (block.timestamp >= _startTime) revert StartTimeMustBeLaterThanCurrentTime();
         if (_startTime >= _endTime) revert StartTimeMustBeLessThanEndTime();
@@ -73,8 +78,7 @@ contract Subscription is Ownable {
         emit ClaimableSet(_claimable);
     }
 
-    function addUserUSDCBalance(address user, uint256 amount) external {
-        if (msg.sender != manager) revert OnlyManagerCanUpdateBalance();
+    function addUserUSDCBalance(address user, uint256 amount) external onlyManager {
         if (totalBalance + amount > totalCap) revert TotalCapExceeded();
         if (userUSDCBalance[user] + amount > userCap) revert UserCapExceeded();
         userUSDCBalance[user] = userUSDCBalance[user] + amount;
@@ -84,8 +88,7 @@ contract Subscription is Ownable {
 
     // Due to Blackstone's policy, "Shares not held for one year will be repurchased at 98% of NAV"
     // In the first year, only 98% of RWAToken can be claimed.
-    function claim(address user) external {
-        if (msg.sender != manager) revert OnlyManagerCanUpdateBalance();
+    function claim(address user) external onlyManager {
         uint256 userBalance = userUSDCBalance[user];
         uint256 claimableBalance = userBalance * 98 / 100;
         if (totalBalance < claimableBalance) {
@@ -98,8 +101,7 @@ contract Subscription is Ownable {
         emit UserUSDCBalanceUpdated(user, newBalance);
     }
 
-    function resetUserUSDCBalance(address user) external {
-        if (msg.sender != manager) revert OnlyManagerCanUpdateBalance();
+    function resetUserUSDCBalance(address user) external onlyManager {
         if (totalBalance < userUSDCBalance[user]) {
             totalBalance = 0;
         } else {
@@ -111,5 +113,11 @@ contract Subscription is Ownable {
 
     function isActive() public view returns (bool) {
         return block.timestamp >= startTime && block.timestamp <= endTime;
+    }
+
+    // ========== View ==========
+
+    function getUserBalance(address account) external view returns (uint256) {
+        return userUSDCBalance[account];
     }
 }

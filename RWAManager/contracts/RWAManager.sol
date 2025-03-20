@@ -4,6 +4,8 @@ pragma solidity 0.8.25;
 import {ERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
 import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
 import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
+import {MerkleProof} from "@openzeppelin/contracts/utils/cryptography/MerkleProof.sol";
+
 import {Subscription} from "./Subscription.sol";
 import {Redemption} from "./Redemption.sol";
 import {RWAToken} from "./RWAToken.sol";
@@ -25,15 +27,19 @@ contract RWAManager is Ownable, ReentrancyGuard {
     error InsufficientUSDCInContract();
     error SubscriptionContractAlreadyExists();
     error RedemptionContractAlreadyExists();
+    error OnlyAdminCanCall();
+    error InvalidMerkleProof();
 
     mapping(uint256 => address) public subscriptionContracts;
     mapping(uint256 => address) public redemptionContracts;
     mapping(address => bool) public blacklistedAddresses;
+    mapping(address => bool) public admins;
 
     ERC20 public immutable USDC;
     RWAToken public immutable RWA_TOKEN;
     uint8 public immutable USDC_DECIMALS;
     address public feeReceiver;
+    bytes32 public merkleRoot;
 
     event SubscriptionContractCreated(uint256 period, address contractAddress);
     event RedemptionContractCreated(uint256 period, address contractAddress);
@@ -44,7 +50,9 @@ contract RWAManager is Ownable, ReentrancyGuard {
     event USDCClaimed(address user, uint256 period, uint256 amount);
     event RefundRWA(address user, uint256 amount);
     event FeeReceiverUpdated(address oldFeeReceiver, address newFeeReceiver);
+    event MerkleRootUpdated(bytes32 oldRoot, bytes32 newRoot);
     event SetBlacklist(address account, bool flag);
+    event SetAdmin(address account, bool flag);
 
     constructor(address rwaToken, address usdc) Ownable(msg.sender) {
         if (rwaToken == address(0)) revert InvalidRwaTokenAddress();
@@ -55,13 +63,34 @@ contract RWAManager is Ownable, ReentrancyGuard {
         feeReceiver = msg.sender;
     }
 
+    modifier onlyAdmin() {
+        if (admins[msg.sender] == false) revert OnlyAdminCanCall();
+        _;
+    }
+
+    modifier validProof(bytes32[] calldata proof) {
+        if (_verify(msg.sender, proof) == false) revert InvalidMerkleProof();
+        _;
+    }
+
     // ========== Owner ==========
+
+    function setMerkleRoot(bytes32 _root) external onlyAdmin {
+        bytes32 oldRoot = merkleRoot;
+        merkleRoot = _root;
+        emit MerkleRootUpdated(oldRoot, merkleRoot);
+    }
 
     function setFeeReceiver(address _feeReceiver) external onlyOwner {
         if (_feeReceiver == address(0)) revert InvalidFeeReceiver();
         address oldFeeReceiver = feeReceiver;
         feeReceiver = _feeReceiver;
         emit FeeReceiverUpdated(oldFeeReceiver, _feeReceiver);
+    }
+
+    function setAdmin(address account, bool flag) external onlyOwner {
+        admins[account] = flag;
+        emit SetAdmin(account, flag);
     }
 
     function setBlacklist(address account, bool flag) external onlyOwner {
@@ -98,7 +127,7 @@ contract RWAManager is Ownable, ReentrancyGuard {
 
     // ========== User ==========
 
-    function subscribe(uint256 period, uint256 amount) external nonReentrant {
+    function subscribe(uint256 period, uint256 amount, bytes32[] calldata proof) external nonReentrant validProof(proof) {
         if (blacklistedAddresses[msg.sender]) revert AccountBlacklisted();
         if (subscriptionContracts[period] == address(0)) revert InvalidPeriod();
         if (amount == 0) revert InvalidAmount();
@@ -131,7 +160,7 @@ contract RWAManager is Ownable, ReentrancyGuard {
         if (!success) revert USDCTransferFailed();
     }
 
-    function claimRWAToken(uint256 period) external {
+    function claimRWAToken(uint256 period) external returns (uint256 rwaAmount) {
         if (subscriptionContracts[period] == address(0)) revert InvalidPeriod();
         Subscription subscription = Subscription(subscriptionContracts[period]);
         if (!subscription.claimable()) revert NotClaimable();
@@ -142,14 +171,14 @@ contract RWAManager is Ownable, ReentrancyGuard {
         
         uint256 rate = subscription.rate();
         if (rate == 0) revert ExchangeRateNotSet();
-        uint256 rwaAmount = _convertUSDCToRWA(usdcAmount, rate);
+        rwaAmount = _convertUSDCToRWA(usdcAmount, rate);
         
         subscription.claim(msg.sender);
         RWA_TOKEN.mintByManager(msg.sender, rwaAmount);
         emit RWATokenClaimed(msg.sender, period, rwaAmount);
     }
 
-    function claimReserveRWAToken(uint256 period) external {
+    function claimReserveRWAToken(uint256 period) external returns (uint256 rwaAmount) {
         if (subscriptionContracts[period] == address(0)) revert InvalidPeriod();
         Subscription subscription = Subscription(subscriptionContracts[period]);
         if (!subscription.claimable()) revert NotClaimable();
@@ -159,14 +188,14 @@ contract RWAManager is Ownable, ReentrancyGuard {
         
         uint256 rate = subscription.rate();
         if (rate == 0) revert ExchangeRateNotSet();
-        uint256 rwaAmount = _convertUSDCToRWA(usdcAmount, rate);
+        rwaAmount = _convertUSDCToRWA(usdcAmount, rate);
         
         subscription.resetUserUSDCBalance(msg.sender);
         RWA_TOKEN.mintByManager(msg.sender, rwaAmount);
         emit RWATokenClaimed(msg.sender, period, rwaAmount);
     }
 
-    function redeem(uint256 period, uint256 amount) external nonReentrant {
+    function redeem(uint256 period, uint256 amount, bytes32[] calldata proof) external nonReentrant validProof(proof) {
         if (redemptionContracts[period] == address(0)) revert InvalidPeriod();
         if (amount == 0) revert InvalidAmount();
         
@@ -195,7 +224,7 @@ contract RWAManager is Ownable, ReentrancyGuard {
         emit RedeemCanceled(msg.sender, period, amount);
     }
 
-    function claimUSDC(uint256 period) external nonReentrant {
+    function claimUSDC(uint256 period) external nonReentrant returns (uint256 usdcAmount) {
         if (redemptionContracts[period] == address(0)) revert InvalidPeriod();
         Redemption redemption = Redemption(redemptionContracts[period]);
         if (!redemption.claimable()) revert NotClaimable();
@@ -208,7 +237,7 @@ contract RWAManager is Ownable, ReentrancyGuard {
         
         uint256 rate = redemption.rate();
         if (rate == 0) revert ExchangeRateNotSet();
-        uint256 usdcAmount = _convertRWAToUSDC(redeemableAmount, rate);
+        usdcAmount = _convertRWAToUSDC(redeemableAmount, rate);
         if (USDC.balanceOf(address(this)) < usdcAmount) revert InsufficientUSDCInContract();
         
         redemption.resetUserRWABalance(msg.sender);
@@ -219,6 +248,8 @@ contract RWAManager is Ownable, ReentrancyGuard {
         RWA_TOKEN.mintByManager(msg.sender, refundAmount);
         emit RefundRWA(msg.sender, refundAmount);
     }
+
+    // ========== Internal Helpers ==========
 
     function _convertUSDCToRWA(uint256 usdcAmount, uint256 rate) internal view returns (uint256) {
         // Scale USDC amount to 18 decimals to match RWA's decimal precision.
@@ -235,5 +266,28 @@ contract RWAManager is Ownable, ReentrancyGuard {
 
         // Convert the result to USDC's native decimals.
         return usdcAmountScaled / (10 ** (18 - USDC_DECIMALS));
+    }
+
+    function _verify(address account, bytes32[] calldata proof) internal view returns (bool) {
+        bytes32 leaf = keccak256(abi.encodePacked(account));
+        return MerkleProof.verify(proof, merkleRoot, leaf);
+    }
+
+    // ========== View ==========
+
+    function getSubscriptionBalance(uint256 period, address account) external view returns (uint256) {
+        if (subscriptionContracts[period] == address(0)) revert InvalidPeriod();
+        Subscription subscription = Subscription(subscriptionContracts[period]);
+        return subscription.getUserBalance(account);
+    }
+
+    function getRedemptionBalance(uint256 period, address account) external view returns (uint256) {
+        if (redemptionContracts[period] == address(0)) revert InvalidPeriod();
+        Redemption redemption = Redemption(redemptionContracts[period]);
+        return redemption.getUserBalance(account);
+    }
+
+    function verify(address account, bytes32[] calldata proof) external view returns (bool) {
+        return _verify(account, proof);
     }
 }

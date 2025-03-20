@@ -38,7 +38,7 @@ const SepoliaChainConfig: ChainConfigI = {
   chainId: ChainId.SEPOLIA,
   logo: 'https://images.dodoex.io/LFqCKk8miFwhyTUGfvFVQtE-AUW_jiBFf595A95C-JE/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy91cGxvYWRfaW1nXzQ1NjYwMjBfMjAyMzA4MTUwODEzNDg0NjEud2VicA.webp',
   RWAManagerConfig: {
-    '0x51df1eee18cC6280B43C628eF014eAad2f2162c7': {
+    '0x3378D3E726F4B9CF29e12F5463EC159fC0E46798': {
       USDCMock: {
         decimals: 6,
         logoURI:

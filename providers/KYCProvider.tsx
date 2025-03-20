@@ -264,6 +264,11 @@ export function KYCProvider({ children }: React.PropsWithChildren) {
         data: { checks, token, proofs },
       } = result;
 
+      // const {
+      //   data: { checks, token },
+      // } = result;
+      // const proofs = kycApiResponse.data.proofs;
+
       if (!checks || checks.length === 0) {
         return {
           type: 'unverified',
