@@ -78,7 +78,7 @@ export default function ConnectWalletBtn() {
           </button>
         </WalletPendingBtn>
 
-        {kyc.type === 'unverified' && (
+        {(kyc.type === 'unverified' || kyc.type === 'failed') && (
           <button
             className="btn gap-1 bg-[#F990151A] px-2 py-1 rounded-[20px]"
             disabled={!kyc.token}
@@ -118,6 +118,15 @@ export default function ConnectWalletBtn() {
                 fill="#F99015"
               />
             </svg>
+          </button>
+        )}
+        {kyc.type === 'pending' && (
+          <button
+            className="btn gap-1 bg-[#0000000F] px-2 py-1 rounded-[20px]"
+            disabled
+          >
+            <Loading className="w-5 text-[#00000080] animate-spin" />
+            <div className="text-xs text-[#00000080]">Verifying KYC…</div>
           </button>
         )}
       </div>

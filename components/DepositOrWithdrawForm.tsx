@@ -9,6 +9,7 @@ import {
   encodeRWAManagerSubscribe,
   fetchERC20HelperIsERC20,
 } from '@dodoex/dodo-contract-request';
+import { Loading } from '@dodoex/icons';
 import { useWalletStore } from '@dodoex/wallet-web3';
 import { formatTokenAmountNumber } from '@dodoex/widgets';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -55,12 +56,14 @@ export interface DepositFormProps {
   subscription: StatisticsI['data']['subscription'][number] | undefined;
   redemption: StatisticsI['data']['redemption'][number] | undefined;
   infoVisible: boolean;
+  onClose?: () => void;
 }
 
 export const DepositOrWithdrawForm = ({
   subscription,
   redemption,
   infoVisible,
+  onClose,
 }: DepositFormProps) => {
   const { account } = useWalletStore();
   const execute = useSubmissionExecute();
@@ -290,6 +293,12 @@ export const DepositOrWithdrawForm = ({
       return {
         disabled: true,
         text: 'Checking your KYC status…',
+      };
+    }
+    if (kyc.type !== 'verified') {
+      return {
+        disabled: true,
+        text: 'Deposit USDC',
       };
     }
     if (!subscriptionConfig) {
@@ -618,15 +627,44 @@ export const DepositOrWithdrawForm = ({
                 will incur a <span className="text-[#1539A3]">2% penalty</span>
               </div>
             </div>
+            {kyc.type === 'failed' && (
+              <div className="flex items-start gap-2 p-3 border border-[#F99015] rounded-lg bg-[#F990151A">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 18 18"
+                  fill="none"
+                >
+                  <path
+                    d="M0.75 15.75L9 1.5L17.25 15.75H0.75ZM3.3375 14.25H14.6625L9 4.5L3.3375 14.25ZM9 13.5C9.2125 13.5 9.39062 13.4281 9.53438 13.2844C9.67813 13.1406 9.75 12.9625 9.75 12.75C9.75 12.5375 9.67813 12.3594 9.53438 12.2156C9.39062 12.0719 9.2125 12 9 12C8.7875 12 8.60938 12.0719 8.46563 12.2156C8.32188 12.3594 8.25 12.5375 8.25 12.75C8.25 12.9625 8.32188 13.1406 8.46563 13.2844C8.60938 13.4281 8.7875 13.5 9 13.5ZM8.25 11.25H9.75V7.5H8.25V11.25Z"
+                    fill="#F99015"
+                  />
+                </svg>
+                <div className="text-sm text-[#F99015] font-medium">
+                  Verify KYC failed, please try again.
+                  <a
+                    className="underline"
+                    href="https://www.google.com"
+                    target="_blank"
+                  >
+                    Why failed?
+                  </a>
+                </div>
+              </div>
+            )}
           </div>
           <div className="mt-auto flex items-center items-stretch gap-2">
-            {isWithdraw
-              ? null
-              : kyc.type === 'unverified' && (
+            {isWithdraw ? null : (
+              <>
+                {(kyc.type === 'unverified' || kyc.type === 'failed') && (
                   <button
                     className="basis-full btn flex-row items-center justify-center primary gap-2 px-3 py-2 h-[52px] text-lg font-medium leading-[20px]"
                     disabled={!kyc.token}
                     onClick={() => {
+                      if (infoVisible && onClose) {
+                        onClose();
+                      }
                       startVerification({
                         token: kyc.token,
                         callback: () => {
@@ -653,12 +691,25 @@ export const DepositOrWithdrawForm = ({
                     Verify KYC
                   </button>
                 )}
+                {kyc.type === 'pending' && (
+                  <button
+                    className="basis-full btn flex-row items-center justify-center primary gap-2 py-2 h-[52px] text-lg font-medium leading-[20px]"
+                    disabled
+                  >
+                    <Loading className="w-5 text-[#00000080] animate-spin" />
+                    Verifying KYC…
+                  </button>
+                )}
+              </>
+            )}
             <button
               className="basis-full btn flex-row items-center justify-center primary gap-2 px-3 py-2 h-[52px] text-lg font-medium leading-[20px]"
               disabled={isWithdraw ? withdrawBtn.disabled : depositBtn.disabled}
               onClick={isWithdraw ? withdrawBtn.onClick : depositBtn.onClick}
             >
-              {isWithdraw ? null : (
+              {isWithdraw ||
+              kyc.type === 'loading' ||
+              kyc.type === 'verified' ? null : (
                 <svg
                   width="21"
                   height="20"
@@ -670,7 +721,7 @@ export const DepositOrWithdrawForm = ({
                   <path
                     d="M7.67227 14.5V14.128C7.67227 13.784 7.73627 13.468 7.86427 13.18C8.00027 12.884 8.17627 12.616 8.39227 12.376C8.61627 12.136 8.86427 11.908 9.13627 11.692C9.40827 11.476 9.68427 11.268 9.96427 11.068C10.3323 10.804 10.6723 10.54 10.9843 10.276C11.2963 10.012 11.5483 9.728 11.7403 9.424C11.9403 9.12 12.0403 8.78 12.0403 8.404C12.0403 8.188 11.9883 7.988 11.8843 7.804C11.7883 7.62 11.6363 7.472 11.4283 7.36C11.2203 7.24 10.9483 7.18 10.6123 7.18C10.2443 7.18 9.94427 7.244 9.71227 7.372C9.48827 7.492 9.32027 7.66 9.20827 7.876C9.10427 8.084 9.05227 8.328 9.05227 8.608V9.1H7.80427C7.79627 9.06 7.78827 9 7.78027 8.92C7.77227 8.84 7.76827 8.74 7.76827 8.62C7.76827 8.028 7.90027 7.552 8.16427 7.192C8.43627 6.824 8.79227 6.556 9.23227 6.388C9.68027 6.212 10.1603 6.124 10.6723 6.124C11.1683 6.124 11.5843 6.196 11.9203 6.34C12.2643 6.476 12.5363 6.66 12.7363 6.892C12.9443 7.124 13.0923 7.38 13.1803 7.66C13.2763 7.94 13.3243 8.212 13.3243 8.476C13.3243 8.86 13.2563 9.208 13.1203 9.52C12.9923 9.832 12.8083 10.124 12.5683 10.396C12.3363 10.668 12.0603 10.932 11.7403 11.188C11.4283 11.436 11.0923 11.684 10.7323 11.932C10.5083 12.084 10.2883 12.24 10.0723 12.4C9.86427 12.56 9.68027 12.724 9.52027 12.892C9.36027 13.052 9.25227 13.208 9.19627 13.36H13.3723V14.5H7.67227Z"
                     fill="black"
-                    fill-opacity="0.3"
+                    fillOpacity="0.3"
                   />
                 </svg>
               )}

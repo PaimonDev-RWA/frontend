@@ -267,6 +267,7 @@ export default function Page() {
           subscription={subscription?.[0]}
           redemption={redemption?.[0]}
           infoVisible={true}
+          onClose={() => setDepositDialogOpen(false)}
         />
       </HowToJoinModal>
     </>
