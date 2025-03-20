@@ -12,6 +12,8 @@ import Tooltip from '../Tooltip';
 import { TransactionList } from './ActivityList';
 import { useTransactionList } from '@/hooks/useTransactionList';
 import { SINGLE_CHAIN_ID } from '@/constants/config';
+import { startVerification, useKYC } from '@/providers/KYCProvider';
+import { useQueryClient } from '@tanstack/react-query';
 
 function WalletPendingBtn(props: React.PropsWithChildren) {
   const { account } = useWalletStore();
@@ -54,32 +56,71 @@ export default function ConnectWalletBtn() {
   const account = useWalletStore((state) => state.account);
   const open = useGlobalStatus((state) => state.openConnectWallet);
 
-  // if (account) {
-  //   return (
-  //     <button
-  //       className="btn gap-2 bg-paperDarkContrast text-sm h-10 pr-4"
-  //       onClick={() => startVerification()}
-  //     >
-  //       Start verification
-  //     </button>
-  //   );
-  // }
+  const queryClient = useQueryClient();
+  const { kyc } = useKYC();
 
   return (
     <>
-      <WalletPendingBtn>
-        <button
-          className="btn gap-2 bg-paperDarkContrast text-sm h-10 pr-4"
-          onClick={() => useGlobalStatus.setState({ openConnectWallet: true })}
-        >
-          <WalletIcon />
-          {account ? (
-            truncatePoolAddress(account)
-          ) : (
-            <Trans>Connect a wallet</Trans>
-          )}
-        </button>
-      </WalletPendingBtn>
+      <div className="flex items-center gap-2 bg-paperDarkContrast h-10 px-2">
+        <WalletPendingBtn>
+          <button
+            className="btn text-sm gap-2 px-0"
+            onClick={() =>
+              useGlobalStatus.setState({ openConnectWallet: true })
+            }
+          >
+            <WalletIcon />
+            {account ? (
+              truncatePoolAddress(account)
+            ) : (
+              <Trans>Connect a wallet</Trans>
+            )}
+          </button>
+        </WalletPendingBtn>
+
+        {kyc.type === 'unverified' && (
+          <button
+            className="btn gap-1 bg-[#F990151A] px-2 py-1 rounded-[20px]"
+            disabled={!kyc.token}
+            onClick={() => {
+              startVerification({
+                token: kyc.token,
+                callback: () => {
+                  queryClient.invalidateQueries({
+                    queryKey: ['common-kyc'],
+                  });
+                },
+              });
+            }}
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 18 18"
+              fill="none"
+            >
+              <path
+                d="M0.75 15.75L9 1.5L17.25 15.75H0.75ZM3.3375 14.25H14.6625L9 4.5L3.3375 14.25ZM9 13.5C9.2125 13.5 9.39062 13.4281 9.53438 13.2844C9.67813 13.1406 9.75 12.9625 9.75 12.75C9.75 12.5375 9.67813 12.3594 9.53438 12.2156C9.39062 12.0719 9.2125 12 9 12C8.7875 12 8.60938 12.0719 8.46563 12.2156C8.32188 12.3594 8.25 12.5375 8.25 12.75C8.25 12.9625 8.32188 13.1406 8.46563 13.2844C8.60938 13.4281 8.7875 13.5 9 13.5ZM8.25 11.25H9.75V7.5H8.25V11.25Z"
+                fill="#F99015"
+              />
+            </svg>
+            <div className="text-xs text-[#F99015]">Verify KYC</div>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 18 18"
+              fill="none"
+            >
+              <path
+                d="M9.45024 9L6.00024 5.55L7.05024 4.5L11.5502 9L7.05024 13.5L6.00024 12.45L9.45024 9Z"
+                fill="#F99015"
+              />
+            </svg>
+          </button>
+        )}
+      </div>
       <WalletDialog
         open={open}
         onClose={() => useGlobalStatus.setState({ openConnectWallet: false })}

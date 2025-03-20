@@ -77,7 +77,7 @@ export default function Holding() {
           isSub: filter === 'Deposit' ? '1' : '0',
           isRedem: filter === 'Withdraw' ? '1' : '0',
           claimable: filter === 'Claimable' ? '1' : '0',
-          ongoing: type === 'ongoing' ? '1' : '0',
+          ongoing: type === 'ongoing' ? '1' : '2',
         };
         const searchParams = new URLSearchParams(fixedParams);
         if (productId) {

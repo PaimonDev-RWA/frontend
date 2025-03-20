@@ -11,6 +11,7 @@ import { createTheme, CssBaseline, ThemeProvider } from '@dodoex/components';
 import { QueryClientProvider } from '@tanstack/react-query';
 import React from 'react';
 import { ContractRequestProvider } from './ContractRequestProvider';
+import { KYCProvider } from './KYCProvider';
 
 function QueryClientAfterProvider({ children }: React.PropsWithChildren) {
   useSubscribeGraphql();
@@ -39,7 +40,9 @@ export default function ClientProvider({ children }: React.PropsWithChildren) {
       <CssBaseline />
       <ContractRequestProvider>
         <QueryClientProvider client={queryClient}>
-          <QueryClientAfterProvider>{children}</QueryClientAfterProvider>
+          <QueryClientAfterProvider>
+            <KYCProvider>{children}</KYCProvider>
+          </QueryClientAfterProvider>
         </QueryClientProvider>
       </ContractRequestProvider>
     </ThemeProvider>
