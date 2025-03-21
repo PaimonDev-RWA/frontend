@@ -118,7 +118,7 @@ const kycApiResponse = {
       createdAt: '2025-03-20T05:29:56.419Z',
     },
     token:
-      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwYXlsb2FkIjoiWlRnd1lXVmlZamMzT0RCak9EUm1aalJtT0dKaVltTTRPR05sTlRReE9HVXdOR0UwTnpVeU1tTXpNakpqTldZd1pUVTFZakE1WldNek56UTRZemswTVRNMVlUWTJaRGxtT0Rsak16azBOMkk1T1RSbVlUVTJOVFExWldZM00yVmtaak0yT0RkbE1tUXlaakkyTVRCa1lUaGlZek15TldVMk5tVTRORFl6WW1JNFpUVTBOR1ZpTkdFek9HUmtaRGhsWkRaaE1XWXlaRFkzTjJJd09EQmlZV0poWldKa1ltWXhOalV6TWpaa09EYzVZalZqWlRjNVl6WmhPVEZrWVRZMk9UbGhOR0kzTWpWaE5UaGxOakl6TURjNE5UbG1aVFJoWlRFeU56TTJaR1l5TnpaaFlqY3hZVEl5TWprME1qazNNelkyWWpZMU5UUmpNbVZsWldJMU9HSmpZVEE0TVdVeU9XUTNNMkV6TVdReU5EZGpaRFV5TW1FMU5EVXhPRGRsWkdZek5qSXlOVGszTmpVM05UQXdZMlppTURVMlpUa3hZMkZoTWpNM05qUT0iLCJ1cmxzIjp7ImFwaSI6Imh0dHBzOi8vYXBpLmNvbXBseWN1YmUuY29tIiwic3luYyI6IndzczovL3hkcy5jb21wbHljdWJlLmNvbSIsImNyb3NzRGV2aWNlIjoiaHR0cHM6Ly94ZC5jb21wbHljdWJlLmNvbSJ9LCJvcHRpb25zIjp7ImhpZGVDb21wbHlDdWJlTG9nbyI6ZmFsc2UsImVuYWJsZUN1c3RvbUxvZ28iOnRydWUsImVuYWJsZVRleHRCcmFuZCI6dHJ1ZSwiZW5hYmxlQ3VzdG9tQ2FsbGJhY2tzIjp0cnVlLCJlbmFibGVOZmMiOmZhbHNlLCJpZGVudGl0eUNoZWNrTGl2ZW5lc3NBdHRlbXB0cyI6NSwiZG9jdW1lbnRJbmZsaWdodFRlc3RBdHRlbXB0cyI6MiwibmZjUmVhZEF0dGVtcHRzIjo1LCJlbmFibGVBZGRyZXNzQXV0b2NvbXBsZXRlIjp0cnVlLCJlbmFibGVXaGl0ZUxhYmVsaW5nIjpmYWxzZX0sImlhdCI6MTc0MjQ1Nzg5OCwiZXhwIjoxNzQyNDYxNDk4fQ.y2ymv9h51a85l_ARAmaz-NwaATXYSBlVWO4xBfk7-1g',
+      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwYXlsb2FkIjoiWlRnd1lXVmlZamMzT0RCak9EUm1aalJtT0dKaVltTTRPR05sTlRReE9HVXdOR0UwTnpVeU1tTXpNakpqTldZd1pUVTFZakE1WldNek56UTRZemswTVRNMVlUWTJaRGxtT0Rsak16azBOMkk1T1RSbVlUVTJOVFExWldZM00yVmtaak0yT0RkbE1tUXlaakkyTVRCa1lUaGlZek15TldVMk5tVTRORFl6WW1JNFpUVTBOR1ZpTkdFek9HUmtaRGhsWkRaaE1XWXlaRFkzTjJJd09EQmlZV0poWldKa1ltWXhOalV6TWpaa09EYzVZalZqWlRjNVl6WmhPVEZrWVRZMk9UbGhOR0kzTWpWaE5UaGxOakl6TURjNE5UbG1aVFJoWlRFeU56TTJaR1ptTWpBNFlqVXlOakZsWVdWa1lUSXhPREZsTjJJd056a3hZV0V4TW1FMU9HWTFaR1poTUdJMk56RTBNR000WVRZMU5qRTNPRE0zTlRVNFpURmlNV1EyIiwidXJscyI6eyJhcGkiOiJodHRwczovL2FwaS5jb21wbHljdWJlLmNvbSIsInN5bmMiOiJ3c3M6Ly94ZHMuY29tcGx5Y3ViZS5jb20iLCJjcm9zc0RldmljZSI6Imh0dHBzOi8veGQuY29tcGx5Y3ViZS5jb20ifSwib3B0aW9ucyI6eyJoaWRlQ29tcGx5Q3ViZUxvZ28iOmZhbHNlLCJlbmFibGVDdXN0b21Mb2dvIjp0cnVlLCJlbmFibGVUZXh0QnJhbmQiOnRydWUsImVuYWJsZUN1c3RvbUNhbGxiYWNrcyI6dHJ1ZSwiZW5hYmxlTmZjIjpmYWxzZSwiaWRlbnRpdHlDaGVja0xpdmVuZXNzQXR0ZW1wdHMiOjUsImRvY3VtZW50SW5mbGlnaHRUZXN0QXR0ZW1wdHMiOjIsIm5mY1JlYWRBdHRlbXB0cyI6NSwiZW5hYmxlQWRkcmVzc0F1dG9jb21wbGV0ZSI6dHJ1ZSwiZW5hYmxlV2hpdGVMYWJlbGluZyI6ZmFsc2V9LCJpYXQiOjE3NDI1MjQ1NTcsImV4cCI6MTc0MjUyODE1N30.Gt5y4UnMqL2n65msM9imetHmAWzlBgO9vR_Q0TJwvUM',
     checks: [
       {
         id: '67dbc0c1b9cbac0008274a04',
@@ -200,8 +200,10 @@ const kycApiResponse = {
     proofs: [
       '0x24c7236161fa203ed5a791966840ac205c0fef0195d48aaccfb7beca4f8c9486',
       '0xfb14e691be16634fedbaa58bb379e319b46be0d9920dabd5a315603bded75c0d',
-      '0xf4e7101fcb9557d186a207d2a453e882a0ccea9e31d0e3a971317ef3c852ce13',
+      '0x10437fa7b39a54cfb94dc48b018d5eb671887acf115e482ef0fdbd26dc8f301e',
     ],
+    // 0-not kyc, 1-pending 2-complete 3-failed
+    status: 2,
   },
   message: '请求成功',
 };
@@ -261,36 +263,26 @@ export function KYCProvider({ children }: React.PropsWithChildren) {
         throw new Error(result.message);
       }
       const {
-        data: { checks, token, proofs },
+        data: { token, proofs, status },
       } = result;
 
-      // const {
-      //   data: { checks, token },
-      // } = result;
-      // const proofs = kycApiResponse.data.proofs;
-
-      if (!checks || checks.length === 0) {
+      if (status === 0) {
         return {
           type: 'unverified',
           token,
         };
       }
 
-      const clearChecks = checks.filter(
-        (check) =>
-          check.status === 'complete' && check.result.outcome === 'clear',
-      );
-
-      if (clearChecks.length === 0) {
+      if (status === 1) {
         return {
-          type: 'failed',
-          token,
+          type: 'pending',
         };
       }
 
-      if (!proofs || proofs.length === 0 || !proofs[0]) {
+      if (status === 3) {
         return {
-          type: 'pending',
+          type: 'failed',
+          token,
         };
       }
 

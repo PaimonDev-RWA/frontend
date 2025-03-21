@@ -1,4 +1,4 @@
-import { ChainConfig, RWAToken } from '@/constants/config';
+import { ChainConfig } from '@/constants/config';
 import { useContractRequest } from '@/providers/ContractRequestProvider';
 import { startVerification, useKYC } from '@/providers/KYCProvider';
 import { OpCode } from '@/submission/spec';
