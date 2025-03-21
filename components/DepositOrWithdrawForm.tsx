@@ -583,7 +583,7 @@ export const DepositOrWithdrawForm = ({
     if (!redemptionConfig) {
       return {
         disabled: true,
-        text: `Provide ${RWAToken.symbol}`,
+        text: 'Request withdraw',
       };
     }
     const rwaTokenAmountBN = new BigNumber(rwaTokenAmount).dp(
@@ -603,7 +603,7 @@ export const DepositOrWithdrawForm = ({
     if (isWithdrawExceeded) {
       return {
         disabled: true,
-        text: `Provide ${redemptionConfig.RWAToken.symbol}`,
+        text: 'Request withdraw',
       };
     }
     if (rwaTokenAmountBN.gt(RWATokenBalance)) {
@@ -615,12 +615,12 @@ export const DepositOrWithdrawForm = ({
     if (redeemMutation.isPending) {
       return {
         disabled: true,
-        text: 'Providing...',
+        text: 'Requesting withdraw...',
       };
     }
     return {
       disabled: false,
-      text: `Provide ${redemptionConfig.RWAToken.symbol}`,
+      text: 'Request withdraw',
       onClick: () => redeemMutation.mutate(),
     };
   }, [
@@ -747,7 +747,9 @@ export const DepositOrWithdrawForm = ({
               >
                 <div className="flex justify-between items-center">
                   <div className="text-sm font-medium text-secondary leading-[15px]">
-                    {isWithdraw ? 'Withdraw token' : 'Deposit token'}
+                    {isWithdraw
+                      ? `Provide ${redemptionConfig?.RWAToken.symbol}`
+                      : 'Deposit token'}
                   </div>
                   <div className="flex gap-1 items-center">
                     <div className="text-xs font-medium text-secondary leading-[13px]">
