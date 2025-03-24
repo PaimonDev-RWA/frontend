@@ -444,6 +444,7 @@ export const DepositOrWithdrawForm = ({
           USDCQuery.refetch();
           RWATokenQuery.refetch();
           userDepositQuery.refetch();
+          setUsdcAmount('');
         },
       });
       return result;
@@ -484,6 +485,7 @@ export const DepositOrWithdrawForm = ({
           USDCQuery.refetch();
           RWATokenQuery.refetch();
           userRedeemQuery.refetch();
+          setRwaTokenAmount('');
         },
       });
       return result;
@@ -872,7 +874,7 @@ export const DepositOrWithdrawForm = ({
               </div>
             </div>
             {kyc.type === 'failed' && (
-              <div className="flex items-start gap-2 p-3 border border-[#F99015] rounded-lg bg-[#F990151A">
+              <div className="flex items-start gap-2 p-3 border border-[#F99015] rounded-lg bg-[#F990151A]">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   width="18"

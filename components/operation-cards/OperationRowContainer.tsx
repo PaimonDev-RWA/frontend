@@ -28,11 +28,11 @@ export const OperationRowContainer = ({
   backgroundColor,
 }: OperationRowContainerProps) => {
   return (
-    <div className="group flex items-center gap-3">
+    <div className="flex items-center gap-3">
       <div
         className={clsx(
           'w-[285px] grow-0 shrink-0 flex',
-          disabled ? 'opacity-30 group-hover:opacity-100' : 'opacity-100',
+          disabled ? 'opacity-30' : 'opacity-100',
         )}
       >
         <div
@@ -50,7 +50,7 @@ export const OperationRowContainer = ({
       <div
         className={clsx(
           'w-[285px] grow-0 shrink-0 flex flex-col gap-3 items-start',
-          disabled ? 'opacity-30 group-hover:opacity-100' : 'opacity-100',
+          disabled ? 'opacity-30' : 'opacity-100',
         )}
       >
         <div className="text-sm leading-[15px] text-secondary font-medium">
@@ -63,7 +63,7 @@ export const OperationRowContainer = ({
       <div
         className={clsx(
           'w-[285px] grow-0 shrink-0 flex flex-col gap-3 items-start',
-          disabled ? 'opacity-30 group-hover:opacity-100' : 'opacity-100',
+          disabled ? 'opacity-30' : 'opacity-100',
         )}
       >
         <div className="text-sm leading-[15px] text-secondary font-medium">

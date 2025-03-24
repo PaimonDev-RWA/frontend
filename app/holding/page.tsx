@@ -234,14 +234,15 @@ export default function Holding() {
               const now = Date.now() / 1000;
               const isDeposit = item.type === 'sub';
 
+              const row1Ended = now > item.endTime;
               const row1Disabled =
                 item.startTime <= 0 ||
                 item.endTime <= 0 ||
                 now < item.startTime ||
-                now > item.endTime;
+                row1Ended;
 
-              const row2Disabled =
-                item.claimableTime <= 0 || item.claimableTime > now;
+              const row2NotStarted = item.claimableTime > now;
+              const row2Disabled = item.claimableTime <= 0 || row2NotStarted;
 
               const config = ChainConfig.RWAManagerConfig[item.rwaManager];
 
@@ -278,7 +279,20 @@ export default function Holding() {
                         : 'Request Withdraw'
                     }
                     icon={
-                      isDeposit ? (
+                      row1Ended ? (
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="24"
+                          height="25"
+                          viewBox="0 0 24 25"
+                          fill="none"
+                        >
+                          <path
+                            d="M9.54998 18.5L3.84998 12.8L5.27498 11.375L9.54998 15.65L18.725 6.47498L20.15 7.89998L9.54998 18.5Z"
+                            fill={isDeposit ? '#3CA26F' : '#EFAF09'}
+                          />
+                        </svg>
+                      ) : isDeposit ? (
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
                           width="24"
@@ -373,11 +387,11 @@ export default function Holding() {
                         >
                           <path
                             d="M21 12.5C21 13.75 20.7625 14.9208 20.2875 16.0125C19.8125 17.1042 19.1708 18.0542 18.3625 18.8625C17.5542 19.6708 16.6042 20.3125 15.5125 20.7875C14.4208 21.2625 13.25 21.5 12 21.5C10.75 21.5 9.57917 21.2625 8.4875 20.7875C7.39583 20.3125 6.44583 19.6708 5.6375 18.8625C4.82917 18.0542 4.1875 17.1042 3.7125 16.0125C3.2375 14.9208 3 13.75 3 12.5L5 12.5C5 14.45 5.67917 16.1042 7.0375 17.4625C8.39583 18.8208 10.05 19.5 12 19.5C13.95 19.5 15.6042 18.8208 16.9625 17.4625C18.3208 16.1042 19 14.45 19 12.5L21 12.5Z"
-                            fill="black"
+                            fill="#3CA26F"
                           />
                           <path
                             d="M8.42891 9.1L7.00391 10.5L12.0039 15.5L17.0039 10.5L15.6039 9.1L13.0039 11.675L13.0039 3.5L11.0039 3.5L11.0039 11.675L8.42891 9.1Z"
-                            fill="black"
+                            fill="#3CA26F"
                           />
                         </svg>
                       ) : (
@@ -399,7 +413,13 @@ export default function Holding() {
                         </svg>
                       )
                     }
-                    backgroundColor={isDeposit ? '#3CA26F1A' : '#EFAF091A'}
+                    backgroundColor={
+                      row2NotStarted
+                        ? '#0000001A'
+                        : isDeposit
+                          ? '#3CA26F1A'
+                          : '#EFAF091A'
+                    }
                     column1Title="Claim open date"
                     column1Value={
                       row2Disabled ? '--/--/--' : formatDate(item.claimableTime)
