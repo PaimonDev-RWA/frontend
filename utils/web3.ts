@@ -18,6 +18,7 @@ if (typeof window !== 'undefined') {
     },
     walletListConfig: {
       includes: [
+        WalletType.BinanceChain,
         WalletType.injected,
         WalletType.OKX,
         WalletType.Gnosis,
