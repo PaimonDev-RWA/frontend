@@ -22,7 +22,7 @@ export interface ClaimModalProps {
   config: {
     USDCMock: RWATokenI;
     RWAToken: RWATokenI;
-  };
+  } | null;
   refetch: () => void;
 }
 
@@ -50,7 +50,7 @@ export const ClaimModal = ({
     ],
     enabled: !!account && isDeposit && userRequest.address != null,
     queryFn: async () => {
-      if (!contractRequests || !account) {
+      if (!contractRequests || !account || !config) {
         return null;
       }
       const iface = new Interface([
@@ -101,7 +101,7 @@ export const ClaimModal = ({
     ],
     enabled: !!account && !isDeposit && userRequest.address != null,
     queryFn: async () => {
-      if (!contractRequests || !account) {
+      if (!contractRequests || !account || !config) {
         return null;
       }
       const iface = new Interface([
@@ -231,15 +231,15 @@ export const ClaimModal = ({
             <div className="self-center flex items-end">
               {isDeposit ? (
                 <Image
-                  src={config.RWAToken.logoURI}
-                  alt={config.RWAToken.name}
+                  src={config?.RWAToken.logoURI ?? ''}
+                  alt={config?.RWAToken.name ?? ''}
                   width={48}
                   height={48}
                 />
               ) : (
                 <Image
-                  src={config.USDCMock.logoURI}
-                  alt={config.USDCMock.name}
+                  src={config?.USDCMock.logoURI ?? ''}
+                  alt={config?.USDCMock.name ?? ''}
                   width={48}
                   height={48}
                 />
@@ -254,16 +254,22 @@ export const ClaimModal = ({
               </div>
             </div>
             <div className="mt-5 text-center text-[32px] font-semibold leading-[35px]">
-              {formatTokenAmountNumber({
-                input: isDeposit ? rwaAmountQuery.data : usdcAmountQuery.data,
-                decimals: isDeposit
-                  ? config.RWAToken.decimals
-                  : config.USDCMock.decimals,
-              })}
+              {config
+                ? formatTokenAmountNumber({
+                    input: isDeposit
+                      ? rwaAmountQuery.data
+                      : usdcAmountQuery.data,
+                    decimals: isDeposit
+                      ? config.RWAToken.decimals
+                      : config.USDCMock.decimals,
+                  })
+                : '-'}
             </div>
             <div className="mt-1 text-center text-sm font-medium text-secondary">
-              {isDeposit ? config.RWAToken.symbol : config.USDCMock.symbol} (on{' '}
-              {userRequest.chainName})
+              {isDeposit
+                ? (config?.RWAToken.symbol ?? '-')
+                : (config?.USDCMock.symbol ?? '-')}
+              &nbsp;(on&nbsp;{userRequest.chainName})
             </div>
 
             <div className="mt-7 flex items-start gap-4 p-3 border border-[#D9D9D9] rounded-lg">

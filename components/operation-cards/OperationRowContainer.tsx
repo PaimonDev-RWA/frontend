@@ -6,7 +6,7 @@ export interface OperationRowContainerProps {
   disabled: boolean;
   title: string;
   icon: React.ReactNode;
-  token: RWATokenI;
+  token: RWATokenI | undefined;
   column1Title: string;
   column1Value: React.ReactNode;
   column2Title: string;
@@ -70,10 +70,17 @@ export const OperationRowContainer = ({
           {column2Title}
         </div>
         <div className="flex items-center gap-2">
-          <Image src={token.logoURI} alt={token.name} width={24} height={24} />
+          <Image
+            src={token?.logoURI ?? ''}
+            alt={token?.name ?? ''}
+            width={24}
+            height={24}
+          />
           <div className="text-xl leading-[22px] text-primary font-semibold">
             {column2Value}&nbsp;
-            <span className="text-secondary font-medium">{token.symbol}</span>
+            <span className="text-secondary font-medium">
+              {token?.symbol ?? '-'}
+            </span>
           </div>
         </div>
       </div>

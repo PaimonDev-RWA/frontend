@@ -244,11 +244,15 @@ export default function Holding() {
               const row2NotStarted = item.claimableTime > now;
               const row2Disabled = item.claimableTime <= 0 || row2NotStarted;
 
-              const config = ChainConfig.RWAManagerConfig[item.rwaManager];
+              const config = item.rwaManager
+                ? ChainConfig.RWAManagerConfig[item.rwaManager]
+                : null;
 
-              const balanceBN = new BigNumber(item.blance).div(
-                `1e${isDeposit ? config.USDCMock.decimals : config.RWAToken.decimals}`,
-              );
+              const balanceBN = config
+                ? new BigNumber(item.blance).div(
+                    `1e${isDeposit ? config.USDCMock.decimals : config.RWAToken.decimals}`,
+                  )
+                : null;
 
               return (
                 <CardContainer
@@ -275,7 +279,7 @@ export default function Holding() {
                     disabled={row1Disabled}
                     title={
                       isDeposit
-                        ? `Deposit ${config.USDCMock.symbol}`
+                        ? `Deposit ${config?.USDCMock.symbol ?? '-'}`
                         : 'Request Withdraw'
                     }
                     icon={
@@ -347,7 +351,7 @@ export default function Holding() {
                       isDeposit ? 'You have deposited' : 'You have requested'
                     }
                     column2Value={formatBigNumber(balanceBN)}
-                    token={isDeposit ? config.USDCMock : config.RWAToken}
+                    token={isDeposit ? config?.USDCMock : config?.RWAToken}
                   >
                     <RedeemModal
                       account={account}
@@ -373,8 +377,8 @@ export default function Holding() {
                     disabled={row2Disabled}
                     title={
                       isDeposit
-                        ? `Claim ${config.RWAToken.symbol}`
-                        : `Claim ${config.USDCMock.symbol}`
+                        ? `Claim ${config?.RWAToken.symbol ?? '-'}`
+                        : `Claim ${config?.USDCMock.symbol ?? '-'}`
                     }
                     icon={
                       isDeposit ? (
@@ -426,7 +430,7 @@ export default function Holding() {
                     }
                     column2Title="Claimable amount"
                     column2Value="--"
-                    token={isDeposit ? config.RWAToken : config.USDCMock}
+                    token={isDeposit ? config?.RWAToken : config?.USDCMock}
                   >
                     <ClaimModal
                       account={account}

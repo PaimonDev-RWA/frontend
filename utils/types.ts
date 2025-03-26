@@ -208,7 +208,7 @@ export interface UserRequestDataI {
     /**
      * rwa合约地址
      */
-    rwaManager: string;
+    rwaManager: string | null;
     startTime: number;
     endTime: number;
     blance: string;

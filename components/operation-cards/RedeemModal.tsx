@@ -23,7 +23,7 @@ export interface RedeemModalProps {
   config: {
     USDCMock: RWATokenI;
     RWAToken: RWATokenI;
-  };
+  } | null;
   refetch: () => void;
 }
 
@@ -51,7 +51,7 @@ export const RedeemModal = ({
     ],
     enabled: !!account && isDeposit && userRequest.address != null,
     queryFn: async () => {
-      if (!contractRequests || !account) {
+      if (!contractRequests || !account || !config) {
         return null;
       }
       const iface = new Interface([
@@ -83,7 +83,7 @@ export const RedeemModal = ({
     ],
     enabled: !!account && !isDeposit && userRequest.address != null,
     queryFn: async () => {
-      if (!contractRequests || !account) {
+      if (!contractRequests || !account || !config) {
         return null;
       }
       const iface = new Interface([
@@ -185,14 +185,16 @@ export const RedeemModal = ({
                 <div className="flex gap-1 items-center">
                   <div className="text-xs font-medium text-secondary leading-[13px]">
                     Balance:&nbsp;
-                    {formatTokenAmountNumber({
-                      input: isDeposit
-                        ? usdcAmountQuery.data
-                        : rwaAmountQuery.data,
-                      decimals: isDeposit
-                        ? config.USDCMock.decimals
-                        : config.RWAToken.decimals,
-                    })}
+                    {config
+                      ? formatTokenAmountNumber({
+                          input: isDeposit
+                            ? usdcAmountQuery.data
+                            : rwaAmountQuery.data,
+                          decimals: isDeposit
+                            ? config.USDCMock.decimals
+                            : config.RWAToken.decimals,
+                        })
+                      : '-'}
                   </div>
                   {/* <button
                     className="btn px-0 text-xs font-medium text-active leading-[14px]"
@@ -208,14 +210,18 @@ export const RedeemModal = ({
                 <NumberInput
                   sx={{ backgroundColor: 'transparent' }}
                   typography="h1"
-                  value={formatTokenAmountNumber({
-                    input: isDeposit
-                      ? usdcAmountQuery.data
-                      : rwaAmountQuery.data,
-                    decimals: isDeposit
-                      ? config.USDCMock.decimals
-                      : config.RWAToken.decimals,
-                  })}
+                  value={
+                    config
+                      ? formatTokenAmountNumber({
+                          input: isDeposit
+                            ? usdcAmountQuery.data
+                            : rwaAmountQuery.data,
+                          decimals: isDeposit
+                            ? config.USDCMock.decimals
+                            : config.RWAToken.decimals,
+                        })
+                      : '-'
+                  }
                   onChange={undefined}
                   readOnly
                 />
@@ -223,15 +229,15 @@ export const RedeemModal = ({
                 <div className="shrink-0 flex items-center gap-1">
                   {isDeposit ? (
                     <Image
-                      src={config.USDCMock.logoURI}
-                      alt={config.USDCMock.name}
+                      src={config?.USDCMock.logoURI ?? ''}
+                      alt={config?.USDCMock.name ?? ''}
                       width={24}
                       height={24}
                     />
                   ) : (
                     <Image
-                      src={config.RWAToken.logoURI}
-                      alt={config.RWAToken.name}
+                      src={config?.RWAToken.logoURI ?? ''}
+                      alt={config?.RWAToken.name ?? ''}
                       width={24}
                       height={24}
                     />

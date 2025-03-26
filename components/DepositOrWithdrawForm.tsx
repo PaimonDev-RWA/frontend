@@ -468,6 +468,11 @@ export const DepositOrWithdrawForm = ({
         .dp(redemptionConfig.RWAToken.decimals, BigNumber.ROUND_DOWN)
         .multipliedBy(10 ** redemptionConfig.RWAToken.decimals)
         .toString();
+      console.log(
+        'rwaTokenAmountFixed',
+        rwaTokenAmountBN.toString(),
+        rwaTokenAmountFixed,
+      );
       const data = encodeRWAManagerRedeem(
         redemptionConfig.period,
         rwaTokenAmountFixed,
@@ -750,7 +755,7 @@ export const DepositOrWithdrawForm = ({
                 <div className="flex justify-between items-center">
                   <div className="text-sm font-medium text-secondary leading-[15px]">
                     {isWithdraw
-                      ? `Provide ${redemptionConfig?.RWAToken.symbol}`
+                      ? `Provide ${redemptionConfig?.RWAToken.symbol ?? '-'}`
                       : 'Deposit token'}
                   </div>
                   <div className="flex gap-1 items-center">
