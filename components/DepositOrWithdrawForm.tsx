@@ -468,11 +468,6 @@ export const DepositOrWithdrawForm = ({
         .dp(redemptionConfig.RWAToken.decimals, BigNumber.ROUND_DOWN)
         .multipliedBy(10 ** redemptionConfig.RWAToken.decimals)
         .toString();
-      console.log(
-        'rwaTokenAmountFixed',
-        rwaTokenAmountBN.toString(),
-        rwaTokenAmountFixed,
-      );
       const data = encodeRWAManagerRedeem(
         redemptionConfig.period,
         rwaTokenAmountFixed,

@@ -13,8 +13,13 @@ import { DEFAULT_PRODUCT_LIST_DATA } from '@/constants/defaultData';
 import { PRODUCT_LIST_URL, USER_REQUEST_URL } from '@/constants/url';
 import { formatDate } from '@/utils/time';
 import { ProductListI, UserRequestDataI } from '@/utils/types';
-import { formatBigNumber } from '@/utils/utils';
+import {
+  convertRWAToUSDC,
+  convertUSDCToRWA,
+  formatBigNumber,
+} from '@/utils/utils';
 import { useWalletStore } from '@dodoex/wallet-web3';
+import { formatTokenAmountNumber } from '@dodoex/widgets';
 import { useQuery } from '@tanstack/react-query';
 import BigNumber from 'bignumber.js';
 import Image from 'next/image';
@@ -248,7 +253,25 @@ export default function Holding() {
                 ? ChainConfig.RWAManagerConfig[item.rwaManager]
                 : null;
 
-              const balanceBN = config
+              const balanceBN = new BigNumber(item.blance);
+              const rateBN = new BigNumber(item.rate);
+              const claimRatioBN = new BigNumber(item.claimRatio ?? 1e6);
+              const claimableAmount =
+                config && balanceBN
+                  ? isDeposit
+                    ? convertUSDCToRWA(
+                        balanceBN.multipliedBy(0.98),
+                        rateBN,
+                        config.USDCMock.decimals,
+                      ).div(`1e${config.RWAToken.decimals}`)
+                    : convertRWAToUSDC(
+                        balanceBN.multipliedBy(claimRatioBN).dividedBy(1e6),
+                        rateBN,
+                        config.USDCMock.decimals,
+                      ).div(`1e${config.USDCMock.decimals}`)
+                  : '-';
+
+              const balanceAmountBN = config
                 ? new BigNumber(item.blance).div(
                     `1e${isDeposit ? config.USDCMock.decimals : config.RWAToken.decimals}`,
                   )
@@ -350,7 +373,7 @@ export default function Holding() {
                     column2Title={
                       isDeposit ? 'You have deposited' : 'You have requested'
                     }
-                    column2Value={formatBigNumber(balanceBN)}
+                    column2Value={formatBigNumber(balanceAmountBN)}
                     token={isDeposit ? config?.USDCMock : config?.RWAToken}
                   >
                     <RedeemModal
@@ -429,7 +452,16 @@ export default function Holding() {
                       row2Disabled ? '--/--/--' : formatDate(item.claimableTime)
                     }
                     column2Title="Claimable amount"
-                    column2Value="--"
+                    column2Value={
+                      config
+                        ? formatTokenAmountNumber({
+                            input: claimableAmount,
+                            decimals: isDeposit
+                              ? config.RWAToken.decimals
+                              : config.USDCMock.decimals,
+                          })
+                        : '-'
+                    }
                     token={isDeposit ? config?.RWAToken : config?.USDCMock}
                   >
                     <ClaimModal

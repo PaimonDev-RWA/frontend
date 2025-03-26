@@ -213,6 +213,7 @@ export interface UserRequestDataI {
     endTime: number;
     blance: string;
     rate: string;
+    claimRatio: string;
     claimableTime: number;
   }[];
   message: string;
