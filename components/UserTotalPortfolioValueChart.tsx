@@ -141,7 +141,7 @@ export const UserTotalPortfolioValueChart = ({
                   )}
                   &nbsp;(&nbsp;
                   {formatBigNumber(
-                    Number(chartData[chartData.length - 1].rate),
+                    Number(chartData[chartData.length - 1].value),
                   )}
                   %&nbsp;)
                 </>
@@ -223,7 +223,7 @@ export const UserTotalPortfolioValueChart = ({
                 {
                   id: BCRED_id,
                   data: chartData.slice(0, chartDataLength).map((item) => {
-                    return Number(item.rate) / 100 - 1;
+                    return Number(item.value);
                   }),
                   area: true,
                   showMark: false,
@@ -254,9 +254,7 @@ export const UserTotalPortfolioValueChart = ({
                             >
                               {isFundVisible && dataIndex != null
                                 ? `${formatBigNumber(
-                                    (item.data[
-                                      dataIndex
-                                    ] as unknown as number) + 1,
+                                    item.data[dataIndex] as unknown as number,
                                   )}`
                                 : '-'}
                             </div>
