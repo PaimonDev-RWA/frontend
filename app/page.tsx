@@ -5,13 +5,12 @@ import BlackstoneLogo from '@/assets/blackstone-logo.svg';
 import deviesImg from '@/assets/devies.jpeg';
 import norstellaImg from '@/assets/norstella.jpeg';
 import AssetAllocationPieChart from '@/components/AssetAllocationPieChart';
-import { DepositForm } from '@/components/DepositForm';
+import { DepositOrWithdrawForm } from '@/components/DepositOrWithdrawForm';
 import { HowToJoinModal } from '@/components/HowToJoinModal';
 import { DepositNav } from '@/components/nav/DepositNav';
 import { QAList } from '@/components/QAList';
 import ReturnLineChart from '@/components/ReturnLineChart';
 import { Top5BarChart } from '@/components/Top5BarChart';
-import { DEFAULT_STATISTICS_DATA } from '@/constants/defaultData';
 import { STATISTICS_URL } from '@/constants/url';
 import { StatisticsI } from '@/utils/types';
 import { formatBigNumber } from '@/utils/utils';
@@ -29,7 +28,7 @@ function NumCard({
   children: ReactNode;
 }) {
   return (
-    <div className="min-h-[148px] bg-[#0000000F] p-7 flex flex-col justify-center items-center gap-2 flex-1 self-stretch">
+    <div className="min-h-[186px] bg-[#0000000F] p-7 flex flex-col justify-center items-center gap-2 flex-1 self-stretch">
       <div className="text-[#1539A3] font-semibold text-4xl">{children}</div>
       <div className="text-[#000] font-medium text-sm">{title}</div>
     </div>
@@ -54,19 +53,7 @@ function KeyNumCard({
 export default function Page() {
   const [depositDialogOpen, setDepositDialogOpen] = useState(false);
 
-  const {
-    data: {
-      data: {
-        intro,
-        apy,
-        lockAmount,
-        assetAmount,
-        chains,
-        subscription,
-        redemption,
-      },
-    },
-  } = useQuery<StatisticsI>({
+  const { data } = useQuery<StatisticsI>({
     queryKey: ['statistics'],
     queryFn: async () => {
       const response = await fetch(STATISTICS_URL, {
@@ -77,13 +64,21 @@ export default function Page() {
         throw new Error('Network response was not ok');
       }
       const result = await response.json();
-      if (result.code != 200) {
+      if (result.code != 0) {
         throw new Error(result.message);
       }
       return result;
     },
-    initialData: DEFAULT_STATISTICS_DATA,
   });
+  const {
+    intro,
+    apy,
+    lockAmount,
+    assetAmount,
+    chains,
+    subscription,
+    redemption,
+  } = data?.data ?? {};
 
   return (
     <>
@@ -110,7 +105,7 @@ export default function Page() {
             </NumCard>
             <NumCard title="Support chains">
               <div className="flex gap-2">
-                {chains.map((chain) => {
+                {chains?.map((chain) => {
                   return (
                     <Image
                       key={chain.id}
@@ -125,21 +120,20 @@ export default function Page() {
             </NumCard>
           </div>
           <div className="flex gap-3">
-            <NumCard title="Total Value Locked">
-              <div>${formatBigNumber(lockAmount)}</div>
-            </NumCard>
             <NumCard title="Estimated APY">
               <div>
-                {formatPercentageNumber({
-                  input: new BigNumber(apy).dividedBy(100),
-                })}
+                {apy
+                  ? formatPercentageNumber({
+                      input: new BigNumber(apy).dividedBy(100),
+                    })
+                  : '-'}
               </div>
             </NumCard>
             <NumCard title="Total Assets(BCRED)">
               <div>${formatBigNumber(assetAmount)}</div>
             </NumCard>
           </div>
-          <div className="min-h-[109px] bg-[#0000000F] p-7 flex flex-row justify-center items-center gap-5 flex-1 self-stretch">
+          <div className="min-h-[100px] bg-[#0000000F] p-7 flex flex-row justify-center items-center gap-5 flex-1 self-stretch">
             <div className="text-[#000] text-sm font-medium">
               Learn more about the subscription and redemption process
             </div>
@@ -163,13 +157,11 @@ export default function Page() {
             </button>
           </div>
         </div>
-        <div className="max-w-[400px] w-full min-h-[429px] flex flex-col justify-between items-stretch gap-5 bg-white p-5 shadow-[0_4px_10px_0px_rgba(0,0,0,0.1)]">
-          <div className="text-xl font-semibold">Deposit USDC</div>
-          <DepositForm
-            subscriptionStartDate={subscription.startDate}
-            redemptionStartDate={redemption.startDate}
-          />
-        </div>
+        <DepositOrWithdrawForm
+          subscription={subscription?.[0]}
+          redemption={redemption?.[0]}
+          infoVisible={false}
+        />
       </div>
       <div className="bg-[#000] text-white text-center pt-16 pb-20 text-4xl font-semibold">
         Why chose BCRED？
@@ -179,21 +171,21 @@ export default function Page() {
         <div className="mt-7 flex-1 flex flex-col gap-3">
           <div className="flex gap-3">
             <KeyNumCard title="Founded 1985">
-              <div>{intro.name}</div>
+              <div>{intro?.name}</div>
             </KeyNumCard>
             <KeyNumCard title="AUM">
-              <div>${formatBigNumber(intro.totalValue)}</div>
+              <div>${formatBigNumber(intro?.totalValue)}</div>
             </KeyNumCard>
           </div>
           <div className="flex gap-3">
             <KeyNumCard title="AUM for BCRED">
-              <div>${formatBigNumber(intro.assetValue)}</div>
+              <div>${formatBigNumber(intro?.assetValue)}</div>
             </KeyNumCard>
             <KeyNumCard title="Corporate Issuers">
-              <div>{intro.corporateIssuers}+</div>
+              <div>{intro?.corporateIssuers}+</div>
             </KeyNumCard>
             <KeyNumCard title="Investment Professionals Globally">
-              <div>{intro.investmentProfessionalsGlobal}</div>
+              <div>{intro?.investmentProfessionalsGlobal}</div>
             </KeyNumCard>
           </div>
         </div>
@@ -212,13 +204,13 @@ export default function Page() {
           <div className="flex gap-5">
             <div className="flex-1 bg-paper min-h-[512px] flex flex-col items-center justify-center">
               <div className="text-xl font-semibold">Asset Allocation</div>
-              <AssetAllocationPieChart data={intro.assetAllocation} />
+              <AssetAllocationPieChart data={intro?.assetAllocation} />
             </div>
             <div className="flex-1 bg-paper min-h-[512px] flex flex-col items-center justify-center">
               <div className="text-xl font-semibold">
                 Top 5 Industries (FMV)
               </div>
-              <Top5BarChart data={intro.topFiveIndustries} />
+              <Top5BarChart data={intro?.topFiveIndustries} />
             </div>
           </div>
           <div className="bg-paper px-10 pt-10 pb-16 flex flex-col items-stretch gap-10">
@@ -268,11 +260,16 @@ export default function Page() {
       </div>
 
       <HowToJoinModal
-        subscriptionStartDate={subscription.startDate}
-        redemptionStartDate={redemption.startDate}
         open={depositDialogOpen}
         onClose={() => setDepositDialogOpen(false)}
-      />
+      >
+        <DepositOrWithdrawForm
+          subscription={subscription?.[0]}
+          redemption={redemption?.[0]}
+          infoVisible={true}
+          onClose={() => setDepositDialogOpen(false)}
+        />
+      </HowToJoinModal>
     </>
   );
 }

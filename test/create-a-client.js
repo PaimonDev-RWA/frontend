@@ -1,0 +1,23 @@
+import { ComplyCube } from '@complycube/api';
+
+const complycube = new ComplyCube({
+  apiKey:
+    'test_U3hoaUNSeUJrSmRnRlBmRWQ6MTMyMzU3M2EwZWZkM2QyZjM3MjQ4ZWM2M2U1M2QxOTdjNmMxMGNhZDk4NmRkMzA0NGFjZjlkNmM5ZDg1Y2Q3OQ==',
+});
+
+const client = await complycube.client.create({
+  type: 'person',
+  email: 'test1@example.com',
+  personDetails: {
+    firstName: 'Test',
+    lastName: 'User',
+    dob: '1990-01-01',
+  },
+});
+
+const token = await complycube.token.generate(client.id, {
+  referrer: 'https://paimon-git-feat-holding-dodoex-io.vercel.app/',
+});
+
+// eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwYXlsb2FkIjoiWlRnd1lXVmlZamMzT0RCak9EUm1aalJtT0dKaVltTTRPR05sTlRReE9HVXdOR0UwTnpVeU1tTXpNakpqTldZd1pUVTFZakE1WldNek56UTRZemswTVdNNU9XTXdNRGxoWmpKaFltSmxNalppTkRBeVl6SXhOR0l4TVRWak9UWTRZVGcxWTJFd1pqTTNaRGt5WXpBeE1XWmhaVFUzTURabE1tSm1Nak0xTW1VNFpUVXpPR1l6TldVNFl6Tm1OekV6T0RRNFltWmxOR015TldVM05XWTJOVGxrWXpaak5UY3daRGhtWldWallXTXpNak5rTkdJMU5qSTNOV1U1TW1aaU1tVmxPR0k1WW1abE5UTTFabVZpT1dVMU9EVXpOR1JsWmpRMU4yUTBaR0V4TlRZM09EQXdZVEV4WVRReFpXWmtabUZtWmpRelkyRTRNR1UwTVdRMlptTmpZMkkwWTJGall6RTBObUZqTkRjek1HRm1OVGcyT1RaaU5HTm1ZelJqWWpVMU1UVmhaVEE0T0RRMU1tRTFOamcwT1dGbU9HWm1NVGMyT1dZd1lUaz0iLCJ1cmxzIjp7ImFwaSI6Imh0dHBzOi8vYXBpLmNvbXBseWN1YmUuY29tIiwic3luYyI6IndzczovL3hkcy5jb21wbHljdWJlLmNvbSIsImNyb3NzRGV2aWNlIjoiaHR0cHM6Ly94ZC5jb21wbHljdWJlLmNvbSJ9LCJvcHRpb25zIjp7ImhpZGVDb21wbHlDdWJlTG9nbyI6ZmFsc2UsImVuYWJsZUN1c3RvbUxvZ28iOnRydWUsImVuYWJsZVRleHRCcmFuZCI6dHJ1ZSwiZW5hYmxlQ3VzdG9tQ2FsbGJhY2tzIjp0cnVlLCJlbmFibGVOZmMiOmZhbHNlLCJpZGVudGl0eUNoZWNrTGl2ZW5lc3NBdHRlbXB0cyI6NSwiZG9jdW1lbnRJbmZsaWdodFRlc3RBdHRlbXB0cyI6MiwibmZjUmVhZEF0dGVtcHRzIjo1LCJlbmFibGVBZGRyZXNzQXV0b2NvbXBsZXRlIjp0cnVlLCJlbmFibGVXaGl0ZUxhYmVsaW5nIjpmYWxzZX0sImlhdCI6MTc0MTA4Njg1MCwiZXhwIjoxNzQxMDkwNDUwfQ.0MdX8Mwd9ZuHgZ0uusajxh8jhex_4H0XWHZ4_s7cc8c
+console.log(token);

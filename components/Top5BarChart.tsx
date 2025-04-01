@@ -3,16 +3,19 @@ import { StatisticsI } from '@/utils/types';
 const maxWidth = 200;
 
 export interface Top5BarChartProps {
-  data: StatisticsI['data']['intro']['topFiveIndustries'];
+  data: StatisticsI['data']['intro']['topFiveIndustries'] | undefined;
 }
 
 export const Top5BarChart = ({ data }: Top5BarChartProps) => {
+  if (!data) {
+    return null;
+  }
+
   const maxValue = Math.max(...Object.values(data));
 
   const barData = Object.entries(data).map(([key, value]) => ({
     value: value,
     label: key,
-    color: '#1539A3',
   }));
 
   return (
@@ -24,7 +27,7 @@ export const Top5BarChart = ({ data }: Top5BarChartProps) => {
               {d.label}
             </div>
             <div
-              className={`h-[30px] bg-[${d.color}]`}
+              className={`h-[30px] bg-[#1539A3]`}
               style={{ width: `${(d.value / maxValue) * maxWidth}px` }}
             />
             <div className="flex-1 text-lg font-semibold text-primary text-left">

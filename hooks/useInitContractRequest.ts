@@ -9,9 +9,11 @@ import React from 'react';
 
 export function useInitContractRequest() {
   const { chainId: currentChainId } = useWalletStore();
+  const [contractRequests, setContractRequestsState] =
+    React.useState<ContractRequests | null>(null);
 
   React.useEffect(() => {
-    const contractRequests = new ContractRequests({
+    const requests = new ContractRequests({
       multiCallAddressList,
       getProvider: (chainId) => {
         if (chainId === currentChainId) {
@@ -33,6 +35,9 @@ export function useInitContractRequest() {
         return provider;
       },
     });
-    setContractRequests(contractRequests);
+    setContractRequests(requests);
+    setContractRequestsState(requests);
   }, [currentChainId]);
+
+  return contractRequests;
 }

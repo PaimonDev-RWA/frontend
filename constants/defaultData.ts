@@ -1,7 +1,9 @@
 import {
+  ProductListI,
   StatisticsChartI,
   StatisticsI,
   StatisticsTotalPortfolioI,
+  StatisticsUserTotalPortfolioI,
 } from '@/utils/types';
 
 export const DEFAULT_STATISTICS_DATA: StatisticsI = {
@@ -53,46 +55,22 @@ export const DEFAULT_STATISTICS_DATA: StatisticsI = {
         chainId: '56',
         logo: 'https://images.dodoex.io/jCzuyzrErvaMsBoyNuXbYcG8_qlcLa3bkmD0BII_iHo/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy91cGxvYWRfaW1nXzQ2Njg3MTlfMjAyMzA4MTUwODE0MzMyMzUud2VicA.webp',
         status: 1,
-        createdAt: '2025-01-17T04:53:29.763Z',
-        updatedAt: '2025-01-17T04:53:29.763Z',
+        createdAt: '2025-02-24T01:45:30.487Z',
+        updatedAt: '2025-02-24T01:45:30.487Z',
       },
       {
-        id: 2,
-        name: 'Base',
-        shortName: 'base',
-        chainId: '8453',
-        logo: 'https://images.dodoex.io/u1VKNq8fq29npgUhCgIY2VSG-Pr_aQNWJML5QPVi1DM/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy91cGxvYWRfaW1nXzEyNTA3NzFfMjAyMzA4MDcwMjQ4NTIzMDUucG5n.webp',
+        id: 3,
+        name: 'Sepolia',
+        shortName: 'sepolia',
+        chainId: '11155111',
+        logo: 'https://images.dodoex.io/LFqCKk8miFwhyTUGfvFVQtE-AUW_jiBFf595A95C-JE/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy91cGxvYWRfaW1nXzQ1NjYwMjBfMjAyMzA4MTUwODEzNDg0NjEud2VicA.webp',
         status: 1,
-        createdAt: '2025-01-17T04:53:29.763Z',
-        updatedAt: '2025-01-17T04:53:29.763Z',
+        createdAt: '2025-02-24T01:45:30.487Z',
+        updatedAt: '2025-02-24T01:45:30.487Z',
       },
     ],
-    subscription: {
-      id: 1,
-      productId: 1,
-      productName: 'BCRED',
-      roundId: 1,
-      startDate: '2025-02-03T00:00:00.000Z',
-      endDate: '2025-02-18T00:00:00.000Z',
-      contracts: {},
-      chains: ['56', '8453'],
-      rate: 1,
-      createdAt: '2025-01-17T04:53:30.087Z',
-      updatedAt: '2025-01-17T04:53:30.087Z',
-    },
-    redemption: {
-      id: 1,
-      productId: 1,
-      productName: 'BCRED',
-      roundId: 1,
-      startDate: '2025-03-15T00:00:00.000Z',
-      endDate: '2025-03-30T00:00:00.000Z',
-      contracts: {},
-      chains: ['56', '8453'],
-      rate: 1.1,
-      createdAt: '2025-01-17T04:53:30.427Z',
-      updatedAt: '2025-01-17T04:53:30.427Z',
-    },
+    subscription: [],
+    redemption: [],
   },
   message: '请求成功',
 };
@@ -2401,3 +2379,86 @@ export const DEFAULT_STATISTICS_TOTAL_PORTFOLIO_DATA: StatisticsTotalPortfolioI 
     },
     message: '请求成功',
   };
+
+export const DEFAULT_STATISTICS_USER_TOTAL_PORTFOLIO_DATA: StatisticsUserTotalPortfolioI =
+  {
+    code: 0,
+    data: {
+      userTotalValue: '0',
+      chart: {
+        BCRED: {
+          '2020-12-01': {
+            rwaBalance: 0,
+            usdcBalance: 0,
+            date: '2020-12-01',
+            rate: 100,
+            value: '0.00',
+            type: 2,
+          },
+          '2021-03-01': {
+            rwaBalance: 0,
+            usdcBalance: 0,
+            date: '2021-03-01',
+            rate: 100,
+            value: '0.00',
+            type: 2,
+          },
+          '2022-03-01': {
+            rwaBalance: 0,
+            usdcBalance: 0,
+            date: '2022-03-01',
+            rate: 100,
+            value: '0.00',
+            type: 2,
+          },
+          '2023-03-01': {
+            rwaBalance: 0,
+            usdcBalance: 0,
+            date: '2023-03-01',
+            rate: 100,
+            value: '0.00',
+            type: 2,
+          },
+          '2024-03-01': {
+            rwaBalance: 0,
+            usdcBalance: 0,
+            date: '2024-03-01',
+            rate: 100,
+            value: '0.00',
+            type: 2,
+          },
+          '2025-03-06': {
+            rwaBalance: '0',
+            usdcBalance: '0',
+            date: '2025-03-06',
+            rate: 100,
+            value: '0',
+            type: 1,
+          },
+        },
+      },
+      productFinnalValue: {
+        BCRED: '0',
+      },
+    },
+    message: '请求成功',
+  };
+
+export const DEFAULT_PRODUCT_LIST_DATA: ProductListI = {
+  code: 0,
+  data: [
+    // {
+    //   id: 1,
+    //   name: 'BCRED',
+    //   fullName: 'Blackstone-BCRED',
+    //   logo: null,
+    //   lockAmount: '12000000',
+    //   assetAmount: '64400000000',
+    //   apy: 0.103,
+    //   status: 1,
+    //   createdAt: '2025-02-24T01:45:30.164Z',
+    //   updatedAt: '2025-02-24T01:45:30.164Z',
+    // },
+  ],
+  message: '请求成功',
+};

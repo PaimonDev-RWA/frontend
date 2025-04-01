@@ -20,6 +20,30 @@ export function formatReadableTimeAgo({ time }: { time: number }) {
   return `${end.diff(start, 's')}s`;
 }
 
-export function formatDate(date: string) {
-  return dayjs(date).format('MM/DD/YYYY');
+export function formatDate(timestamp: number | null) {
+  if (!timestamp) {
+    return '-';
+  }
+  // Convert seconds to milliseconds by multiplying by 1000
+  const milliseconds = timestamp * 1000;
+  return dayjs(milliseconds).format('MM/DD/YYYY');
+}
+
+export function calculateCountdown(
+  currentTimestamp: number,
+  endTimestamp: number,
+) {
+  const diffInSeconds = Math.max(0, endTimestamp - currentTimestamp);
+
+  const days = Math.floor(diffInSeconds / (24 * 60 * 60));
+  const hours = Math.floor((diffInSeconds % (24 * 60 * 60)) / (60 * 60));
+  const minutes = Math.floor((diffInSeconds % (60 * 60)) / 60);
+
+  return {
+    days,
+    hours,
+    minutes,
+    // 可选：格式化的字符串
+    formatted: `${days}d : ${hours.toString().padStart(2, '0')}h : ${minutes.toString().padStart(2, '0')}m`,
+  };
 }

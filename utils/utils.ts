@@ -43,3 +43,40 @@ export function formatBigNumber(
     showDecimals: 0,
   })}trn`;
 }
+
+export function convertUSDCToRWA(
+  usdcAmount: BigNumber,
+  rate: BigNumber,
+  USDC_DECIMALS: number,
+): BigNumber {
+  // Scale USDC amount to 18 decimals to match RWA's decimal precision
+  const scaledUSDCAmount = usdcAmount.multipliedBy(
+    new BigNumber(10).pow(18 - USDC_DECIMALS),
+  );
+
+  // Apply the exchange rate (rate is in 18 decimals, where 1e18 = 100%)
+  return scaledUSDCAmount
+    .multipliedBy(new BigNumber(10).pow(18))
+    .dividedBy(rate);
+}
+
+/**
+ * Converts RWA amount to USDC amount using the provided rate
+ * @param rwaAmount - Amount of RWA tokens (18 decimals)
+ * @param rate - Conversion rate (18 decimals)
+ * @returns USDC amount (6 decimals)
+ */
+export function convertRWAToUSDC(
+  rwaAmount: BigNumber,
+  rate: BigNumber,
+  USDC_DECIMALS: number,
+): BigNumber {
+  // Convert RWA (18 decimals) to USDC (scaled to 18 decimals) using the rate (18 decimals)
+  // Formula: (rwaAmount * rate) / 10^18
+  const usdcAmountScaled = rwaAmount
+    .multipliedBy(rate)
+    .dividedBy(new BigNumber(10).pow(18));
+
+  // Convert the result to USDC's native decimals (6)
+  return usdcAmountScaled.dividedBy(new BigNumber(10).pow(18 - USDC_DECIMALS));
+}
