@@ -1,9 +1,79 @@
 import {
   ProductListI,
   StatisticsChartI,
+  StatisticsI,
   StatisticsTotalPortfolioI,
   StatisticsUserTotalPortfolioI,
 } from '@/utils/types';
+
+export const DEFAULT_STATISTICS_DATA: StatisticsI = {
+  code: 0,
+  data: {
+    intro: {
+      name: 'Blackstone',
+      totalValue: '1100000000000',
+      assetValue: '330000000000',
+      corporateIssuers: '4700',
+      investmentProfessionalsGlobal: '352',
+      assetAllocation: {
+        'Senior Secured Debt': 97,
+        'Equity/Structured Finance Investments': 3,
+      },
+      topFiveIndustries: {
+        Software: 27,
+        'Professional Services': 11,
+        'Health Care Providers & Services': 10,
+        Insurance: 7,
+        'Commercial Services & Suppliers': 5,
+      },
+      partners: [
+        {
+          logo: '',
+          content:
+            'Subscription-based provider of integrated data, insights, and analytics to the global pharma community; provides real-time information on thousands of clinical trials and drugs to assist in market evaluation, clinical trial design, patient / HCP recruitment, and disclosure / submission of trial results',
+        },
+        {
+          logo: '',
+          content:
+            'Davies Group ("Davies") is an international provider of professional services and technology-enabled solutions to the insurance industry',
+        },
+        {
+          logo: '',
+          content:
+            'Alliance Ground International ("AGI") is a U.S. based outsourced provider of air cargo, ramp, passenger and USPS priority mail handling services on behalf of air carrier customers. AGI also offers security and cargo screening services',
+        },
+      ],
+    },
+    apy: '10.30',
+    lockAmount: '12000000',
+    assetAmount: '64400000000',
+    chains: [
+      {
+        id: 1,
+        name: 'BNBChain',
+        shortName: 'bsc',
+        chainId: '56',
+        logo: 'https://images.dodoex.io/jCzuyzrErvaMsBoyNuXbYcG8_qlcLa3bkmD0BII_iHo/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy91cGxvYWRfaW1nXzQ2Njg3MTlfMjAyMzA4MTUwODE0MzMyMzUud2VicA.webp',
+        status: 1,
+        createdAt: '2025-02-24T01:45:30.487Z',
+        updatedAt: '2025-02-24T01:45:30.487Z',
+      },
+      {
+        id: 3,
+        name: 'Sepolia',
+        shortName: 'sepolia',
+        chainId: '11155111',
+        logo: 'https://images.dodoex.io/LFqCKk8miFwhyTUGfvFVQtE-AUW_jiBFf595A95C-JE/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy91cGxvYWRfaW1nXzQ1NjYwMjBfMjAyMzA4MTUwODEzNDg0NjEud2VicA.webp',
+        status: 1,
+        createdAt: '2025-02-24T01:45:30.487Z',
+        updatedAt: '2025-02-24T01:45:30.487Z',
+      },
+    ],
+    subscription: [],
+    redemption: [],
+  },
+  message: '请求成功',
+};
 
 export const DEFAULT_STATISTICS_CHART_DATA: StatisticsChartI = {
   code: 0,

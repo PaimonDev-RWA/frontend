@@ -514,6 +514,7 @@ export const DepositOrWithdrawForm = ({
     if (!subscriptionConfig) {
       return {
         disabled: true,
+        isSubscriptionConfigIsNull: true,
         text: 'Deposit USDC',
       };
     }
@@ -949,7 +950,12 @@ export const DepositOrWithdrawForm = ({
               </>
             )}
             <button
-              className="basis-full btn flex-row items-center justify-center primary gap-2 px-3 py-2 h-[52px] text-lg font-medium leading-[20px]"
+              className={clsx(
+                'basis-full btn flex-row items-center justify-center primary gap-2 px-3 py-2 h-[52px] text-lg font-medium leading-[20px]',
+                !isWithdraw && depositBtn.isSubscriptionConfigIsNull
+                  ? 'flex-col gap-[2px]'
+                  : '',
+              )}
               disabled={isWithdraw ? withdrawBtn.disabled : depositBtn.disabled}
               onClick={isWithdraw ? withdrawBtn.onClick : depositBtn.onClick}
             >
@@ -972,6 +978,12 @@ export const DepositOrWithdrawForm = ({
                 </svg>
               )}
               {isWithdraw ? withdrawBtn.text : depositBtn.text}
+
+              {!isWithdraw && depositBtn.isSubscriptionConfigIsNull ? (
+                <div className="text-xs text-[#0000004D] leading-[13px]">
+                  (Coming soon)
+                </div>
+              ) : null}
             </button>
           </div>
         </div>
