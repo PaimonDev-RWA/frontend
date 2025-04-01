@@ -110,10 +110,12 @@ export const BSCChainConfig: ChainConfigI = {
 };
 
 export const SINGLE_CHAIN_ID: ChainId.MAINNET | ChainId.SEPOLIA | ChainId.BSC =
-  (process.env.NEXT_PUBLIC_CHAIN_ID as unknown as
-    | ChainId.MAINNET
-    | ChainId.SEPOLIA
-    | ChainId.BSC) ?? ChainId.SEPOLIA;
+  Number(
+    process.env.NEXT_PUBLIC_CHAIN_ID as unknown as
+      | ChainId.MAINNET
+      | ChainId.SEPOLIA
+      | ChainId.BSC,
+  ) ?? ChainId.SEPOLIA;
 
 export const ChainConfig: ChainConfigI = {
   [ChainId.SEPOLIA]: SepoliaChainConfig,
