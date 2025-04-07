@@ -130,13 +130,13 @@ export default async function RootLayout({
                           BCRED
                         </a>
                         <a
-                          href="/"
-                          className="text-base font-normal text-primary hover:text-secondary"
+                          // href="/"
+                          className="text-base font-normal text-secondary hover:text-secondary cursor-not-allowed"
                         >
                           CHSL Car Dealership Floorplan Loans
                         </a>
                         <a
-                          href="/"
+                          href="/aircraft"
                           className="text-base font-normal text-primary hover:text-secondary"
                         >
                           Airbus A320 Aircraft Ownership Tokenization
@@ -177,20 +177,20 @@ export default async function RootLayout({
                       </div>
                       <div className="flex flex-col items-start gap-4">
                         <a
-                          href="/"
-                          className="text-base font-normal text-primary hover:text-secondary"
+                          // href="/"
+                          className="text-base font-normal text-secondary hover:text-secondary cursor-not-allowed"
                         >
                           Partnership Request
                         </a>
                         <a
-                          href="/"
-                          className="text-base font-normal text-primary hover:text-secondary"
+                          // href="/"
+                          className="text-base font-normal text-secondary hover:text-secondary cursor-not-allowed"
                         >
                           Privacy Policy
                         </a>
                         <a
-                          href="/"
-                          className="text-base font-normal text-primary hover:text-secondary"
+                          // href="/"
+                          className="text-base font-normal text-secondary hover:text-secondary cursor-not-allowed"
                         >
                           Contact us
                         </a>
