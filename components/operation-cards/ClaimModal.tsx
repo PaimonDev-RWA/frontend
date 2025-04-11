@@ -188,11 +188,18 @@ export const ClaimModal = ({
     },
   });
 
+  const claimBalanceDisabled = isDeposit
+    ? rwaAmountQuery.error != null ||
+      !rwaAmountQuery.data ||
+      rwaAmountQuery.data?.lte(0)
+    : usdcAmountQuery.error != null ||
+      !usdcAmountQuery.data ||
+      usdcAmountQuery.data?.lte(0);
   return (
     <>
       <button
         className="btn blue"
-        disabled={disabled}
+        disabled={disabled || claimBalanceDisabled}
         onClick={() => {
           setClaimDialogOpen(true);
         }}
@@ -314,16 +321,7 @@ export const ClaimModal = ({
             onClick={() => {
               claimMutation.mutate();
             }}
-            disabled={
-              claimMutation.isPending ||
-              (isDeposit
-                ? rwaAmountQuery.error != null ||
-                  !rwaAmountQuery.data ||
-                  rwaAmountQuery.data?.lte(0)
-                : usdcAmountQuery.error != null ||
-                  !usdcAmountQuery.data ||
-                  usdcAmountQuery.data?.lte(0))
-            }
+            disabled={claimMutation.isPending || claimBalanceDisabled}
           >
             {claimMutation.isPending ? 'Claiming...' : 'Claim'}
             <div className="text-red-500 text-sm">
