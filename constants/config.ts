@@ -28,7 +28,7 @@ const SepoliaChainConfig: ChainConfigI = {
   chainId: ChainId.SEPOLIA,
   logo: 'https://images.dodoex.io/LFqCKk8miFwhyTUGfvFVQtE-AUW_jiBFf595A95C-JE/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy91cGxvYWRfaW1nXzQ1NjYwMjBfMjAyMzA4MTUwODEzNDg0NjEud2VicA.webp',
   RWAManagerConfig: {
-    '0xAcbFb0A85947C5a4A5be7f072f51069353fb3a9e': {
+    '0xAc69b52136e1BBA99cB2612f182BA5e601AdF404': {
       USDCMock: {
         decimals: 6,
         logoURI:
@@ -43,7 +43,7 @@ const SepoliaChainConfig: ChainConfigI = {
         logoURI:
           'https://images.dodoex.io/DEBeLu0yv5D4DUPkL-DJyv1b_LA9Vyc4j83nGteTGwE/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy9kZXYvMTExNTUxMTEvMHhjM2NjOTAzZTllOGQ3ZmFlMTQxOTJmYzQ0NWUxNGQwM2ZkNWZkYzA5.webp',
         name: 'Paimon BCRED',
-        address: '0xc3cc903e9E8D7fAe14192fc445E14D03fd5fDC09',
+        address: '0xAD89fF8a88635911783DaA704b7985b601EfF738',
         symbol: 'PAIBX',
         chainId: ChainId.SEPOLIA,
       },
