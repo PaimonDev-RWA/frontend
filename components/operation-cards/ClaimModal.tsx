@@ -43,7 +43,7 @@ export const ClaimModal = ({
   const rwaAmountQuery = useQuery({
     queryKey: [
       'contract-request',
-      'userUSDCBalance',
+      'userUSDCBalance-rwa',
       account,
       userRequest.address,
       isDeposit,
@@ -75,9 +75,7 @@ export const ClaimModal = ({
       if (rate == null) {
         return null;
       }
-      const usdcAmountBN = new BigNumber(usdcAmount.toString()).multipliedBy(
-        0.98,
-      );
+      const usdcAmountBN = new BigNumber(usdcAmount.toString());
       const rateBN = new BigNumber(rate.toString());
       if (rateBN.lte(0)) {
         throw new Error('ExchangeRateNotSet');
@@ -94,7 +92,7 @@ export const ClaimModal = ({
   const usdcAmountQuery = useQuery({
     queryKey: [
       'contract-request',
-      'userRWABalance',
+      'userRWABalance-usdc',
       account,
       userRequest.address,
       isDeposit,

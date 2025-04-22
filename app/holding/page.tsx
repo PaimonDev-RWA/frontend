@@ -260,7 +260,7 @@ export default function Holding() {
                 config && balanceBN
                   ? isDeposit
                     ? convertUSDCToRWA(
-                        balanceBN.multipliedBy(0.98),
+                        balanceBN,
                         rateBN,
                         config.USDCMock.decimals,
                       ).div(`1e${config.RWAToken.decimals}`)
