@@ -256,6 +256,7 @@ export default function Holding() {
               const balanceBN = new BigNumber(item.blance);
               const rateBN = new BigNumber(item.rate);
               const claimRatioBN = new BigNumber(item.claimRatio ?? 1e6);
+              const penaltyRatioBN = new BigNumber(item.penaltyRatio ?? 0);
               const claimableAmount =
                 config && balanceBN
                   ? isDeposit
@@ -268,7 +269,11 @@ export default function Holding() {
                         balanceBN.multipliedBy(claimRatioBN).dividedBy(1e6),
                         rateBN,
                         config.USDCMock.decimals,
-                      ).div(`1e${config.USDCMock.decimals}`)
+                      )
+                        .multipliedBy(
+                          new BigNumber(1).minus(penaltyRatioBN.dividedBy(1e6)),
+                        )
+                        .div(`1e${config.USDCMock.decimals}`)
                   : '-';
 
               const balanceAmountBN = config

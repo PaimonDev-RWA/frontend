@@ -95,17 +95,29 @@ export const ClaimModal = ({
       'userRWABalance-usdc',
       account,
       userRequest.address,
+      userRequest.rwaManager,
       isDeposit,
     ],
-    enabled: !!account && !isDeposit && userRequest.address != null,
+    enabled:
+      !!account &&
+      !isDeposit &&
+      userRequest.address != null &&
+      userRequest.rwaManager != null,
     queryFn: async () => {
-      if (!contractRequests || !account || !config) {
+      if (
+        !contractRequests ||
+        !account ||
+        !config ||
+        !userRequest.address ||
+        !userRequest.rwaManager
+      ) {
         return null;
       }
       const iface = new Interface([
         'function userRWABalance(address) external view returns (uint256)',
         'function rate() external view returns (uint256)',
         'function claimRatio() external view returns (uint256)',
+        'function penaltyRatio() external view returns (uint256)',
       ]);
       const rwaAmount = await contractRequests.batchCall<bigint>(
         userRequest.chainId,
@@ -134,7 +146,15 @@ export const ClaimModal = ({
       if (rate == null) {
         return null;
       }
-
+      const penaltyRatio = await contractRequests.batchCall<bigint>(
+        userRequest.chainId,
+        userRequest.rwaManager,
+        iface.encodeFunctionData('penaltyRatio'),
+        [{ internalType: 'uint256', name: 'penaltyRatio', type: 'uint256' }],
+      );
+      if (penaltyRatio == null) {
+        return null;
+      }
       const rwaAmountBN = new BigNumber(rwaAmount.toString());
       const redeemableAmountBN = rwaAmountBN
         .multipliedBy(claimRatio.toString())
@@ -145,11 +165,15 @@ export const ClaimModal = ({
         throw new Error('ExchangeRateNotSet');
       }
 
-      const usdcAmountBN = convertRWAToUSDC(
+      let usdcAmountBN = convertRWAToUSDC(
         redeemableAmountBN,
         rateBN,
         config.USDCMock.decimals,
       );
+      const penalty = usdcAmountBN
+        .multipliedBy(penaltyRatio.toString())
+        .dividedBy(1e6);
+      usdcAmountBN = usdcAmountBN.minus(penalty);
       return usdcAmountBN.div(`1e${config.USDCMock.decimals}`);
     },
   });
