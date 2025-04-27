@@ -1,16 +1,15 @@
-import {
-  DoneFilled as PassedIcon,
-  ErrorFilled as RejectedIcon,
-  InvalidFilled as InvalidIcon,
-  ArrowBack,
-} from '@dodoex/icons';
 import RestartIcon from '@/assets/activity/restart.svg';
 import ApproveIcon from '@/assets/activity/token-approve.svg';
 import SwapIcon from '@/assets/logo/single-chain.svg';
-import PoolIcon from '@/assets/nav/pool.svg';
 import MiningIcon from '@/assets/nav/mining.svg';
+import PoolIcon from '@/assets/nav/pool.svg';
+import {
+  ArrowBack,
+  InvalidFilled as InvalidIcon,
+  DoneFilled as PassedIcon,
+  ErrorFilled as RejectedIcon,
+} from '@dodoex/icons';
 import { StateText } from './types';
-import { t } from '@lingui/macro';
 
 export function SubmissionStatusIcon({ status }: { status: string }) {
   switch (status) {
@@ -37,8 +36,8 @@ export function getSubmitTitleByBrief(brief: string) {
   const prefixTypeTextMap: {
     [key: string]: string;
   } = {
-    'common.approve.resetBrief': t`Reset`,
-    'common.approve.brief': t`Approve`,
+    'common.approve.resetBrief': 'Reset',
+    'common.approve.brief': 'Approve',
   };
   const matchPrefixKey = Object.keys(prefixTypeTextMap).find(
     (prefixKey) => brief.indexOf(prefixKey) === 0,
@@ -51,33 +50,33 @@ export function getSubmitTitleByBrief(brief: string) {
     case 'limit.main.title':
     case 'exchange.tabs.RFQ':
     case 'bridge.order.execute-bridge':
-      return t`Swap`;
+      return 'Swap';
     case 'bridge.order.execute-bridge':
-      return t`Transfer`;
+      return 'Transfer';
     case 'liquidity.operate.title':
     case 'pool.amm-v2.add-liquidity.title':
     case 'pool.amm-v3.add-liquidity.title':
-      return t`Add Liquidity`;
+      return 'Add Liquidity';
     case 'liquidity.operate.remove.title':
     case 'pool.amm-v2.remove-liquidity.title':
     case 'pool.amm-v3.remove-liquidity.title':
-      return t`Remove Liquidity`;
+      return 'Remove Liquidity';
     case 'pool.my-pools.create-a-pool':
     case 'pool.amm-v2.create.title':
     case 'pool.amm-v3.create.title':
-      return t`Pool Creation`;
+      return 'Pool Creation';
     case 'mining.stake':
-      return t`Stake`;
+      return 'Stake';
     case 'mining.submit.remove-title':
-      return t`End mining\n`;
+      return 'End mining\n';
     case 'mining.deposit.receive-reward':
     case 'pool.amm-v3.receive-reward.title':
-      return t`Claim Rewards`;
+      return 'Claim Rewards';
     case 'nav.create-mining':
-      return t`Create Liquidity Mining`;
+      return 'Create Liquidity Mining';
 
     case 'wallet.account.card.operate.send':
-      return t`Send`;
+      return 'Send';
 
     default:
       return null;
@@ -87,10 +86,10 @@ export function getSubmitTitleByBrief(brief: string) {
 export function getTitleText(brief: string, status: string) {
   const prefix = getSubmitTitleByBrief(brief);
   const statusLangMap: { [key: string]: string } = {
-    [StateText.Success]: t`Succeeded`,
-    [StateText.Failed]: t`Failed`,
-    [StateText.Running]: t`Pending`,
-    [StateText.Warning]: t`Reset`,
+    [StateText.Success]: 'Succeeded',
+    [StateText.Failed]: 'Failed',
+    [StateText.Running]: 'Pending',
+    [StateText.Warning]: 'Reset',
   };
   const suffix = statusLangMap[status];
   return suffix ? `${prefix} ${suffix}` : prefix;
