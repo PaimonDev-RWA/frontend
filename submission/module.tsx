@@ -78,8 +78,21 @@ export function getSubmitTitleByBrief(brief: string) {
     case 'wallet.account.card.operate.send':
       return 'Send';
 
+    // case 'subscribe':
+    //   return 'Add USDC';
+    // case 'cancelSubscription':
+    //   return 'Redeem USDC';
+    // case 'redeem':
+    //   return 'Add RWA Token';
+    // case 'cancelRedeem':
+    //   return 'Redeem RWA Token';
+    // case 'claimRWAToken':
+    //   return 'Claim RWA Token';
+    // case 'claimUSDC':
+    //   return 'Claim USDC';
+
     default:
-      return null;
+      return brief;
   }
 }
 
@@ -147,6 +160,8 @@ export function SubmissionTypeIcon({ brief }: { brief: string }) {
     'mining.submit.remove-title': MiningIcon,
   };
   const Icon = typeIconMap[brief];
-  if (!Icon) return null;
+  if (!Icon) {
+    return <SwapIcon className="w-6 h-6 text-secondary" />;
+  }
   return <Icon className="w-6 h-6 text-secondary" />;
 }
