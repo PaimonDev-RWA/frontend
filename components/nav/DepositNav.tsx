@@ -4,11 +4,11 @@ import clsx from 'clsx';
 
 const depositMenuList = [
   {
-    label: 'BCRED',
+    label: 'Paimon High Yield Token (HYD)',
     href: '/',
   },
   {
-    label: 'Airbus A320 Aircraft',
+    label: 'Paimon A320 Leasing Token',
     href: '/aircraft',
   },
 ];

@@ -12,7 +12,10 @@ import {
 } from '@dodoex/dodo-contract-request';
 import { Loading } from '@dodoex/icons';
 import { useWalletStore } from '@dodoex/wallet-web3';
-import { formatTokenAmountNumber } from '@dodoex/widgets';
+import {
+  formatPercentageNumber,
+  formatTokenAmountNumber,
+} from '@dodoex/widgets';
 import { Interface } from '@ethersproject/abi';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import BigNumber from 'bignumber.js';
@@ -20,6 +23,7 @@ import clsx from 'clsx';
 import Image from 'next/image';
 import { useMemo, useState } from 'react';
 import { NumberInput } from './NumberInput';
+import { usePenaltyRatio } from '@/hooks/usePenaltyRatio';
 
 function Step({
   index,
@@ -105,6 +109,11 @@ export const DepositOrWithdrawForm = ({
       ...redemption,
     };
   }, [redemption]);
+
+  const penaltyRatio = usePenaltyRatio({
+    chainId: subscription?.chainId,
+    manager: subscription?.manager,
+  });
 
   const USDCQuery = useQuery({
     queryKey: [
@@ -646,15 +655,15 @@ export const DepositOrWithdrawForm = ({
           >
             {type === 'deposit'
               ? 'Deposit USDC token before the time below to participate in the program'
-              : 'Request withdraw and lock your PAI token in contract'}
+              : 'Request withdraw and lock your HYD in contract'}
           </Step>
           <Step
             index={2}
-            title={type === 'deposit' ? 'Claim PAI Tokens' : 'Redeem open'}
+            title={type === 'deposit' ? 'Claim HYD' : 'Redeem open'}
             active={false}
           >
             {type === 'deposit'
-              ? 'PAI tokens will become claimable after the date'
+              ? 'HYD will become claimable after the date'
               : 'Redeem will open after withdraw open date'}
           </Step>
           <Step
@@ -663,7 +672,7 @@ export const DepositOrWithdrawForm = ({
             active={false}
           >
             {type === 'deposit'
-              ? 'Keep your PAI token and enjoy the yield by the most famous wall street fund'
+              ? 'Keep your HYD and enjoy the yield by the most famous wall street fund'
               : 'Enjoy your yield and claim your USDC'}
           </Step>
         </div>
@@ -830,7 +839,7 @@ export const DepositOrWithdrawForm = ({
             {isWithdraw ? null : (
               <>
                 <div className="flex justify-between text-sm font-medium leading-[15px]">
-                  <div>Effctive date</div>
+                  <div>Effective Date</div>
                   <div className="font-semibold">
                     {subscriptionConfig
                       ? formatDate(subscriptionConfig.startTime)
@@ -838,7 +847,7 @@ export const DepositOrWithdrawForm = ({
                   </div>
                 </div>
                 <div className="flex justify-between text-sm font-medium leading-[15px]">
-                  <div>Redemption open</div>
+                  <div>Next Redemption Date</div>
                   <div className="font-semibold">
                     {redemptionConfig
                       ? formatDate(redemptionConfig.startTime)
@@ -871,7 +880,10 @@ export const DepositOrWithdrawForm = ({
                   According to the fund&apos;s requirements,
                 </a>
                 if your investment funds last for less than one year, withdrawal
-                will incur a <span className="text-[#1539A3]">2% penalty</span>
+                will incur a{' '}
+                <span className="text-[#1539A3]">
+                  {formatPercentageNumber({ input: penaltyRatio })} penalty
+                </span>
               </div>
             </div>
             {kyc.type === 'failed' && (

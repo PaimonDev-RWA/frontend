@@ -35,13 +35,13 @@ export function formatBigNumber(
     return `${formatReadableNumber({
       input: source.div(billion),
       showDecimals: 2,
-    })}bn`;
+    })} B`;
   }
 
   return `${formatReadableNumber({
     input: source.div(trillion),
     showDecimals: 0,
-  })}trn`;
+  })} T`;
 }
 
 export function convertUSDCToRWA(
