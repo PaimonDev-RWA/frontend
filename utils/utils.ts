@@ -40,7 +40,7 @@ export function formatBigNumber(
 
   return `${formatReadableNumber({
     input: source.div(trillion),
-    showDecimals: 0,
+    showDecimals: 2,
   })} T`;
 }
 
