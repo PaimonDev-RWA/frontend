@@ -1,9 +1,6 @@
 'use client';
 
-import agiImg from '@/assets/agi.jpeg';
 import BlackstoneLogo from '@/assets/blackstone-logo.svg';
-import deviesImg from '@/assets/devies.jpeg';
-import norstellaImg from '@/assets/norstella.jpeg';
 import AssetAllocationPieChart from '@/components/AssetAllocationPieChart';
 import { DepositOrWithdrawForm } from '@/components/DepositOrWithdrawForm';
 import { HowToJoinModal } from '@/components/HowToJoinModal';
@@ -120,7 +117,7 @@ export default function Page() {
 
   return (
     <>
-      <div className="px-16 pt-6 pb-[96px] mb-[34px] bg-[url(/images/deposit-title-bc.png)] bg-[length:731px_551px] bg-lightgray bg-[100%_100%] bg-no-repeat bg-right-bottom relative">
+      <div className="px-16 pt-6 pb-[96px] mb-[34px] bg-no-repeat bg-right-bottom bg-[url(/images/deposit-title-bc.png)] bg-[length:731px_551px] relative">
         <DepositNav color="#000000" />
         <div className="mt-[100px] rounded-lg border border-[rgba(0, 0, 0, 0.1)] w-fit px-3 py-[6px] flex items-center gap-1">
           <BlackstoneLogo />
@@ -139,13 +136,13 @@ export default function Page() {
           investors—is now tokenized by Paimon. Elevate your portfolio with
           real-world yield today
         </div>
-        <div
+        {/* <div
           className="absolute bottom-0 right-0 w-[639px] h-[206px]"
           style={{
             background:
               'linear-gradient(181deg, rgba(240, 240, 240, 0.00) 23.56%, rgba(240, 240, 240, 0.50) 67.89%, #F0F0F0 99.56%)',
           }}
-        />
+        /> */}
       </div>
       <div className="bg-[#F0F0F0] px-16 py-16 flex items-start gap-5">
         <div className="flex-1 flex flex-col gap-3">
