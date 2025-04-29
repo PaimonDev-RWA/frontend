@@ -120,7 +120,7 @@ export default function Page() {
 
   return (
     <>
-      <div className="px-16 pt-6 pb-[96px] mb-[34px] bg-no-repeat bg-right-bottom bg-[url(/images/deposit-title-bc.png)] bg-[length:731px_551px] relative">
+      <div className="px-16 pt-6 pb-[96px] mb-[34px] bg-[url(/images/deposit-title-bc.png)] bg-[length:731px_551px] bg-lightgray bg-[100%_100%] bg-no-repeat bg-right-bottom relative">
         <DepositNav color="#000000" />
         <div className="mt-[100px] rounded-lg border border-[rgba(0, 0, 0, 0.1)] w-fit px-3 py-[6px] flex items-center gap-1">
           <BlackstoneLogo />
@@ -131,13 +131,13 @@ export default function Page() {
         </div>
         <div className="text-base leading-[17px] text-secondary font-medium pt-5 max-w-[685px]">
           Access Blackstone&apos;s Private Credit Fund
-          (BCRED)—Institutional-Grade Private Credit, Now On-Chain BCRED
-          delivers 10%+ historical annualized returns via high-quality senior
-          secured loans to 500+ companies, uncorrelated to crypto or equities.
-          With &lt;3% max drawdown and institutional-grade diversification, this
-          defensive asset—once exclusive to institutional investors—is now
-          tokenized by Paimon. Elevate your portfolio with real-world yield
-          today
+          (BCRED)—Institutional-Grade Private Credit, Now On-Chain
+          <br /> BCRED delivers 10%+ historical annualized returns via
+          high-quality senior secured loans to 500+ companies, uncorrelated to
+          crypto or equities. With &lt;3% max drawdown and institutional-grade
+          diversification, this defensive asset—once exclusive to institutional
+          investors—is now tokenized by Paimon. Elevate your portfolio with
+          real-world yield today
         </div>
         <div
           className="absolute bottom-0 right-0 w-[639px] h-[206px]"
@@ -244,7 +244,7 @@ export default function Page() {
           Blackstone World&apos;s Largest Alternative Asset Manager
         </div>
         <div className="mt-2 text-center text-sm leading-[15px] font-medium text-secondary">
-          (Data updated on 12/31/2025)
+          (Data updated on 12/31/2024)
         </div>
         <div className="mt-7 flex-1 flex flex-col gap-3">
           <div className="flex gap-3">
