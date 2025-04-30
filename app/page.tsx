@@ -144,9 +144,9 @@ export default function Page() {
           }}
         /> */}
       </div>
-      <div className="bg-[#F0F0F0] px-16 py-16 flex items-start gap-5">
+      <div className="bg-[#F0F0F0] px-16 py-16 flex items-stretch gap-5">
         <div className="flex-1 flex flex-col gap-3">
-          <div className="flex gap-3">
+          <div className="flex-1 flex gap-3">
             <NumCard title="Next Open date">
               <div>2025.06.01</div>
             </NumCard>
@@ -172,7 +172,7 @@ export default function Page() {
               </div>
             </NumCard>
           </div>
-          <div className="flex gap-3">
+          <div className="flex-1 flex gap-3">
             <NumCard title="Historical APY">
               <div>
                 {apy
@@ -186,7 +186,7 @@ export default function Page() {
               <div>${formatBigNumber(assetAmount)}</div>
             </NumCard>
           </div>
-          <ul className="min-h-[100px] bg-[#0000000F] pl-10 pr-7 flex flex-col justify-center items-start gap-1 flex-1 self-stretch list-disc text-secondary">
+          <ul className="min-h-[100px] bg-[#0000000F] pl-10 pr-7 flex flex-col justify-center items-start gap-1 self-stretch list-disc text-secondary">
             <li>
               <div className="flex items-center gap-2">
                 <div className="text-secondary text-sm font-medium">

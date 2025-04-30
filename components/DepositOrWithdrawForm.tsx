@@ -1,10 +1,12 @@
 import { ChainConfig } from '@/constants/config';
+import { usePenaltyRatio } from '@/hooks/usePenaltyRatio';
 import { useContractRequest } from '@/providers/ContractRequestProvider';
 import { startVerification, useKYC } from '@/providers/KYCProvider';
 import { OpCode } from '@/submission/spec';
 import { useSubmissionExecute } from '@/submission/useSubmissionExecute';
 import { formatDate } from '@/utils/time';
 import { StatisticsI } from '@/utils/types';
+import { useGlobalStatus } from '@/utils/useGlobalStatus';
 import {
   encodeRWAManagerRedeem,
   encodeRWAManagerSubscribe,
@@ -23,7 +25,6 @@ import clsx from 'clsx';
 import Image from 'next/image';
 import { useEffect, useMemo, useState } from 'react';
 import { NumberInput } from './NumberInput';
-import { usePenaltyRatio } from '@/hooks/usePenaltyRatio';
 
 function Step({
   index,
@@ -516,8 +517,9 @@ export const DepositOrWithdrawForm = ({
   const depositBtn = useMemo(() => {
     if (!account) {
       return {
-        disabled: true,
-        text: 'Connect wallet',
+        disabled: false,
+        text: 'Connect a wallet',
+        onClick: () => useGlobalStatus.setState({ openConnectWallet: true }),
       };
     }
     if (kyc.type === 'loading') {
@@ -624,8 +626,9 @@ export const DepositOrWithdrawForm = ({
   const withdrawBtn = useMemo(() => {
     if (!account) {
       return {
-        disabled: true,
-        text: 'Connect wallet',
+        disabled: false,
+        text: 'Connect a wallet',
+        onClick: () => useGlobalStatus.setState({ openConnectWallet: true }),
       };
     }
     if (!redemptionConfig) {

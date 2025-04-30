@@ -18,7 +18,7 @@
     "@complycube/api": "^1.1.11",
     "@dodoex/auth-web-sdk": "1.0.5",
     "@dodoex/message-ws": "^0.1.5",
-    "@dodoex/wallet-web3": "0.0.59",
+    "@dodoex/wallet-web3": "0.0.64-beta.0",
     "@dodoex/widgets": "3.0.2-beta.16",
     "@dodoex/api": "3.0.3-morph.7",
     "@dodoex/components": "3.0.3",
