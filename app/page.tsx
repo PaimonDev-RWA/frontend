@@ -156,7 +156,7 @@ export default function Page() {
                   return (
                     <Tooltip
                       key={chain.id}
-                      title={chain.name}
+                      title={chain.status === 1 ? 'Soon' : 'Live'}
                       arrow
                       maxWidth={240}
                     >
