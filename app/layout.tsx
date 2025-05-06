@@ -178,6 +178,13 @@ export default async function RootLayout({
                       </div>
                       <div className="flex flex-col items-start gap-4">
                         <a
+                          href="https://drive.google.com/file/d/1v_FpFb5gnXTBakMZgE4LR-hAJgmicFRj/view?usp=sharing"
+                          className="text-base font-normal text-primary hover:text-secondary"
+                          target="_blank"
+                        >
+                          Security Audit Report
+                        </a>
+                        <a
                           href="mailto:gliu@paimon.finance"
                           className="text-base font-normal text-primary hover:text-secondary"
                           target="_blank"
