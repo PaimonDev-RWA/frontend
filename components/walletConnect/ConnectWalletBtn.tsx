@@ -85,6 +85,7 @@ export default function ConnectWalletBtn() {
             onClick={() => {
               startVerification({
                 token: kyc.token,
+                account,
                 callback: () => {
                   queryClient.invalidateQueries({
                     queryKey: ['common-kyc'],

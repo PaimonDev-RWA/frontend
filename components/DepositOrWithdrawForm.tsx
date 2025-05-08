@@ -965,6 +965,7 @@ export const DepositOrWithdrawForm = ({
                       }
                       startVerification({
                         token: kyc.token,
+                        account,
                         callback: () => {
                           queryClient.invalidateQueries({
                             queryKey: ['common-kyc'],

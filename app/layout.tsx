@@ -16,9 +16,8 @@ import { LinguiClientProvider } from '@/providers/i18n/LinguiClientProvider';
 import { archivoFont } from '@/utils/fonts';
 import { setI18n } from '@lingui/react/server';
 import clsx from 'clsx';
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import Image from 'next/image';
-import Script from 'next/script';
 import { Suspense } from 'react';
 import { getI18nInstance } from '../providers/i18n/appRouterI18n';
 import './globals.css';
@@ -26,6 +25,13 @@ import './globals.css';
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
+};
+
+export const viewport: Viewport = {
+  themeColor: '#2059ff',
+  width: 'device-width',
+  initialScale: 1,
+  userScalable: true,
 };
 
 export default async function RootLayout({
@@ -40,16 +46,8 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <head>
-        <meta name="referrer" content="strict-origin-when-cross-origin"></meta>
         <link rel="icon" href="/favicon.svg" type="image/svg+xml"></link>
         <link rel="manifest" href="/manifest.json"></link>
-
-        {/* <script src="https://assets.complycube.com/web-sdk/v1/complycube.min.js"></script> */}
-        <Script src="https://assets.complycube.com/web-sdk/v1/complycube.min.js"></Script>
-        <link
-          rel="stylesheet"
-          href="https://assets.complycube.com/web-sdk/v1/style.css"
-        />
       </head>
       <body className={clsx(archivoFont.className, 'bg-main')}>
         <LinguiClientProvider
@@ -215,7 +213,9 @@ export default async function RootLayout({
           </Suspense>
         </LinguiClientProvider>
 
-        <div id="complycube-mount"></div>
+        {/* https://docs.sumsub.com/docs/get-started-with-web-sdk#generate-sdk-access-token */}
+        {/* iframe will be inserted as a child element */}
+        <div id="sumsub-websdk-container"></div>
       </body>
     </html>
   );
