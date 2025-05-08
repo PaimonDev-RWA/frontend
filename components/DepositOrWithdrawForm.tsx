@@ -1,7 +1,7 @@
 import { ChainConfig } from '@/constants/config';
 import { usePenaltyRatio } from '@/hooks/usePenaltyRatio';
 import { useContractRequest } from '@/providers/ContractRequestProvider';
-import { startVerification, useKYC } from '@/providers/KYCProvider';
+import { useKYC } from '@/providers/KYCProvider';
 import { OpCode } from '@/submission/spec';
 import { useSubmissionExecute } from '@/submission/useSubmissionExecute';
 import { formatDate } from '@/utils/time';
@@ -23,6 +23,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import BigNumber from 'bignumber.js';
 import clsx from 'clsx';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
 import { NumberInput } from './NumberInput';
 
@@ -75,6 +76,7 @@ export const DepositOrWithdrawForm = ({
   const { account } = useWalletStore();
   const execute = useSubmissionExecute();
   const { contractRequests } = useContractRequest();
+  const router = useRouter();
 
   const [type, setType] = useState<'deposit' | 'withdraw'>('deposit');
   const [usdcAmount, setUsdcAmount] = useState('');
@@ -963,15 +965,16 @@ export const DepositOrWithdrawForm = ({
                       if (infoVisible && onClose) {
                         onClose();
                       }
-                      startVerification({
-                        token: kyc.token,
-                        account,
-                        callback: () => {
-                          queryClient.invalidateQueries({
-                            queryKey: ['common-kyc'],
-                          });
-                        },
-                      });
+                      router.push('/start-certification');
+                      // startVerification({
+                      //   token: kyc.token,
+                      //   account,
+                      //   callback: () => {
+                      //     queryClient.invalidateQueries({
+                      //       queryKey: ['common-kyc'],
+                      //     });
+                      //   },
+                      // });
                     }}
                   >
                     <svg

@@ -14,8 +14,6 @@ export const COMMUNITY_URL = '';
 export const DOCUMENT_URL = '';
 export const SAFE_URL = '';
 export const SHOW_AIRDROP = false;
-export const HOST_URL =
-  process.env.NEXT_PUBLIC_HOST_URL ?? 'https://app.paimon.finance/';
 
 export const WIDGET_CURRENT_CONFIG = {
   supportAMMV2: false,

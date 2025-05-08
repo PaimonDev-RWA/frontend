@@ -1,19 +1,19 @@
 'use client';
 
 import WalletIcon from '@/assets/icons/wallet.svg';
+import { SINGLE_CHAIN_ID } from '@/constants/config';
+import { useTransactionList } from '@/hooks/useTransactionList';
+import { useKYC } from '@/providers/KYCProvider';
 import { truncatePoolAddress } from '@/utils/address';
-import { Trans } from '@lingui/macro';
-import WalletDialog from './WalletDialog';
-import React from 'react';
-import { useWalletStore } from '@dodoex/wallet-web3';
 import { useGlobalStatus } from '@/utils/useGlobalStatus';
 import { Loading } from '@dodoex/icons';
+import { useWalletStore } from '@dodoex/wallet-web3';
+import { Trans } from '@lingui/macro';
+import { useRouter } from 'next/navigation';
+import React from 'react';
 import Tooltip from '../Tooltip';
 import { TransactionList } from './ActivityList';
-import { useTransactionList } from '@/hooks/useTransactionList';
-import { SINGLE_CHAIN_ID } from '@/constants/config';
-import { startVerification, useKYC } from '@/providers/KYCProvider';
-import { useQueryClient } from '@tanstack/react-query';
+import WalletDialog from './WalletDialog';
 
 function WalletPendingBtn(props: React.PropsWithChildren) {
   const { account } = useWalletStore();
@@ -55,8 +55,8 @@ function WalletPendingBtn(props: React.PropsWithChildren) {
 export default function ConnectWalletBtn() {
   const account = useWalletStore((state) => state.account);
   const open = useGlobalStatus((state) => state.openConnectWallet);
+  const router = useRouter();
 
-  const queryClient = useQueryClient();
   const { kyc } = useKYC();
 
   return (
@@ -83,15 +83,16 @@ export default function ConnectWalletBtn() {
             className="btn gap-1 bg-[#F990151A] px-2 py-1 rounded-[20px]"
             disabled={!kyc.token}
             onClick={() => {
-              startVerification({
-                token: kyc.token,
-                account,
-                callback: () => {
-                  queryClient.invalidateQueries({
-                    queryKey: ['common-kyc'],
-                  });
-                },
-              });
+              router.push('/start-certification');
+              // startVerification({
+              //   token: kyc.token,
+              //   account,
+              //   callback: () => {
+              //     queryClient.invalidateQueries({
+              //       queryKey: ['common-kyc'],
+              //     });
+              //   },
+              // });
             }}
           >
             <svg

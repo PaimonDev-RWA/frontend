@@ -1,41 +1,29 @@
 import Dialog from '@/components/Dialog';
-import { HOST_URL } from '@/constants/config';
 import { KYC_URL } from '@/constants/url';
 import { useWalletStore } from '@dodoex/wallet-web3';
 import snsWebSdk from '@sumsub/websdk';
 import { useQuery } from '@tanstack/react-query';
+import { useRouter } from 'next/navigation';
 import React, { useEffect, useState } from 'react';
 
+/**
+ * {
+  "code": 0,
+  "data": {
+    "userId": "0xF859Fb7F8811a5016e9A5380b497957343f40476",
+    "token": "_act-jwt-eyJhbGciOiJub25lIn0.eyJqdGkiOiJfYWN0LTgxNzUzZDZhLWM1MzgtNDY3ZS05NGNjLTE4YTg3NmZjOGU3MS12MiIsInVybCI6Imh0dHBzOi8vYXBpLnN1bXN1Yi5jb20ifQ.-v2",
+    "proofs": [],
+    "status": 0
+  },
+  "message": "请求成功"
+}
+  @see https://apifox.com/apidoc/shared/dc21f85c-434a-4811-9694-2bb46f7bf9b7/292898273e0
+ */
 type kycApiResponseType = {
   code: number;
   data: {
-    client: {
-      id: string;
-      entityName: string;
-      type: string;
-      email: string;
-      personDetails: {
-        firstName: string;
-        lastName: string;
-      };
-      externalId: string;
-      updatedAt: string;
-      createdAt: string;
-    };
+    userId: string;
     token: string;
-    checks: Array<{
-      id: string;
-      entityName: string;
-      type: string;
-      clientId: string;
-      documentId?: string;
-      status: string;
-      result: {
-        outcome: string;
-      };
-      updatedAt: string;
-      createdAt: string;
-    }>;
     proofs: string[];
     status: number;
   };
@@ -67,13 +55,10 @@ export function startVerification({
         if (!account) {
           throw new Error('Account is required');
         }
-        const response = await fetch(
-          `${KYC_URL}?addr=${account}&hostReferrer=${HOST_URL}`,
-          {
-            method: 'GET',
-            redirect: 'follow',
-          },
-        );
+        const response = await fetch(`${KYC_URL}?addr=${account}`, {
+          method: 'GET',
+          redirect: 'follow',
+        });
         if (!response.ok) {
           throw new Error('Network response was not ok');
         }
@@ -92,7 +77,11 @@ export function startVerification({
       // theme: 'dark' | 'light',
       theme: 'light',
     })
-    .withOptions({ addViewportTag: false, adaptIframeHeight: true })
+    .withOptions({
+      addViewportTag: false,
+      adaptIframeHeight: true,
+      enableScrollIntoView: false,
+    })
     // see below what kind of messages WebSDK generates
     .on('idCheck.onStepCompleted', (payload) => {
       console.log('onStepCompleted', payload);
@@ -139,6 +128,8 @@ export const KYCContext = React.createContext<KYCContextValue>({
 
 export function KYCProvider({ children }: React.PropsWithChildren) {
   const { account } = useWalletStore();
+  const router = useRouter();
+
   const [failedDialogOpen, setFailedDialogOpen] = useState(false);
 
   const { data, refetch } = useQuery<KYCContextValue['kyc']>({
@@ -149,13 +140,10 @@ export function KYCProvider({ children }: React.PropsWithChildren) {
           type: 'loading',
         };
       }
-      const response = await fetch(
-        `${KYC_URL}?addr=${account}&hostReferrer=${HOST_URL}`,
-        {
-          method: 'GET',
-          redirect: 'follow',
-        },
-      );
+      const response = await fetch(`${KYC_URL}?addr=${account}`, {
+        method: 'GET',
+        redirect: 'follow',
+      });
       if (!response.ok) {
         throw new Error('Network response was not ok');
       }
@@ -253,13 +241,14 @@ export function KYCProvider({ children }: React.PropsWithChildren) {
               disabled={!data.token}
               onClick={() => {
                 setFailedDialogOpen(false);
-                startVerification({
-                  token: data.token,
-                  account,
-                  callback: () => {
-                    refetch();
-                  },
-                });
+                router.push('/start-certification');
+                // startVerification({
+                //   token: data.token,
+                //   account,
+                //   callback: () => {
+                //     refetch();
+                //   },
+                // });
               }}
             >
               Verify KYC again

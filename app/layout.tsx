@@ -215,7 +215,12 @@ export default async function RootLayout({
 
         {/* https://docs.sumsub.com/docs/get-started-with-web-sdk#generate-sdk-access-token */}
         {/* iframe will be inserted as a child element */}
-        <div id="sumsub-websdk-container"></div>
+        {/* <Script
+          src="https://static.sumsub.com/idensic/static/sns-websdk-builder.js"
+          strategy="lazyOnload"
+        /> */}
+        {/* <div id="sumsub-websdk-container"></div> */}
+        {/* <div id="sumsub-websdk-container"></div> */}
       </body>
     </html>
   );
