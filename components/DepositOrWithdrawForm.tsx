@@ -19,7 +19,7 @@ import {
   formatTokenAmountNumber,
 } from '@dodoex/widgets';
 import { Interface } from '@ethersproject/abi';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import BigNumber from 'bignumber.js';
 import clsx from 'clsx';
 import Image from 'next/image';
@@ -88,8 +88,7 @@ export const DepositOrWithdrawForm = ({
     return false;
   });
 
-  const { kyc } = useKYC();
-  const queryClient = useQueryClient();
+  const kyc = useKYC();
 
   const subscriptionConfig = useMemo(() => {
     if (!subscription) {

@@ -57,7 +57,7 @@ export default function ConnectWalletBtn() {
   const open = useGlobalStatus((state) => state.openConnectWallet);
   const router = useRouter();
 
-  const { kyc } = useKYC();
+  const kyc = useKYC();
 
   return (
     <>

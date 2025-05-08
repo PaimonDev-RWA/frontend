@@ -8,21 +8,21 @@ import { useEffect } from 'react';
 
 export default function Page() {
   const { account } = useWalletStore();
-  const { kyc } = useKYC();
+  const { type, token } = useKYC();
   const queryClient = useQueryClient();
 
   const router = useRouter();
 
   useEffect(() => {
-    if (kyc.type === 'verified') {
+    if (type === 'verified') {
       router.push('/');
     }
-  }, [kyc, router]);
+  }, [type, router]);
 
   useEffect(() => {
-    if (kyc.type === 'unverified') {
+    if (type === 'unverified') {
       startVerification({
-        token: kyc.token,
+        token,
         account,
         callback: () => {
           queryClient.invalidateQueries({
@@ -32,7 +32,7 @@ export default function Page() {
         },
       });
     }
-  }, [kyc, router, account, queryClient]);
+  }, [type, token, account, queryClient, router]);
 
   return (
     <div className="bg-[#ffffff]">

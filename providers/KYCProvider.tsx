@@ -98,32 +98,28 @@ export function startVerification({
   snsWebSdkInstance.launch('#sumsub-websdk-container');
 }
 
-interface KYCContextValue {
-  kyc:
-    | {
-        type: 'loading';
-      }
-    | {
-        type: 'unverified';
-        token: string;
-      }
-    | {
-        type: 'pending';
-      }
-    | {
-        type: 'verified';
-        proofs: string[];
-      }
-    | {
-        type: 'failed';
-        token: string;
-      };
-}
+type KYCContextValue =
+  | {
+      type: 'loading';
+    }
+  | {
+      type: 'unverified';
+      token: string;
+    }
+  | {
+      type: 'pending';
+    }
+  | {
+      type: 'verified';
+      proofs: string[];
+    }
+  | {
+      type: 'failed';
+      token: string;
+    };
 
 export const KYCContext = React.createContext<KYCContextValue>({
-  kyc: {
-    type: 'loading',
-  },
+  type: 'loading',
 });
 
 export function KYCProvider({ children }: React.PropsWithChildren) {
@@ -132,7 +128,7 @@ export function KYCProvider({ children }: React.PropsWithChildren) {
 
   const [failedDialogOpen, setFailedDialogOpen] = useState(false);
 
-  const { data, refetch } = useQuery<KYCContextValue['kyc']>({
+  const { data, refetch } = useQuery<KYCContextValue>({
     queryKey: ['common-kyc', account],
     queryFn: async () => {
       if (!account) {
@@ -181,6 +177,7 @@ export function KYCProvider({ children }: React.PropsWithChildren) {
       };
     },
     refetchInterval: 1000 * 60 * 5,
+    refetchOnWindowFocus: false,
     initialData: {
       type: 'loading',
     },
@@ -193,7 +190,7 @@ export function KYCProvider({ children }: React.PropsWithChildren) {
   }, [data.type]);
 
   return (
-    <KYCContext.Provider value={{ kyc: data }}>
+    <KYCContext.Provider value={data}>
       {children}
 
       {data.type === 'failed' && (
