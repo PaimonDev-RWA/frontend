@@ -14,6 +14,8 @@ export const COMMUNITY_URL = '';
 export const DOCUMENT_URL = '';
 export const SAFE_URL = '';
 export const SHOW_AIRDROP = false;
+export const TERMS_OF_USE_URL =
+  'https://drive.google.com/file/d/1lmGupoUdcmWz_Q0RF7kXNgWDrA_7_SR5/view';
 
 export const WIDGET_CURRENT_CONFIG = {
   supportAMMV2: false,

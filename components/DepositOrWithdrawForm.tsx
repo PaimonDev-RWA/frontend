@@ -1,4 +1,4 @@
-import { ChainConfig } from '@/constants/config';
+import { ChainConfig, TERMS_OF_USE_URL } from '@/constants/config';
 import { usePenaltyRatio } from '@/hooks/usePenaltyRatio';
 import { useContractRequest } from '@/providers/ContractRequestProvider';
 import { useKYC } from '@/providers/KYCProvider';
@@ -914,7 +914,7 @@ export const DepositOrWithdrawForm = ({
               <div className="text-sm text-secondary font-medium">
                 <a
                   className="underline"
-                  href="https://www.google.com"
+                  href={TERMS_OF_USE_URL}
                   target="_blank"
                 >
                   According to the fund&apos;s requirements,
@@ -944,7 +944,7 @@ export const DepositOrWithdrawForm = ({
                   Verify KYC failed, please try again.
                   <a
                     className="underline"
-                    href="https://www.google.com"
+                    href={TERMS_OF_USE_URL}
                     target="_blank"
                   >
                     Why failed?
@@ -1055,7 +1055,7 @@ export const DepositOrWithdrawForm = ({
               >
                 Agree{' '}
                 <a
-                  href="https://drive.google.com/file/d/1lmGupoUdcmWz_Q0RF7kXNgWDrA_7_SR5/view"
+                  href={TERMS_OF_USE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="underline"

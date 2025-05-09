@@ -1,4 +1,5 @@
 import Dialog from '@/components/Dialog';
+import { TERMS_OF_USE_URL } from '@/constants/config';
 import { useContractRequest } from '@/providers/ContractRequestProvider';
 import { OpCode } from '@/submission/spec';
 import { useSubmissionExecute } from '@/submission/useSubmissionExecute';
@@ -320,7 +321,7 @@ export const ClaimModal = ({
                 <li>
                   <a
                     className="underline"
-                    href="https://www.google.com"
+                    href={TERMS_OF_USE_URL}
                     target="_blank"
                   >
                     According to the fund&apos;s requirements,

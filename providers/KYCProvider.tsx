@@ -1,4 +1,5 @@
 import Dialog from '@/components/Dialog';
+import { TERMS_OF_USE_URL } from '@/constants/config';
 import { KYC_URL } from '@/constants/url';
 import { useWalletStore } from '@dodoex/wallet-web3';
 import snsWebSdk from '@sumsub/websdk';
@@ -225,7 +226,7 @@ export function KYCProvider({ children }: React.PropsWithChildren) {
               <br />
               <a
                 className="underline text-[#2059FF]"
-                href="https://www.google.com"
+                href={TERMS_OF_USE_URL}
                 target="_blank"
               >
                 Please refer to the rules{'>'}
