@@ -8,31 +8,35 @@ import { useEffect } from 'react';
 
 export default function Page() {
   const { account } = useWalletStore();
-  const { type, token } = useKYC();
+  const kyc = useKYC();
   const queryClient = useQueryClient();
 
   const router = useRouter();
 
   useEffect(() => {
-    if (type === 'verified') {
+    if (
+      kyc.type === 'verified' ||
+      kyc.type === 'pending' ||
+      kyc.type === 'loading'
+    ) {
       router.push('/');
     }
-  }, [type, router]);
+  }, [kyc.type, router]);
 
   useEffect(() => {
-    if (type === 'unverified') {
+    if (kyc.type === 'unverified' || kyc.type === 'failed') {
       startVerification({
-        token,
+        accessToken: kyc.token,
         account,
         callback: () => {
-          queryClient.invalidateQueries({
-            queryKey: ['common-kyc'],
-          });
-          router.push('/');
+          // queryClient.invalidateQueries({
+          //   queryKey: ['common-kyc'],
+          // });
+          // router.push('/');
         },
       });
     }
-  }, [type, token, account, queryClient, router]);
+  }, [account, kyc.token, kyc.type]);
 
   return (
     <div className="bg-[#ffffff]">
@@ -45,6 +49,9 @@ export default function Page() {
             className="btn text-sm h-10 px-4 rounded-lg bg-paperContrast"
             onClick={() => {
               router.push('/');
+              queryClient.invalidateQueries({
+                queryKey: ['common-kyc'],
+              });
             }}
           >
             Return

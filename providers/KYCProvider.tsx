@@ -37,17 +37,17 @@ type kycApiResponseType = {
  * @see https://docs.sumsub.com/docs/get-started-with-web-sdk#generate-sdk-access-token
  */
 export function startVerification({
-  token,
+  accessToken,
   account,
   callback,
 }: {
-  token: string;
+  accessToken: string;
   account: string | undefined;
   callback: () => void;
 }) {
   const snsWebSdkInstance = snsWebSdk
     .init(
-      token,
+      accessToken,
       // token update callback, must return Promise
       // Access token expired
       // get a new one and pass it to the callback to re-initiate the WebSDK
@@ -85,11 +85,9 @@ export function startVerification({
     // see below what kind of messages WebSDK generates
     .on('idCheck.onStepCompleted', (payload) => {
       console.log('onStepCompleted', payload);
-      callback();
     })
     .on('idCheck.onError', (error) => {
       console.log('onError', error);
-      callback();
     })
     .build();
 
@@ -176,7 +174,7 @@ export function KYCProvider({ children }: React.PropsWithChildren) {
         proofs,
       };
     },
-    refetchInterval: 1000 * 60 * 5,
+    refetchInterval: 1000 * 60 * 30,
     refetchOnWindowFocus: false,
     initialData: {
       type: 'loading',
