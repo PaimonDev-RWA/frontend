@@ -28,7 +28,7 @@ function WalletPendingBtn(props: React.PropsWithChildren) {
     <Tooltip
       placement="bottom-end"
       title={
-        <div className="w-[382px] overflow-y-auto">
+        <div className="w-[200px] overflow-y-auto">
           <TransactionList
             account={account}
             isLoading={
@@ -40,7 +40,7 @@ function WalletPendingBtn(props: React.PropsWithChildren) {
       }
     >
       <button
-        className="btn gap-2 primary text-sm h-10"
+        className="btn gap-2 text-sm h-10"
         onClick={() => useGlobalStatus.setState({ openConnectWallet: true })}
       >
         <WalletIcon />
