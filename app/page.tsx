@@ -153,10 +153,11 @@ export default function Page() {
             <NumCard title="Support chains">
               <div className="flex gap-2">
                 {chains?.map((chain) => {
+                  const isSoon = chain.status === 1;
                   return (
                     <Tooltip
                       key={chain.id}
-                      title={chain.status === 1 ? 'Soon' : 'Live'}
+                      title={isSoon ? 'Soon' : 'Live'}
                       arrow
                       maxWidth={240}
                     >
@@ -165,6 +166,9 @@ export default function Page() {
                         alt={chain.name}
                         width={40}
                         height={40}
+                        style={{
+                          opacity: isSoon ? 0.3 : 1,
+                        }}
                       />
                     </Tooltip>
                   );
