@@ -1,246 +1,133 @@
 import Dialog from '@/components/Dialog';
-import { HOST_URL } from '@/constants/config';
+import { TERMS_OF_USE_URL } from '@/constants/config';
 import { KYC_URL } from '@/constants/url';
 import { useWalletStore } from '@dodoex/wallet-web3';
+import snsWebSdk from '@sumsub/websdk';
 import { useQuery } from '@tanstack/react-query';
+import { useRouter } from 'next/navigation';
 import React, { useEffect, useState } from 'react';
 
-let complycube = {};
-
-export function startVerification({
-  token,
-  onComplete,
-  onModalClose,
-  onError,
-  callback,
-}: {
-  token: string;
-  onComplete?: (data: any) => void;
-  onModalClose?: () => void;
-  onError?: (error: any) => void;
-  callback: () => void;
-}) {
-  // @ts-ignore
-  complycube = ComplyCube.mount({
-    token,
-    containerId: 'complycube-mount',
-    stages: [
-      {
-        name: 'intro',
-        options: {
-          heading: 'We need to verify your identity',
-          message: [
-            'In order to open an account, we need to check a few things.',
-            'This will take only a moment',
-          ],
-          startButtonText: 'Start Verification',
-        },
-      },
-      'userConsentCapture',
-      {
-        name: 'documentCapture',
-        options: {
-          crossDeviceOnly: true,
-          documentTypes: {
-            passport: true,
-            driving_license: false,
-            national_identity_card: true,
-            residence_permit: {
-              country: 'GB',
-            },
-          },
-        },
-      },
-      {
-        name: 'faceCapture',
-        options: {
-          mode: 'video',
-        },
-      },
-      {
-        name: 'poaCapture',
-        options: {
-          documentTypes: {
-            bank_statement: true,
-            utility_bill: false,
-          },
-        },
-      },
-      {
-        name: 'completion',
-        options: {
-          heading: 'Thank you for completing the process',
-          message: ['we will get in touch shortly'],
-        },
-      },
-    ],
-    onComplete: function (data) {
-      // Using the data attributes returned, request your
-      // backend server to perform the necessary ComplyCube checks
-      console.info('Capture complete');
-      onComplete?.(data);
-      callback();
-    },
-    onModalClose: function () {
-      // Handle the modal closure attempt
-      //Close the modal
-      complycube.updateSettings({ isModalOpen: false });
-      onModalClose?.();
-      callback();
-    },
-    onError: function ({ type, message }) {
-      if (type === 'token_expired') {
-        // Request a new SDK token
-      } else {
-        // Handle other errors
-        console.error(message);
-      }
-      onError?.(type, message);
-      callback();
-    },
-  });
-}
-
-const kycApiResponse = {
-  code: 0,
-  data: {
-    client: {
-      id: '67dba7d465cb860008e92984',
-      entityName: 'demo demo',
-      type: 'person',
-      email: 'demo@example.com',
-      personDetails: {
-        firstName: 'demo',
-        lastName: 'demo',
-      },
-      externalId: '0xF859Fb7F8811a5016e9A5380b497957343f40476',
-      updatedAt: '2025-03-20T05:29:56.419Z',
-      createdAt: '2025-03-20T05:29:56.419Z',
-    },
-    token:
-      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwYXlsb2FkIjoiWlRnd1lXVmlZamMzT0RCak9EUm1aalJtT0dKaVltTTRPR05sTlRReE9HVXdOR0UwTnpVeU1tTXpNakpqTldZd1pUVTFZakE1WldNek56UTRZemswTVRNMVlUWTJaRGxtT0Rsak16azBOMkk1T1RSbVlUVTJOVFExWldZM00yVmtaak0yT0RkbE1tUXlaakkyTVRCa1lUaGlZek15TldVMk5tVTRORFl6WW1JNFpUVTBOR1ZpTkdFek9HUmtaRGhsWkRaaE1XWXlaRFkzTjJJd09EQmlZV0poWldKa1ltWXhOalV6TWpaa09EYzVZalZqWlRjNVl6WmhPVEZrWVRZMk9UbGhOR0kzTWpWaE5UaGxOakl6TURjNE5UbG1aVFJoWlRFeU56TTJaR1ptTWpBNFlqVXlOakZsWVdWa1lUSXhPREZsTjJJd056a3hZV0V4TW1FMU9HWTFaR1poTUdJMk56RTBNR000WVRZMU5qRTNPRE0zTlRVNFpURmlNV1EyIiwidXJscyI6eyJhcGkiOiJodHRwczovL2FwaS5jb21wbHljdWJlLmNvbSIsInN5bmMiOiJ3c3M6Ly94ZHMuY29tcGx5Y3ViZS5jb20iLCJjcm9zc0RldmljZSI6Imh0dHBzOi8veGQuY29tcGx5Y3ViZS5jb20ifSwib3B0aW9ucyI6eyJoaWRlQ29tcGx5Q3ViZUxvZ28iOmZhbHNlLCJlbmFibGVDdXN0b21Mb2dvIjp0cnVlLCJlbmFibGVUZXh0QnJhbmQiOnRydWUsImVuYWJsZUN1c3RvbUNhbGxiYWNrcyI6dHJ1ZSwiZW5hYmxlTmZjIjpmYWxzZSwiaWRlbnRpdHlDaGVja0xpdmVuZXNzQXR0ZW1wdHMiOjUsImRvY3VtZW50SW5mbGlnaHRUZXN0QXR0ZW1wdHMiOjIsIm5mY1JlYWRBdHRlbXB0cyI6NSwiZW5hYmxlQWRkcmVzc0F1dG9jb21wbGV0ZSI6dHJ1ZSwiZW5hYmxlV2hpdGVMYWJlbGluZyI6ZmFsc2V9LCJpYXQiOjE3NDI1MjQ1NTcsImV4cCI6MTc0MjUyODE1N30.Gt5y4UnMqL2n65msM9imetHmAWzlBgO9vR_Q0TJwvUM',
-    checks: [
-      {
-        id: '67dbc0c1b9cbac0008274a04',
-        entityName: 'demo demo',
-        type: 'standard_screening_check',
-        clientId: '67dba7d465cb860008e92984',
-        status: 'complete',
-        result: {
-          outcome: 'clear',
-        },
-        updatedAt: '2025-03-20T07:16:19.108Z',
-        createdAt: '2025-03-20T07:16:17.010Z',
-      },
-      {
-        id: '67dbc021de67d000082411b5',
-        entityName: 'demo demo',
-        type: 'document_check',
-        clientId: '67dba7d465cb860008e92984',
-        documentId: '67dbb30165cb860008e92a4d',
-        status: 'complete',
-        result: {
-          outcome: 'rejected',
-        },
-        updatedAt: '2025-03-20T07:15:16.458Z',
-        createdAt: '2025-03-20T07:13:37.638Z',
-      },
-      {
-        id: '67dbbf04b9cbac00082749a6',
-        entityName: 'demo demo',
-        type: 'document_check',
-        clientId: '67dba7d465cb860008e92984',
-        documentId: '67dbb30165cb860008e92a4d',
-        status: 'complete',
-        result: {
-          outcome: 'clear',
-        },
-        updatedAt: '2025-03-20T07:08:53.373Z',
-        createdAt: '2025-03-20T07:08:52.441Z',
-      },
-      {
-        id: '67dbb849f013bb0008d7832b',
-        entityName: 'demo demo',
-        type: 'document_check',
-        clientId: '67dba7d465cb860008e92984',
-        documentId: '67dbb45a92e0130008e508e1',
-        status: 'complete',
-        result: {
-          outcome: 'rejected',
-        },
-        updatedAt: '2025-03-20T06:40:26.990Z',
-        createdAt: '2025-03-20T06:40:09.989Z',
-      },
-      {
-        id: '67dbb6b0672d3300081b5be1',
-        entityName: 'demo demo',
-        type: 'document_check',
-        clientId: '67dba7d465cb860008e92984',
-        documentId: '67dbb30165cb860008e92a4d',
-        status: 'complete',
-        result: {
-          outcome: 'clear',
-        },
-        updatedAt: '2025-03-20T06:33:21.562Z',
-        createdAt: '2025-03-20T06:33:20.646Z',
-      },
-      {
-        id: '67dbb56965cb860008e92aac',
-        entityName: 'demo demo',
-        type: 'standard_screening_check',
-        clientId: '67dba7d465cb860008e92984',
-        status: 'complete',
-        result: {
-          outcome: 'clear',
-        },
-        updatedAt: '2025-03-20T06:27:55.489Z',
-        createdAt: '2025-03-20T06:27:53.350Z',
-      },
-    ],
-    proofs: [
-      '0x24c7236161fa203ed5a791966840ac205c0fef0195d48aaccfb7beca4f8c9486',
-      '0xfb14e691be16634fedbaa58bb379e319b46be0d9920dabd5a315603bded75c0d',
-      '0x10437fa7b39a54cfb94dc48b018d5eb671887acf115e482ef0fdbd26dc8f301e',
-    ],
-    // 0-not kyc, 1-pending 2-complete 3-failed
-    status: 2,
+/**
+ * {
+  "code": 0,
+  "data": {
+    "userId": "0xF859Fb7F8811a5016e9A5380b497957343f40476",
+    "token": "_act-jwt-eyJhbGciOiJub25lIn0.eyJqdGkiOiJfYWN0LTgxNzUzZDZhLWM1MzgtNDY3ZS05NGNjLTE4YTg3NmZjOGU3MS12MiIsInVybCI6Imh0dHBzOi8vYXBpLnN1bXN1Yi5jb20ifQ.-v2",
+    "proofs": [],
+    "status": 0
   },
-  message: '请求成功',
+  "message": "请求成功"
+}
+  @see https://apifox.com/apidoc/shared/dc21f85c-434a-4811-9694-2bb46f7bf9b7/292898273e0
+ */
+type kycApiResponseType = {
+  code: number;
+  data: {
+    userId: string;
+    token: string;
+    proofs: string[];
+    status: number;
+  };
+  message: string;
 };
 
-interface KYCContextValue {
-  kyc:
-    | {
-        type: 'loading';
-      }
-    | {
-        type: 'unverified';
-        token: string;
-      }
-    | {
-        type: 'pending';
-      }
-    | {
-        type: 'verified';
-        proofs: string[];
-      }
-    | {
-        type: 'failed';
-        token: string;
-      };
+/**
+ * @param accessToken - access token that you generated on the backend
+ * @param customI18nMessages - customized locale messages for current session (not required)
+ *
+ * @see https://docs.sumsub.com/docs/get-started-with-web-sdk#generate-sdk-access-token
+ */
+export function startVerification({
+  accessToken,
+  account,
+  callback,
+}: {
+  accessToken: string;
+  account: string | undefined;
+  callback: () => void;
+}) {
+  const snsWebSdkInstance = snsWebSdk
+    .init(
+      accessToken,
+      // token update callback, must return Promise
+      // Access token expired
+      // get a new one and pass it to the callback to re-initiate the WebSDK
+      async () => {
+        if (!account) {
+          throw new Error('Account is required');
+        }
+        const response = await fetch(`${KYC_URL}?addr=${account}`, {
+          method: 'GET',
+          redirect: 'follow',
+        });
+        if (!response.ok) {
+          throw new Error('Network response was not ok');
+        }
+        const result = (await response.json()) as kycApiResponseType;
+        if (result.code != 0 || !result.data) {
+          throw new Error(result.message);
+        }
+        const {
+          data: { token },
+        } = result;
+        return token;
+      },
+    )
+    .withConf({
+      lang: 'en', //language of WebSDK texts and comments (ISO 639-1 format)
+      // theme: 'dark' | 'light',
+      theme: 'light',
+    })
+    .withOptions({
+      addViewportTag: false,
+      adaptIframeHeight: true,
+      enableScrollIntoView: false,
+    })
+    // see below what kind of messages WebSDK generates
+    .on('idCheck.onStepCompleted', (payload) => {
+      console.log('onStepCompleted', payload);
+    })
+    .on('idCheck.onError', (error) => {
+      console.log('onError', error);
+    })
+    .build();
+
+  // you are ready to go:
+  // just launch the WebSDK by providing the container element for it
+  snsWebSdkInstance.launch('#sumsub-websdk-container');
 }
 
+type KYCContextValue =
+  | {
+      type: 'loading';
+    }
+  | {
+      type: 'unverified';
+      token: string;
+    }
+  | {
+      type: 'pending';
+    }
+  | {
+      type: 'verified';
+      proofs: string[];
+    }
+  | {
+      type: 'failed';
+      token: string;
+    };
+
 export const KYCContext = React.createContext<KYCContextValue>({
-  kyc: {
-    type: 'loading',
-  },
+  type: 'loading',
 });
 
 export function KYCProvider({ children }: React.PropsWithChildren) {
   const { account } = useWalletStore();
+  const router = useRouter();
+
   const [failedDialogOpen, setFailedDialogOpen] = useState(false);
 
-  const { data, refetch } = useQuery<KYCContextValue['kyc']>({
+  const { data, refetch } = useQuery<KYCContextValue>({
     queryKey: ['common-kyc', account],
     queryFn: async () => {
       if (!account) {
@@ -248,17 +135,14 @@ export function KYCProvider({ children }: React.PropsWithChildren) {
           type: 'loading',
         };
       }
-      const response = await fetch(
-        `${KYC_URL}?addr=${account}&hostReferrer=${HOST_URL}`,
-        {
-          method: 'GET',
-          redirect: 'follow',
-        },
-      );
+      const response = await fetch(`${KYC_URL}?addr=${account}`, {
+        method: 'GET',
+        redirect: 'follow',
+      });
       if (!response.ok) {
         throw new Error('Network response was not ok');
       }
-      const result = (await response.json()) as typeof kycApiResponse;
+      const result = (await response.json()) as kycApiResponseType;
       if (result.code != 0 || !result.data) {
         throw new Error(result.message);
       }
@@ -291,7 +175,8 @@ export function KYCProvider({ children }: React.PropsWithChildren) {
         proofs,
       };
     },
-    refetchInterval: 1000 * 60 * 5,
+    refetchInterval: 1000 * 60 * 30,
+    refetchOnWindowFocus: false,
     initialData: {
       type: 'loading',
     },
@@ -304,7 +189,7 @@ export function KYCProvider({ children }: React.PropsWithChildren) {
   }, [data.type]);
 
   return (
-    <KYCContext.Provider value={{ kyc: data }}>
+    <KYCContext.Provider value={data}>
       {children}
 
       {data.type === 'failed' && (
@@ -341,7 +226,7 @@ export function KYCProvider({ children }: React.PropsWithChildren) {
               <br />
               <a
                 className="underline text-[#2059FF]"
-                href="https://www.google.com"
+                href={TERMS_OF_USE_URL}
                 target="_blank"
               >
                 Please refer to the rules{'>'}
@@ -352,12 +237,14 @@ export function KYCProvider({ children }: React.PropsWithChildren) {
               disabled={!data.token}
               onClick={() => {
                 setFailedDialogOpen(false);
-                startVerification({
-                  token: data.token,
-                  callback: () => {
-                    refetch();
-                  },
-                });
+                router.push('/start-certification');
+                // startVerification({
+                //   token: data.token,
+                //   account,
+                //   callback: () => {
+                //     refetch();
+                //   },
+                // });
               }}
             >
               Verify KYC again

@@ -33,7 +33,7 @@ export const HowToJoinModal = (props: HowToJoinModalProps) => {
       <div className="bg-[#D9D9D9] h-px w-full" />
       <div className="overflow-y-auto">
         <div className="p-10 bg-main flex items-center">{props.children}</div>
-        <div className="bg-[#D8D8D8] px-10 py-7 text-base font-medium text-secondary">
+        <div className="bg-[#D8D8D8] px-10 py-7 text-base leading-[17px] font-medium text-secondary">
           *Because the fund invests in less liquid real-world assets, it must
           align subscription and redemption dates with the timing of Net Asset
           Value (NAV) calculations. Subscriptions happen monthly, and

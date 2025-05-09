@@ -14,8 +14,8 @@ export const COMMUNITY_URL = '';
 export const DOCUMENT_URL = '';
 export const SAFE_URL = '';
 export const SHOW_AIRDROP = false;
-export const HOST_URL =
-  process.env.NEXT_PUBLIC_HOST_URL ?? 'https://app.paimon.finance/';
+export const TERMS_OF_USE_URL =
+  'https://drive.google.com/file/d/1lmGupoUdcmWz_Q0RF7kXNgWDrA_7_SR5/view';
 
 export const WIDGET_CURRENT_CONFIG = {
   supportAMMV2: false,
@@ -28,7 +28,7 @@ const SepoliaChainConfig: ChainConfigI = {
   chainId: ChainId.SEPOLIA,
   logo: 'https://images.dodoex.io/LFqCKk8miFwhyTUGfvFVQtE-AUW_jiBFf595A95C-JE/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy91cGxvYWRfaW1nXzQ1NjYwMjBfMjAyMzA4MTUwODEzNDg0NjEud2VicA.webp',
   RWAManagerConfig: {
-    '0xAcbFb0A85947C5a4A5be7f072f51069353fb3a9e': {
+    '0xAc69b52136e1BBA99cB2612f182BA5e601AdF404': {
       USDCMock: {
         decimals: 6,
         logoURI:
@@ -43,7 +43,7 @@ const SepoliaChainConfig: ChainConfigI = {
         logoURI:
           'https://images.dodoex.io/DEBeLu0yv5D4DUPkL-DJyv1b_LA9Vyc4j83nGteTGwE/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy9kZXYvMTExNTUxMTEvMHhjM2NjOTAzZTllOGQ3ZmFlMTQxOTJmYzQ0NWUxNGQwM2ZkNWZkYzA5.webp',
         name: 'Paimon BCRED',
-        address: '0xc3cc903e9E8D7fAe14192fc445E14D03fd5fDC09',
+        address: '0xAD89fF8a88635911783DaA704b7985b601EfF738',
         symbol: 'PAIBX',
         chainId: ChainId.SEPOLIA,
       },
@@ -86,6 +86,66 @@ export const BSCChainConfig: ChainConfigI = {
   chainId: ChainId.BSC,
   logo: 'https://images.dodoex.io/jCzuyzrErvaMsBoyNuXbYcG8_qlcLa3bkmD0BII_iHo/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy91cGxvYWRfaW1nXzQ2Njg3MTlfMjAyMzA4MTUwODE0MzMyMzUud2VicA.webp',
   RWAManagerConfig: {
+    '0xB3d30750dd8FB83e052446f4561FeAa60f5Ae10d': {
+      USDCMock: {
+        decimals: 18,
+        logoURI:
+          'https://images.dodoex.io/XbtxsPIscM6p5ClHbLO0JumFHA9U23eON8-MDh-Plkg/rs:fit:96:96:0/g:no/aHR0cHM6Ly9pbWFnZS1wcm94eS5kb2RvZXguaW8vaG1nM3hRa1BUTUtkcUNFVnd0LXU4S2lwTW5od1JCdGhLYWxENW9vSWlTZy9hSFIwY0hNNkx5OXpkRzl5WVdkbExtZHZiMmRzWldGd2FYTXVZMjl0TDJSdlpHOHRiV1ZrYVdFdGMzUmhaMmx1Wnk5MWNHeHZZV1JmYVcxblh6UXlNRFEyTkRaZk1qQXlNakEwTWpJd01UQTFNekF4TmpVdWNHNW4ucG5n.webp',
+        name: 'USD Coin',
+        address: '0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d',
+        symbol: 'USDC',
+        chainId: ChainId.BSC,
+      },
+      RWAToken: {
+        decimals: 18,
+        logoURI:
+          'https://images.dodoex.io/DEBeLu0yv5D4DUPkL-DJyv1b_LA9Vyc4j83nGteTGwE/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy9kZXYvMTExNTUxMTEvMHhjM2NjOTAzZTllOGQ3ZmFlMTQxOTJmYzQ0NWUxNGQwM2ZkNWZkYzA5.webp',
+        name: 'paimontest1',
+        address: '0xB73414B989Da5cAE61F456da1D9c64eb88e0BBbB',
+        symbol: 'paimontest1',
+        chainId: ChainId.BSC,
+      },
+    },
+    '0xF63D0a8E8c124d7c75e0E8aeeae6eF565b6ca703': {
+      USDCMock: {
+        decimals: 18,
+        logoURI:
+          'https://images.dodoex.io/XbtxsPIscM6p5ClHbLO0JumFHA9U23eON8-MDh-Plkg/rs:fit:96:96:0/g:no/aHR0cHM6Ly9pbWFnZS1wcm94eS5kb2RvZXguaW8vaG1nM3hRa1BUTUtkcUNFVnd0LXU4S2lwTW5od1JCdGhLYWxENW9vSWlTZy9hSFIwY0hNNkx5OXpkRzl5WVdkbExtZHZiMmRzWldGd2FYTXVZMjl0TDJSdlpHOHRiV1ZrYVdFdGMzUmhaMmx1Wnk5MWNHeHZZV1JmYVcxblh6UXlNRFEyTkRaZk1qQXlNakEwTWpJd01UQTFNekF4TmpVdWNHNW4ucG5n.webp',
+        name: 'USD Coin',
+        address: '0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d',
+        symbol: 'USDC',
+        chainId: ChainId.BSC,
+      },
+      RWAToken: {
+        decimals: 18,
+        logoURI:
+          'https://images.dodoex.io/DEBeLu0yv5D4DUPkL-DJyv1b_LA9Vyc4j83nGteTGwE/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy9kZXYvMTExNTUxMTEvMHhjM2NjOTAzZTllOGQ3ZmFlMTQxOTJmYzQ0NWUxNGQwM2ZkNWZkYzA5.webp',
+        name: 'Paimon High Yield Token',
+        address: '0x66Cee901697538d2eD70FE829Ce45ED39CbD93E0',
+        symbol: 'HYD',
+        chainId: ChainId.BSC,
+      },
+    },
+    '0x79a0A160D3Ec0b8402f4F8d657B9a7e0a289663e': {
+      USDCMock: {
+        decimals: 18,
+        logoURI:
+          'https://images.dodoex.io/XbtxsPIscM6p5ClHbLO0JumFHA9U23eON8-MDh-Plkg/rs:fit:96:96:0/g:no/aHR0cHM6Ly9pbWFnZS1wcm94eS5kb2RvZXguaW8vaG1nM3hRa1BUTUtkcUNFVnd0LXU4S2lwTW5od1JCdGhLYWxENW9vSWlTZy9hSFIwY0hNNkx5OXpkRzl5WVdkbExtZHZiMmRzWldGd2FYTXVZMjl0TDJSdlpHOHRiV1ZrYVdFdGMzUmhaMmx1Wnk5MWNHeHZZV1JmYVcxblh6UXlNRFEyTkRaZk1qQXlNakEwTWpJd01UQTFNekF4TmpVdWNHNW4ucG5n.webp',
+        name: 'USD Coin',
+        address: '0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d',
+        symbol: 'USDC',
+        chainId: ChainId.BSC,
+      },
+      RWAToken: {
+        decimals: 18,
+        logoURI:
+          'https://images.dodoex.io/DEBeLu0yv5D4DUPkL-DJyv1b_LA9Vyc4j83nGteTGwE/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy9kZXYvMTExNTUxMTEvMHhjM2NjOTAzZTllOGQ3ZmFlMTQxOTJmYzQ0NWUxNGQwM2ZkNWZkYzA5.webp',
+        name: 'Paimon A320 Aircraft Leasing Fund',
+        address: '0xAA580aEb63Fbe79138d6349a835505414904D3Bc',
+        symbol: 'PA320',
+        chainId: ChainId.BSC,
+      },
+    },
     '0xc241c9c7b3C24a2E80D053F6C3BEe2A6c174E823': {
       USDCMock: {
         decimals: 18,

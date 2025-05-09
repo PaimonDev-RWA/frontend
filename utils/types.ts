@@ -214,6 +214,7 @@ export interface UserRequestDataI {
     blance: string;
     rate: string;
     claimRatio: string;
+    penaltyRatio: string;
     claimableTime: number;
   }[];
   message: string;

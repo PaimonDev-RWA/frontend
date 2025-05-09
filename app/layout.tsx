@@ -1,4 +1,4 @@
-import GithubLogo from '@/assets/github.svg';
+import DiscordLogo from '@/assets/discord.svg';
 import LogoAndText from '@/assets/logo/logo-and-text.svg';
 import MediumLogo from '@/assets/medium.svg';
 import TelegramLogo from '@/assets/telegram.svg';
@@ -16,9 +16,8 @@ import { LinguiClientProvider } from '@/providers/i18n/LinguiClientProvider';
 import { archivoFont } from '@/utils/fonts';
 import { setI18n } from '@lingui/react/server';
 import clsx from 'clsx';
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import Image from 'next/image';
-import Script from 'next/script';
 import { Suspense } from 'react';
 import { getI18nInstance } from '../providers/i18n/appRouterI18n';
 import './globals.css';
@@ -26,6 +25,13 @@ import './globals.css';
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
+};
+
+export const viewport: Viewport = {
+  themeColor: '#2059ff',
+  width: 'device-width',
+  initialScale: 1,
+  userScalable: true,
 };
 
 export default async function RootLayout({
@@ -40,16 +46,8 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <head>
-        <meta name="referrer" content="strict-origin-when-cross-origin"></meta>
         <link rel="icon" href="/favicon.svg" type="image/svg+xml"></link>
         <link rel="manifest" href="/manifest.json"></link>
-
-        {/* <script src="https://assets.complycube.com/web-sdk/v1/complycube.min.js"></script> */}
-        <Script src="https://assets.complycube.com/web-sdk/v1/complycube.min.js"></Script>
-        <link
-          rel="stylesheet"
-          href="https://assets.complycube.com/web-sdk/v1/style.css"
-        />
       </head>
       <body className={clsx(archivoFont.className, 'bg-main')}>
         <LinguiClientProvider
@@ -88,11 +86,12 @@ export default async function RootLayout({
                     </div>
                     <div className="mt-7 flex items-center gap-3">
                       <a
-                        href="https://github.com/paimon-finance"
+                        href="https://discord.com/invite/uFF7VNF3"
                         target="_blank"
-                        className="w-8 h-8 flex items-center justify-center bg-[#0000000A] rounded-full hover:bg-[#000]/10"
+                        className="px-4 h-8 flex items-center justify-center gap-2 bg-[#0000000A] rounded-full hover:bg-[#000]/10 text-base font-semibold"
                       >
-                        <GithubLogo />
+                        <DiscordLogo />
+                        Have questions? Contact us
                       </a>
                       <a
                         href="https://x.com/Paimon_Finance"
@@ -122,28 +121,28 @@ export default async function RootLayout({
                       <div className="text-base font-semibold text-primary">
                         Products
                       </div>
-                      <div className="flex flex-col items-start gap-4 max-w-[180px]">
+                      <div className="flex flex-col items-start gap-4 min-w-[267px]">
                         <a
                           href="/"
                           className="text-base font-normal text-primary hover:text-secondary"
                         >
-                          BCRED
-                        </a>
-                        <a
-                          // href="/"
-                          className="text-base font-normal text-secondary hover:text-secondary cursor-not-allowed"
-                        >
-                          CHSL Car Dealership Floorplan Loans
+                          Paimon High Yield Token (HYD)
                         </a>
                         <a
                           href="/aircraft"
                           className="text-base font-normal text-primary hover:text-secondary"
                         >
-                          Airbus A320 Aircraft Ownership Tokenization
+                          Paimon A320 Leasing Token
+                        </a>
+                        <a
+                          // href="/"
+                          className="text-base font-normal text-secondary hover:text-secondary cursor-not-allowed"
+                        >
+                          Paimon Car Dealer Loan Token
                         </a>
                       </div>
                     </div>
-                    <div className="flex flex-col items-start gap-7">
+                    {/* <div className="flex flex-col items-start gap-7">
                       <div className="text-base font-semibold text-primary">
                         Partners
                       </div>
@@ -170,15 +169,23 @@ export default async function RootLayout({
                           BNB Chain
                         </a>
                       </div>
-                    </div>
+                    </div> */}
                     <div className="flex flex-col items-start gap-7">
                       <div className="text-base font-semibold text-primary">
                         Company
                       </div>
                       <div className="flex flex-col items-start gap-4">
                         <a
-                          // href="/"
-                          className="text-base font-normal text-secondary hover:text-secondary cursor-not-allowed"
+                          href="https://drive.google.com/file/d/1v_FpFb5gnXTBakMZgE4LR-hAJgmicFRj/view?usp=sharing"
+                          className="text-base font-normal text-primary hover:text-secondary"
+                          target="_blank"
+                        >
+                          Security Audit Report
+                        </a>
+                        <a
+                          href="mailto:gliu@paimon.finance"
+                          className="text-base font-normal text-primary hover:text-secondary"
+                          target="_blank"
                         >
                           Partnership Request
                         </a>
@@ -206,7 +213,14 @@ export default async function RootLayout({
           </Suspense>
         </LinguiClientProvider>
 
-        <div id="complycube-mount"></div>
+        {/* https://docs.sumsub.com/docs/get-started-with-web-sdk#generate-sdk-access-token */}
+        {/* iframe will be inserted as a child element */}
+        {/* <Script
+          src="https://static.sumsub.com/idensic/static/sns-websdk-builder.js"
+          strategy="lazyOnload"
+        /> */}
+        {/* <div id="sumsub-websdk-container"></div> */}
+        {/* <div id="sumsub-websdk-container"></div> */}
       </body>
     </html>
   );

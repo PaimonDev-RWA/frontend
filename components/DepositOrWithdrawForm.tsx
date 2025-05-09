@@ -1,10 +1,12 @@
-import { ChainConfig } from '@/constants/config';
+import { ChainConfig, TERMS_OF_USE_URL } from '@/constants/config';
+import { usePenaltyRatio } from '@/hooks/usePenaltyRatio';
 import { useContractRequest } from '@/providers/ContractRequestProvider';
-import { startVerification, useKYC } from '@/providers/KYCProvider';
+import { useKYC } from '@/providers/KYCProvider';
 import { OpCode } from '@/submission/spec';
 import { useSubmissionExecute } from '@/submission/useSubmissionExecute';
 import { formatDate } from '@/utils/time';
 import { StatisticsI } from '@/utils/types';
+import { useGlobalStatus } from '@/utils/useGlobalStatus';
 import {
   encodeRWAManagerRedeem,
   encodeRWAManagerSubscribe,
@@ -12,13 +14,17 @@ import {
 } from '@dodoex/dodo-contract-request';
 import { Loading } from '@dodoex/icons';
 import { useWalletStore } from '@dodoex/wallet-web3';
-import { formatTokenAmountNumber } from '@dodoex/widgets';
+import {
+  formatPercentageNumber,
+  formatTokenAmountNumber,
+} from '@dodoex/widgets';
 import { Interface } from '@ethersproject/abi';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import BigNumber from 'bignumber.js';
 import clsx from 'clsx';
 import Image from 'next/image';
-import { useMemo, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { useEffect, useMemo, useState } from 'react';
 import { NumberInput } from './NumberInput';
 
 function Step({
@@ -70,13 +76,19 @@ export const DepositOrWithdrawForm = ({
   const { account } = useWalletStore();
   const execute = useSubmissionExecute();
   const { contractRequests } = useContractRequest();
+  const router = useRouter();
 
   const [type, setType] = useState<'deposit' | 'withdraw'>('deposit');
   const [usdcAmount, setUsdcAmount] = useState('');
   const [rwaTokenAmount, setRwaTokenAmount] = useState('');
+  const [termsAccepted, setTermsAccepted] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem('termsAccepted') === 'true';
+    }
+    return false;
+  });
 
-  const { kyc } = useKYC();
-  const queryClient = useQueryClient();
+  const kyc = useKYC();
 
   const subscriptionConfig = useMemo(() => {
     if (!subscription) {
@@ -105,6 +117,11 @@ export const DepositOrWithdrawForm = ({
       ...redemption,
     };
   }, [redemption]);
+
+  const penaltyRatio = usePenaltyRatio({
+    chainId: subscription?.chainId,
+    manager: subscription?.manager,
+  });
 
   const USDCQuery = useQuery({
     queryKey: [
@@ -314,7 +331,7 @@ export const DepositOrWithdrawForm = ({
     ];
   }, [USDCQuery.data, subscriptionConfig?.USDCMock.decimals]);
 
-  const [RWATokenBalance, RWATokenAllowance] = useMemo(() => {
+  const [RWATokenBalance] = useMemo(() => {
     if (!RWATokenQuery.data) {
       return [new BigNumber(0), new BigNumber(0)];
     }
@@ -411,6 +428,12 @@ export const DepositOrWithdrawForm = ({
     return [false, new BigNumber(Infinity)];
   }, [userRedeemQuery.data, rwaTokenAmount, redemptionConfig]);
 
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('termsAccepted', termsAccepted.toString());
+    }
+  }, [termsAccepted]);
+
   const subscribeMutation = useMutation({
     mutationFn: async () => {
       if (
@@ -495,8 +518,9 @@ export const DepositOrWithdrawForm = ({
   const depositBtn = useMemo(() => {
     if (!account) {
       return {
-        disabled: true,
-        text: 'Connect wallet',
+        disabled: false,
+        text: 'Connect a wallet',
+        onClick: () => useGlobalStatus.setState({ openConnectWallet: true }),
       };
     }
     if (kyc.type === 'loading') {
@@ -553,6 +577,29 @@ export const DepositOrWithdrawForm = ({
         onClick: () => approveUSDCMutation.mutate(),
       };
     }
+    if (!termsAccepted) {
+      return {
+        disabled: true,
+        text: (
+          <>
+            Please accept Terms of Use
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+            >
+              <path
+                d="M13 4L13 16.17L18.59 10.58L20 12L12 20L4 12L5.41 10.59L11 16.17L11 4H13Z"
+                fill="black"
+                fill-opacity="0.3"
+              />
+            </svg>
+          </>
+        ),
+      };
+    }
     if (subscribeMutation.isPending) {
       return {
         disabled: true,
@@ -574,13 +621,15 @@ export const DepositOrWithdrawForm = ({
     approveUSDCMutation,
     USDCAllowance,
     subscribeMutation,
+    termsAccepted,
   ]);
 
   const withdrawBtn = useMemo(() => {
     if (!account) {
       return {
-        disabled: true,
-        text: 'Connect wallet',
+        disabled: false,
+        text: 'Connect a wallet',
+        onClick: () => useGlobalStatus.setState({ openConnectWallet: true }),
       };
     }
     if (!redemptionConfig) {
@@ -646,15 +695,15 @@ export const DepositOrWithdrawForm = ({
           >
             {type === 'deposit'
               ? 'Deposit USDC token before the time below to participate in the program'
-              : 'Request withdraw and lock your PAI token in contract'}
+              : 'Request withdraw and lock your HYD in contract'}
           </Step>
           <Step
             index={2}
-            title={type === 'deposit' ? 'Claim PAI Tokens' : 'Redeem open'}
+            title={type === 'deposit' ? 'Claim HYD' : 'Redeem open'}
             active={false}
           >
             {type === 'deposit'
-              ? 'PAI tokens will become claimable after the date'
+              ? 'HYD will become claimable after the date'
               : 'Redeem will open after withdraw open date'}
           </Step>
           <Step
@@ -663,7 +712,7 @@ export const DepositOrWithdrawForm = ({
             active={false}
           >
             {type === 'deposit'
-              ? 'Keep your PAI token and enjoy the yield by the most famous wall street fund'
+              ? 'Keep your HYD and enjoy the yield by the most famous wall street fund'
               : 'Enjoy your yield and claim your USDC'}
           </Step>
         </div>
@@ -830,7 +879,7 @@ export const DepositOrWithdrawForm = ({
             {isWithdraw ? null : (
               <>
                 <div className="flex justify-between text-sm font-medium leading-[15px]">
-                  <div>Effctive date</div>
+                  <div>Effective Date</div>
                   <div className="font-semibold">
                     {subscriptionConfig
                       ? formatDate(subscriptionConfig.startTime)
@@ -838,7 +887,7 @@ export const DepositOrWithdrawForm = ({
                   </div>
                 </div>
                 <div className="flex justify-between text-sm font-medium leading-[15px]">
-                  <div>Redemption open</div>
+                  <div>Next Redemption Date</div>
                   <div className="font-semibold">
                     {redemptionConfig
                       ? formatDate(redemptionConfig.startTime)
@@ -865,13 +914,16 @@ export const DepositOrWithdrawForm = ({
               <div className="text-sm text-secondary font-medium">
                 <a
                   className="underline"
-                  href="https://www.google.com"
+                  href={TERMS_OF_USE_URL}
                   target="_blank"
                 >
                   According to the fund&apos;s requirements,
                 </a>
                 if your investment funds last for less than one year, withdrawal
-                will incur a <span className="text-[#1539A3]">2% penalty</span>
+                will incur a{' '}
+                <span className="text-[#1539A3]">
+                  {formatPercentageNumber({ input: penaltyRatio })} penalty
+                </span>
               </div>
             </div>
             {kyc.type === 'failed' && (
@@ -892,7 +944,7 @@ export const DepositOrWithdrawForm = ({
                   Verify KYC failed, please try again.
                   <a
                     className="underline"
-                    href="https://www.google.com"
+                    href={TERMS_OF_USE_URL}
                     target="_blank"
                   >
                     Why failed?
@@ -912,14 +964,16 @@ export const DepositOrWithdrawForm = ({
                       if (infoVisible && onClose) {
                         onClose();
                       }
-                      startVerification({
-                        token: kyc.token,
-                        callback: () => {
-                          queryClient.invalidateQueries({
-                            queryKey: ['common-kyc'],
-                          });
-                        },
-                      });
+                      router.push('/start-certification');
+                      // startVerification({
+                      //   token: kyc.token,
+                      //   account,
+                      //   callback: () => {
+                      //     queryClient.invalidateQueries({
+                      //       queryKey: ['common-kyc'],
+                      //     });
+                      //   },
+                      // });
                     }}
                   >
                     <svg
@@ -986,6 +1040,31 @@ export const DepositOrWithdrawForm = ({
               ) : null}
             </button>
           </div>
+          {isWithdraw ? null : (
+            <div className="mt-[-8px] flex items-center gap-2 justify-center">
+              <input
+                type="checkbox"
+                id="terms-checkbox"
+                checked={termsAccepted}
+                onChange={(e) => setTermsAccepted(e.target.checked)}
+                className="w-[14px] h-[14px] accent-[#2059FF] cursor-pointer"
+              />
+              <label
+                htmlFor="terms-checkbox"
+                className="text-xs text-secondary cursor-pointer font-medium"
+              >
+                Agree{' '}
+                <a
+                  href={TERMS_OF_USE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline"
+                >
+                  Terms of Use
+                </a>
+              </label>
+            </div>
+          )}
         </div>
       </div>
     </>

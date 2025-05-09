@@ -14,10 +14,8 @@ import { EmptyDataIcon } from '@dodoex/components';
 import { ArrowRight, Loading } from '@dodoex/icons';
 import { useWalletStore } from '@dodoex/wallet-web3';
 import { getEtherscanPage } from '@dodoex/widgets';
-import { Trans } from '@lingui/macro';
 import clsx from 'clsx';
 import { debounce } from 'lodash';
-import React from 'react';
 import InfiniteScroll from 'react-infinite-scroller';
 
 export default function ActivityList({
@@ -86,7 +84,7 @@ export function TransactionList({
       {!isLoading && !list.length && (
         <div className="flex items-center justify-center flex-col mt-14 gap-3 text-sm text-secondary">
           <EmptyDataIcon />
-          <Trans>This is empty</Trans>
+          <div>This is empty</div>
         </div>
       )}
       {!isLoading &&
@@ -141,7 +139,7 @@ export function TransactionList({
       {isFetchingNextPage ? (
         <div className="flex items-center justify-center gap-1 mt-4 text-secondary text-sm">
           <Loading className="w-5 text-active animate-spin" />
-          <Trans>Loading more</Trans>
+          <div>Loading more</div>
         </div>
       ) : (
         ''

@@ -1,4 +1,5 @@
 import Dialog from '@/components/Dialog';
+import { TERMS_OF_USE_URL } from '@/constants/config';
 import { useContractRequest } from '@/providers/ContractRequestProvider';
 import { OpCode } from '@/submission/spec';
 import { useSubmissionExecute } from '@/submission/useSubmissionExecute';
@@ -43,7 +44,7 @@ export const ClaimModal = ({
   const rwaAmountQuery = useQuery({
     queryKey: [
       'contract-request',
-      'userUSDCBalance',
+      'userUSDCBalance-rwa',
       account,
       userRequest.address,
       isDeposit,
@@ -75,9 +76,7 @@ export const ClaimModal = ({
       if (rate == null) {
         return null;
       }
-      const usdcAmountBN = new BigNumber(usdcAmount.toString()).multipliedBy(
-        0.98,
-      );
+      const usdcAmountBN = new BigNumber(usdcAmount.toString());
       const rateBN = new BigNumber(rate.toString());
       if (rateBN.lte(0)) {
         throw new Error('ExchangeRateNotSet');
@@ -94,20 +93,32 @@ export const ClaimModal = ({
   const usdcAmountQuery = useQuery({
     queryKey: [
       'contract-request',
-      'userRWABalance',
+      'userRWABalance-usdc',
       account,
       userRequest.address,
+      userRequest.rwaManager,
       isDeposit,
     ],
-    enabled: !!account && !isDeposit && userRequest.address != null,
+    enabled:
+      !!account &&
+      !isDeposit &&
+      userRequest.address != null &&
+      userRequest.rwaManager != null,
     queryFn: async () => {
-      if (!contractRequests || !account || !config) {
+      if (
+        !contractRequests ||
+        !account ||
+        !config ||
+        !userRequest.address ||
+        !userRequest.rwaManager
+      ) {
         return null;
       }
       const iface = new Interface([
         'function userRWABalance(address) external view returns (uint256)',
         'function rate() external view returns (uint256)',
         'function claimRatio() external view returns (uint256)',
+        'function penaltyRatio() external view returns (uint256)',
       ]);
       const rwaAmount = await contractRequests.batchCall<bigint>(
         userRequest.chainId,
@@ -136,7 +147,15 @@ export const ClaimModal = ({
       if (rate == null) {
         return null;
       }
-
+      const penaltyRatio = await contractRequests.batchCall<bigint>(
+        userRequest.chainId,
+        userRequest.rwaManager,
+        iface.encodeFunctionData('penaltyRatio'),
+        [{ internalType: 'uint256', name: 'penaltyRatio', type: 'uint256' }],
+      );
+      if (penaltyRatio == null) {
+        return null;
+      }
       const rwaAmountBN = new BigNumber(rwaAmount.toString());
       const redeemableAmountBN = rwaAmountBN
         .multipliedBy(claimRatio.toString())
@@ -147,11 +166,15 @@ export const ClaimModal = ({
         throw new Error('ExchangeRateNotSet');
       }
 
-      const usdcAmountBN = convertRWAToUSDC(
+      let usdcAmountBN = convertRWAToUSDC(
         redeemableAmountBN,
         rateBN,
         config.USDCMock.decimals,
       );
+      const penalty = usdcAmountBN
+        .multipliedBy(penaltyRatio.toString())
+        .dividedBy(1e6);
+      usdcAmountBN = usdcAmountBN.minus(penalty);
       return usdcAmountBN.div(`1e${config.USDCMock.decimals}`);
     },
   });
@@ -188,11 +211,18 @@ export const ClaimModal = ({
     },
   });
 
+  const claimBalanceDisabled = isDeposit
+    ? rwaAmountQuery.error != null ||
+      !rwaAmountQuery.data ||
+      rwaAmountQuery.data?.lte(0)
+    : usdcAmountQuery.error != null ||
+      !usdcAmountQuery.data ||
+      usdcAmountQuery.data?.lte(0);
   return (
     <>
       <button
         className="btn blue"
-        disabled={disabled}
+        disabled={disabled || claimBalanceDisabled}
         onClick={() => {
           setClaimDialogOpen(true);
         }}
@@ -291,7 +321,7 @@ export const ClaimModal = ({
                 <li>
                   <a
                     className="underline"
-                    href="https://www.google.com"
+                    href={TERMS_OF_USE_URL}
                     target="_blank"
                   >
                     According to the fund&apos;s requirements,
@@ -314,16 +344,7 @@ export const ClaimModal = ({
             onClick={() => {
               claimMutation.mutate();
             }}
-            disabled={
-              claimMutation.isPending ||
-              (isDeposit
-                ? rwaAmountQuery.error != null ||
-                  !rwaAmountQuery.data ||
-                  rwaAmountQuery.data?.lte(0)
-                : usdcAmountQuery.error != null ||
-                  !usdcAmountQuery.data ||
-                  usdcAmountQuery.data?.lte(0))
-            }
+            disabled={claimMutation.isPending || claimBalanceDisabled}
           >
             {claimMutation.isPending ? 'Claiming...' : 'Claim'}
             <div className="text-red-500 text-sm">
