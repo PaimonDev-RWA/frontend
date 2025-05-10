@@ -1,5 +1,5 @@
 import { ChainId } from '@dodoex/api';
-import type { TokenInfo } from '@dodoex/widgets';
+import BigNumber from 'bignumber.js';
 
 export interface StatisticsI {
   /**
@@ -288,6 +288,7 @@ export interface ChainConfigI {
   shortName: string;
   chainId: ChainId;
   logo: string;
+  minDepositAmount: BigNumber;
   RWAManagerConfig: Record<
     RWAManager,
     {

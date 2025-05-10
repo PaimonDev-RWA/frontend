@@ -21,7 +21,7 @@ module.exports = {
         contrastText: '#FFF',
         secondary: 'rgba(0, 0, 0, 0.50)',
         disabled: 'rgba(0, 0, 0, 0.30)',
-        active: '#1539A3',
+        active: '#2059FF',
         error: '#EC5A7D',
         warning: '#B15600',
         success: '#2FBA90',

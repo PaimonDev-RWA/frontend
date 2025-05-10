@@ -2,6 +2,7 @@ import { ChainConfigI } from '@/utils/types';
 import { ChainId } from '@dodoex/api';
 import type { WidgetProps } from '@dodoex/widgets';
 import BCRED from '@/assets/BCRED.svg';
+import BigNumber from 'bignumber.js';
 
 export const TITLE = 'Paimon';
 export const DESCRIPTION = 'Paimon';
@@ -27,6 +28,7 @@ const SepoliaChainConfig: ChainConfigI = {
   shortName: 'sepolia',
   chainId: ChainId.SEPOLIA,
   logo: 'https://images.dodoex.io/LFqCKk8miFwhyTUGfvFVQtE-AUW_jiBFf595A95C-JE/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy91cGxvYWRfaW1nXzQ1NjYwMjBfMjAyMzA4MTUwODEzNDg0NjEud2VicA.webp',
+  minDepositAmount: new BigNumber(1),
   RWAManagerConfig: {
     '0xAc69b52136e1BBA99cB2612f182BA5e601AdF404': {
       USDCMock: {
@@ -56,6 +58,7 @@ const ETHChainConfig: ChainConfigI = {
   shortName: 'ethereum',
   chainId: ChainId.MAINNET,
   logo: 'https://images.dodoex.io/LFqCKk8miFwhyTUGfvFVQtE-AUW_jiBFf595A95C-JE/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy91cGxvYWRfaW1nXzQ1NjYwMjBfMjAyMzA4MTUwODEzNDg0NjEud2VicA.webp',
+  minDepositAmount: new BigNumber(50000),
   RWAManagerConfig: {
     '0x51df1eee18cC6280B43C628eF014eAad2f2162c7': {
       USDCMock: {
@@ -85,6 +88,7 @@ export const BSCChainConfig: ChainConfigI = {
   shortName: 'bsc',
   chainId: ChainId.BSC,
   logo: 'https://images.dodoex.io/jCzuyzrErvaMsBoyNuXbYcG8_qlcLa3bkmD0BII_iHo/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy91cGxvYWRfaW1nXzQ2Njg3MTlfMjAyMzA4MTUwODE0MzMyMzUud2VicA.webp',
+  minDepositAmount: new BigNumber(50000),
   RWAManagerConfig: {
     '0xF63D0a8E8c124d7c75e0E8aeeae6eF565b6ca703': {
       USDCMock: {

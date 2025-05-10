@@ -403,6 +403,18 @@ export const DepositOrWithdrawForm = ({
     return [false, new BigNumber(Infinity)];
   }, [userDepositQuery.data, usdcAmount, subscriptionConfig]);
 
+  const [isDepositLowerThanMinDepositAmount, minDepositAmount] = useMemo(() => {
+    const { minDepositAmount } = ChainConfig;
+    if (!subscriptionConfig) {
+      return [false, minDepositAmount];
+    }
+    const usdcAmountBN = new BigNumber(usdcAmount).dp(
+      subscriptionConfig.USDCMock.decimals,
+      BigNumber.ROUND_DOWN,
+    );
+    return [usdcAmountBN.lt(minDepositAmount), minDepositAmount];
+  }, [usdcAmount, subscriptionConfig]);
+
   const [isWithdrawExceeded, maxWithdrawAmount] = useMemo(() => {
     if (!userRedeemQuery.data || !redemptionConfig) {
       return [false, new BigNumber(Infinity)];
@@ -792,7 +804,11 @@ export const DepositOrWithdrawForm = ({
               <div
                 className={clsx(
                   'bg-main px-[11px] pt-[11px] pb-[19px] flex flex-col gap-5 border border-[#F0F0F0]',
-                  (isWithdraw ? isWithdrawExceeded : isDepositExceeded)
+                  (
+                    isWithdraw
+                      ? isWithdrawExceeded
+                      : isDepositExceeded || isDepositLowerThanMinDepositAmount
+                  )
                     ? 'border-[#FF4545]'
                     : undefined,
                 )}
@@ -862,6 +878,15 @@ export const DepositOrWithdrawForm = ({
                   </div>
                 </div>
               </div>
+              {(isWithdraw ? false : isDepositLowerThanMinDepositAmount) && (
+                <div className="pt-1 text-xs text-[#FF4545] leading-[13px]">
+                  Minimum deposit:&nbsp;
+                  {formatTokenAmountNumber({
+                    input: minDepositAmount,
+                    decimals: subscriptionConfig?.USDCMock.decimals,
+                  })}
+                </div>
+              )}
               {(isWithdraw ? isWithdrawExceeded : isDepositExceeded) && (
                 <div className="pt-1 text-xs text-[#FF4545] leading-[13px]">
                   Maximum {isWithdraw ? 'withdraw' : 'deposit'}:&nbsp;
@@ -878,6 +903,17 @@ export const DepositOrWithdrawForm = ({
           <div className="flex flex-col items-stretch gap-2">
             {isWithdraw ? null : (
               <>
+                <div className="flex justify-between text-sm font-medium leading-[15px]">
+                  <div>Minimum Deposit</div>
+                  <div className="font-semibold text-active">
+                    {formatTokenAmountNumber({
+                      input: minDepositAmount,
+                      decimals: subscriptionConfig?.USDCMock.decimals,
+                    })}
+                    &nbsp;
+                    {subscriptionConfig?.USDCMock.symbol ?? '-'}
+                  </div>
+                </div>
                 <div className="flex justify-between text-sm font-medium leading-[15px]">
                   <div>Effective Date</div>
                   <div className="font-semibold">
