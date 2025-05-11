@@ -90,26 +90,6 @@ export const BSCChainConfig: ChainConfigI = {
   logo: 'https://images.dodoex.io/jCzuyzrErvaMsBoyNuXbYcG8_qlcLa3bkmD0BII_iHo/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy91cGxvYWRfaW1nXzQ2Njg3MTlfMjAyMzA4MTUwODE0MzMyMzUud2VicA.webp',
   minDepositAmount: new BigNumber(50000),
   RWAManagerConfig: {
-    '0xeA6253e3d1345bA7F318817E0a95AeA66ceDa7f4': {
-      USDCMock: {
-        decimals: 18,
-        logoURI:
-          'https://images.dodoex.io/XbtxsPIscM6p5ClHbLO0JumFHA9U23eON8-MDh-Plkg/rs:fit:96:96:0/g:no/aHR0cHM6Ly9pbWFnZS1wcm94eS5kb2RvZXguaW8vaG1nM3hRa1BUTUtkcUNFVnd0LXU4S2lwTW5od1JCdGhLYWxENW9vSWlTZy9hSFIwY0hNNkx5OXpkRzl5WVdkbExtZHZiMmRzWldGd2FYTXVZMjl0TDJSdlpHOHRiV1ZrYVdFdGMzUmhaMmx1Wnk5MWNHeHZZV1JmYVcxblh6UXlNRFEyTkRaZk1qQXlNakEwTWpJd01UQTFNekF4TmpVdWNHNW4ucG5n.webp',
-        name: 'USD Coin',
-        address: '0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d',
-        symbol: 'USDC',
-        chainId: ChainId.BSC,
-      },
-      RWAToken: {
-        decimals: 18,
-        logoURI:
-          'https://images.dodoex.io/DEBeLu0yv5D4DUPkL-DJyv1b_LA9Vyc4j83nGteTGwE/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy9kZXYvMTExNTUxMTEvMHhjM2NjOTAzZTllOGQ3ZmFlMTQxOTJmYzQ0NWUxNGQwM2ZkNWZkYzA5.webp',
-        name: 'paimontest2',
-        address: '0xb72cBEBF7BaE3546F288d5632993bDC8648CF555',
-        symbol: 'paimontest2',
-        chainId: ChainId.BSC,
-      },
-    },
     '0xF63D0a8E8c124d7c75e0E8aeeae6eF565b6ca703': {
       USDCMock: {
         decimals: 18,
@@ -127,6 +107,26 @@ export const BSCChainConfig: ChainConfigI = {
         name: 'Paimon High Yield Token',
         address: '0x66Cee901697538d2eD70FE829Ce45ED39CbD93E0',
         symbol: 'HYD',
+        chainId: ChainId.BSC,
+      },
+    },
+    '0xeA6253e3d1345bA7F318817E0a95AeA66ceDa7f4': {
+      USDCMock: {
+        decimals: 18,
+        logoURI:
+          'https://images.dodoex.io/XbtxsPIscM6p5ClHbLO0JumFHA9U23eON8-MDh-Plkg/rs:fit:96:96:0/g:no/aHR0cHM6Ly9pbWFnZS1wcm94eS5kb2RvZXguaW8vaG1nM3hRa1BUTUtkcUNFVnd0LXU4S2lwTW5od1JCdGhLYWxENW9vSWlTZy9hSFIwY0hNNkx5OXpkRzl5WVdkbExtZHZiMmRzWldGd2FYTXVZMjl0TDJSdlpHOHRiV1ZrYVdFdGMzUmhaMmx1Wnk5MWNHeHZZV1JmYVcxblh6UXlNRFEyTkRaZk1qQXlNakEwTWpJd01UQTFNekF4TmpVdWNHNW4ucG5n.webp',
+        name: 'USD Coin',
+        address: '0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d',
+        symbol: 'USDC',
+        chainId: ChainId.BSC,
+      },
+      RWAToken: {
+        decimals: 18,
+        logoURI:
+          'https://images.dodoex.io/DEBeLu0yv5D4DUPkL-DJyv1b_LA9Vyc4j83nGteTGwE/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy9kZXYvMTExNTUxMTEvMHhjM2NjOTAzZTllOGQ3ZmFlMTQxOTJmYzQ0NWUxNGQwM2ZkNWZkYzA5.webp',
+        name: 'paimontest2',
+        address: '0xb72cBEBF7BaE3546F288d5632993bDC8648CF555',
+        symbol: 'paimontest2',
         chainId: ChainId.BSC,
       },
     },
