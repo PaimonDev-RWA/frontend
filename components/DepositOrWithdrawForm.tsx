@@ -453,6 +453,7 @@ export const DepositOrWithdrawForm = ({
         !subscriptionConfig ||
         !subscriptionConfig.manager ||
         isDepositExceeded ||
+        isDepositLowerThanMinDepositAmount ||
         kyc.type !== 'verified'
       ) {
         return;
@@ -564,7 +565,7 @@ export const DepositOrWithdrawForm = ({
         text: 'Enter amount',
       };
     }
-    if (isDepositExceeded) {
+    if (isDepositExceeded || isDepositLowerThanMinDepositAmount) {
       return {
         disabled: true,
         text: 'Deposit USDC',
@@ -629,6 +630,7 @@ export const DepositOrWithdrawForm = ({
     subscriptionConfig,
     usdcAmount,
     isDepositExceeded,
+    isDepositLowerThanMinDepositAmount,
     USDCBalance,
     approveUSDCMutation,
     USDCAllowance,
