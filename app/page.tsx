@@ -16,11 +16,10 @@ import { useContractRequest } from '@/providers/ContractRequestProvider';
 import { StatisticsI } from '@/utils/types';
 import { formatBigNumber } from '@/utils/utils';
 import { formatPercentageNumber } from '@dodoex/widgets';
-import { Interface } from '@ethersproject/abi';
 import { useQuery } from '@tanstack/react-query';
 import BigNumber from 'bignumber.js';
 import Image from 'next/image';
-import { ReactNode, useState } from 'react';
+import { ReactNode, useMemo, useState } from 'react';
 
 function NumCard({
   title,
@@ -32,7 +31,9 @@ function NumCard({
   return (
     <div className="min-h-[186px] bg-[#0000000F] p-7 flex flex-col justify-center items-center gap-2 flex-1 self-stretch">
       <div className="text-[#1539A3] font-semibold text-4xl">{children}</div>
-      <div className="text-[#000] font-medium text-sm">{title}</div>
+      <div className="text-[#000] font-medium text-sm leading-[15px]">
+        {title}
+      </div>
     </div>
   );
 }
@@ -84,41 +85,52 @@ export default function Page() {
     redemption,
   } = data?.data ?? {};
 
+  const sortedChains = useMemo(() => {
+    if (!chains) return chains;
+    const idx = chains.findIndex((chain) => chain.status === 2);
+    if (idx === -1) return chains;
+    const liveChain = chains[idx];
+    // 移除 liveChain
+    const rest = chains.slice(0, idx).concat(chains.slice(idx + 1));
+    // 插入到 index 1
+    return [rest[0], liveChain, ...rest.slice(1)];
+  }, [chains]);
+
   const penaltyRatio = usePenaltyRatio({
     chainId: subscription?.[0]?.chainId,
     manager: subscription?.[0]?.manager,
   });
 
-  const claimRatioQuery = useQuery({
-    queryKey: ['contract-request', 'claimRatio', redemption?.[0]?.address],
-    enabled: redemption?.[0]?.address != null,
-    queryFn: async () => {
-      if (!contractRequests || !redemption?.[0]?.address) {
-        return null;
-      }
+  // const claimRatioQuery = useQuery({
+  //   queryKey: ['contract-request', 'claimRatio', redemption?.[0]?.address],
+  //   enabled: redemption?.[0]?.address != null,
+  //   queryFn: async () => {
+  //     if (!contractRequests || !redemption?.[0]?.address) {
+  //       return null;
+  //     }
 
-      const iface = new Interface([
-        'function claimRatio() external view returns (uint256)',
-      ]);
+  //     const iface = new Interface([
+  //       'function claimRatio() external view returns (uint256)',
+  //     ]);
 
-      const claimRatioRaw = await contractRequests.batchCall<bigint>(
-        redemption?.[0]?.chainId,
-        redemption?.[0]?.address,
-        iface.encodeFunctionData('claimRatio'),
-        [{ internalType: 'uint256', name: 'claimRatio', type: 'uint256' }],
-      );
-      if (claimRatioRaw == null) {
-        return null;
-      }
+  //     const claimRatioRaw = await contractRequests.batchCall<bigint>(
+  //       redemption?.[0]?.chainId,
+  //       redemption?.[0]?.address,
+  //       iface.encodeFunctionData('claimRatio'),
+  //       [{ internalType: 'uint256', name: 'claimRatio', type: 'uint256' }],
+  //     );
+  //     if (claimRatioRaw == null) {
+  //       return null;
+  //     }
 
-      const claimRatio = new BigNumber(claimRatioRaw.toString()).dividedBy(1e6);
-      return claimRatio;
-    },
-  });
+  //     const claimRatio = new BigNumber(claimRatioRaw.toString()).dividedBy(1e6);
+  //     return claimRatio;
+  //   },
+  // });
 
   return (
     <>
-      <div className="px-16 pt-6 pb-[96px] mb-[34px] bg-no-repeat bg-right-bottom bg-[url(/images/deposit-title-bc.png)] bg-[length:731px_551px] relative">
+      <div className="px-16 pt-6 pb-[38px] mb-[30px] bg-no-repeat bg-right-bottom bg-[url(/images/deposit-title-bc.png)] bg-[length:731px_551px] relative">
         <DepositNav color="#000000" />
         <div className="mt-[100px] rounded-lg border border-[rgba(0, 0, 0, 0.1)] w-fit px-3 py-[6px] flex items-center gap-1">
           <BlackstoneLogo />
@@ -127,50 +139,65 @@ export default function Page() {
         <div className="text-[80px] leading-[87px] font-semibold pt-5 max-w-[685px]">
           Paimon High Yield Token (HYD)
         </div>
-        <div className="text-base leading-[17px] text-secondary font-medium pt-5 max-w-[685px]">
+        <div className="text-[28px] leading-[30px] font-medium pt-3 max-w-[685px]">
           Access Blackstone&apos;s Private Credit Fund
           (BCRED)—Institutional-Grade Private Credit, Now On-Chain
-          <br /> BCRED delivers 10%+ historical annualized returns via
-          high-quality senior secured loans to 500+ companies, uncorrelated to
-          crypto or equities. With &lt;3% max drawdown and institutional-grade
+        </div>
+        <div className="text-base leading-[17px] text-secondary font-medium pt-10 max-w-[685px]">
+          BCRED delivers 10%+ historical annualized returns via high-quality
+          senior secured loans to 500+ companies, uncorrelated to crypto or
+          equities. With &lt;3% max drawdown and institutional-grade
           diversification, this defensive asset—once exclusive to institutional
           investors—is now tokenized by Paimon. Elevate your portfolio with
           real-world yield today
         </div>
-        {/* <div
-          className="absolute bottom-0 right-0 w-[639px] h-[206px]"
-          style={{
-            background:
-              'linear-gradient(181deg, rgba(240, 240, 240, 0.00) 23.56%, rgba(240, 240, 240, 0.50) 67.89%, #F0F0F0 99.56%)',
-          }}
-        /> */}
       </div>
       <div className="bg-[#F0F0F0] px-16 py-16 flex items-stretch gap-5">
         <div className="flex-1 flex flex-col gap-3">
           <div className="flex-1 flex gap-3">
-            <NumCard title="Next Open date">
-              <div>2025.06.01</div>
+            <NumCard
+              title={
+                <div className="flex flex-col items-center gap-2">
+                  <div>Next Open date</div>
+                  <div className="text-xs text-secondary leading-[13px]">
+                    (Deadline for 2025.06 Subscription)
+                  </div>
+                </div>
+              }
+            >
+              <div>2025.05.20</div>
             </NumCard>
             <NumCard title="Support chains">
-              <div className="flex gap-2">
-                {chains?.map((chain) => {
+              <div className="flex gap-2 items-end mb-[3px]">
+                {sortedChains?.map((chain) => {
                   const isSoon = chain.status === 1;
                   return (
                     <Tooltip
                       key={chain.id}
-                      title={isSoon ? 'Soon' : 'Live'}
+                      title={chain.name}
                       arrow
                       maxWidth={240}
                     >
-                      <Image
-                        src={chain.logo}
-                        alt={chain.name}
-                        width={40}
-                        height={40}
-                        style={{
-                          opacity: isSoon ? 0.3 : 1,
-                        }}
-                      />
+                      <div className="flex flex-col items-center">
+                        <Image
+                          src={chain.logo}
+                          alt={chain.name}
+                          width={isSoon ? 24 : 40}
+                          height={isSoon ? 24 : 40}
+                          style={{
+                            opacity: isSoon ? 0.3 : 1,
+                          }}
+                        />
+                        <div
+                          className="min-w-[40px] text-center mt-[-4px] px-1 py-[2px] rounded-lg text-xs font-medium leading-[13px] z-10"
+                          style={{
+                            backgroundColor: isSoon ? '#CBCBCB' : '#CFD4E5',
+                            color: isSoon ? 'rgba(0, 0, 0, 0.3)' : '#2059FF',
+                          }}
+                        >
+                          {isSoon ? 'Soon' : 'Live'}
+                        </div>
+                      </div>
                     </Tooltip>
                   );
                 })}
@@ -187,8 +214,13 @@ export default function Page() {
                   : '-'}
               </div>
             </NumCard>
-            <NumCard title="BCRED Total Asset Under Management">
-              <div>${formatBigNumber(assetAmount)}</div>
+            <NumCard title="Invest in Top Tier Private Credit Funds like BCRED">
+              <div>
+                <div className="text-center text-4xl leading-[37px]">BCRED</div>
+                <div className="text-center text-lg leading-[19px]">
+                  (Blackstone Private Credit Fund)
+                </div>
+              </div>
             </NumCard>
           </div>
           <ul className="min-h-[100px] bg-[#0000000F] pl-10 pr-7 flex flex-col justify-center items-start gap-1 self-stretch list-disc text-secondary">
@@ -226,15 +258,14 @@ export default function Page() {
                     href={TERMS_OF_USE_URL}
                     target="_blank"
                   >
-                    {' '}
-                    BlackStone Fund rules
-                  </a>
-                  , early redemption within one year of subscription will incur{' '}
+                    liquidity terms
+                  </a>{' '}
+                  of our underlying funds, a{' '}
                   <span className="text-[#2059FF]">
-                    {formatPercentageNumber({ input: penaltyRatio })} penalty
-                  </span>
-                  . For users who have subscribed for one year, we will directly
-                  return the penalty through airdrops.
+                    {formatPercentageNumber({ input: penaltyRatio })}
+                  </span>{' '}
+                  redemption fee will be incurred on any investment redeemed
+                  within the first year of holding
                 </div>
               </li>
             )}
@@ -247,16 +278,10 @@ export default function Page() {
         />
       </div>
       <div className="bg-[#000] text-white text-center pt-16 pb-20 text-4xl font-semibold">
-        Why chose BCRED？
+        Why HYD Invests in BCRED?
       </div>
-      <div className="bg-[#FFF] pt-12 px-16 pb-20">
-        <div className="text-center text-3xl font-semibold">
-          Blackstone World&apos;s Largest Alternative Asset Manager
-        </div>
-        <div className="mt-2 text-center text-sm leading-[15px] font-medium text-secondary">
-          (Data updated on 12/31/2024)
-        </div>
-        <div className="mt-7 flex-1 flex flex-col gap-3">
+      <div className="bg-[#FFF] px-16 py-[68px]">
+        <div className="flex-1 flex flex-col gap-3">
           <div className="flex gap-3">
             <KeyNumCard title="Blackstone AUM">
               <div>${formatBigNumber(intro?.totalValue)}+</div>
@@ -266,8 +291,8 @@ export default function Page() {
             </KeyNumCard>
           </div>
           <div className="flex gap-3">
-            <KeyNumCard title="Credit and Insurance AUM">
-              <div>${formatBigNumber(intro?.assetValue)}</div>
+            <KeyNumCard title="BCRED Historical Max Drawdown">
+              <div>&lt; 3%</div>
             </KeyNumCard>
             <KeyNumCard title="Corporate Issuers">
               <div>{intro?.corporateIssuers}+</div>
@@ -276,6 +301,9 @@ export default function Page() {
               <div>{intro?.investmentProfessionalsGlobal}</div>
             </KeyNumCard>
           </div>
+        </div>
+        <div className="mt-5 text-center text-sm leading-[15px] font-medium text-secondary">
+          (Data updated on 12/31/2024)
         </div>
       </div>
       <div className="bg-[#2059FF] pt-12 px-16 pb-16">

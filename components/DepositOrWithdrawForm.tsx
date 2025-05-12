@@ -14,10 +14,7 @@ import {
 } from '@dodoex/dodo-contract-request';
 import { Loading } from '@dodoex/icons';
 import { useWalletStore } from '@dodoex/wallet-web3';
-import {
-  formatPercentageNumber,
-  formatTokenAmountNumber,
-} from '@dodoex/widgets';
+import { formatTokenAmountNumber } from '@dodoex/widgets';
 import { Interface } from '@ethersproject/abi';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import BigNumber from 'bignumber.js';
