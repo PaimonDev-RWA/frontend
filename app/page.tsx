@@ -9,6 +9,7 @@ import { QAList } from '@/components/QAList';
 import ReturnLineChart from '@/components/ReturnLineChart';
 import Tooltip from '@/components/Tooltip';
 import { Top5BarChart } from '@/components/Top5BarChart';
+import { TERMS_OF_USE_URL } from '@/constants/config';
 import { STATISTICS_URL } from '@/constants/url';
 import { usePenaltyRatio } from '@/hooks/usePenaltyRatio';
 import { useContractRequest } from '@/providers/ContractRequestProvider';
@@ -219,8 +220,16 @@ export default function Page() {
             {penaltyRatio && penaltyRatio.gt(0) && (
               <li>
                 <div className="text-secondary text-sm font-medium">
-                  Due to the BlackStone Fund rules, early redemption within one
-                  year of subscription will incur{' '}
+                  Due to the{' '}
+                  <a
+                    className="underline"
+                    href={TERMS_OF_USE_URL}
+                    target="_blank"
+                  >
+                    {' '}
+                    BlackStone Fund rules
+                  </a>
+                  , early redemption within one year of subscription will incur{' '}
                   <span className="text-[#2059FF]">
                     {formatPercentageNumber({ input: penaltyRatio })} penalty
                   </span>

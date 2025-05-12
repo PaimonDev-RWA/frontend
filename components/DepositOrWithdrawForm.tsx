@@ -548,7 +548,10 @@ export const DepositOrWithdrawForm = ({
         text: 'Deposit USDC',
       };
     }
-    if (!subscriptionConfig) {
+    if (
+      !subscriptionConfig ||
+      Date.now() < subscriptionConfig.startTime * 1000
+    ) {
       return {
         disabled: true,
         isSubscriptionConfigIsNull: true,
@@ -934,7 +937,7 @@ export const DepositOrWithdrawForm = ({
                 </div>
               </>
             )}
-            <div className="flex items-start gap-2 p-3 border border-[#D9D9D9] rounded-lg">
+            {/* <div className="flex items-start gap-2 p-3 border border-[#D9D9D9] rounded-lg">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="18"
@@ -963,7 +966,7 @@ export const DepositOrWithdrawForm = ({
                   {formatPercentageNumber({ input: penaltyRatio })} penalty
                 </span>
               </div>
-            </div>
+            </div> */}
             {kyc.type === 'failed' && (
               <div className="flex items-start gap-2 p-3 border border-[#F99015] rounded-lg bg-[#F990151A]">
                 <svg
