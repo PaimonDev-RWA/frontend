@@ -373,6 +373,7 @@ export default function Page() {
           Frequently Asked Questions
         </div>
         <QAGroup/>
+        <div className='text-secondary text-base'>U.S. Securities Act of 1933, as amended (the “Act”), or the securities laws of any other jurisdiction. Interests in HYD may not be offered, sold, or otherwise transferred in the United States or to U.S. Persons (as defined in Regulation S under the Act) except pursuant to an exemption from, or in a transaction not subject to, the registration requirements of the Act and applicable state securities laws. Investment in HYD is suitable only for sophisticated investors who meet certain eligibility criteria (e.g., accredited investors, qualified purchasers) and who are able to bear the risks of an illiquid investment. Investing in HYD involves significant risks, including the potential loss of the entire investment amount. Past performance of BCRED or any other investment is not indicative of future results for HYD. Prospective investors should carefully review the private placement memorandum, subscription agreement, and other offering documents before making an investment decision and consult with their financial, legal, and tax advisors. Additional terms, conditions, and restrictions apply.</div>
       </div>
 
       <HowToJoinModal
