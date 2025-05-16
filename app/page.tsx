@@ -5,7 +5,7 @@ import AssetAllocationPieChart from '@/components/AssetAllocationPieChart';
 import { DepositOrWithdrawForm } from '@/components/DepositOrWithdrawForm';
 import { HowToJoinModal } from '@/components/HowToJoinModal';
 import { DepositNav } from '@/components/nav/DepositNav';
-import { QAList } from '@/components/QAList';
+import { QAGroup } from '@/components/QAGroup';
 import ReturnLineChart from '@/components/ReturnLineChart';
 import Tooltip from '@/components/Tooltip';
 import { Top5BarChart } from '@/components/Top5BarChart';
@@ -368,11 +368,11 @@ export default function Page() {
           </div> */}
         </div>
       </div>
-      <div className="bg-[#FFF] pt-12 px-16 pb-16">
+      <div className="bg-[#FFF] pt-5 px-4 pb-4 md:pt-12 md:px-16 md:pb-16">
         <div className="text-3xl text-primary font-semibold text-center">
           Frequently Asked Questions
         </div>
-        <QAList />
+        <QAGroup/>
       </div>
 
       <HowToJoinModal
