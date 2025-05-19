@@ -11,7 +11,7 @@ export default function TopNav({ onClose }: { onClose?: () => void }) {
   const pathname = usePathname();
 
   return (
-    <div className="grow flex flex-row items-center gap-5">
+    <div className="grow flex-row items-center gap-5 hidden md:flex">
       <LogoAndText />
       <div className="w-px h-5 bg-[#000]" />
       <nav>

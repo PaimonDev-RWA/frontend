@@ -1,6 +1,7 @@
 'use client';
 
 import AirbusA320 from '@/assets/Airbus-A320.svg';
+import AirbusBC from '@/assets/airbus-bc.svg';
 import HongkongAirlinesLogo from '@/assets/hongkong-airlines.svg';
 import { AircraftSubscribeModal } from '@/components/AircraftSubscribeModal';
 import { DepositNav } from '@/components/nav/DepositNav';
@@ -115,35 +116,43 @@ const ComingSoon: FC = () => {
       <div className={`bg-main px-16 pt-6 pb-6`}>
         <DepositNav color="#000000" />
       </div>
-      <div className="pt-10 px-16 pb-[314px] flex flex-row items-start justify-between bg-no-repeat bg-bottom bg-[url(/images/airbus-a320.png)] bg-[length:1199px_388px]">
-        <div className="text-[80px] leading-[87px] font-semibold">
+      <div className="pt-10 px-4 md:px-16 md:pb-[314px] flex flex-col md:flex-row items-start justify-between bg-no-repeat bg-bottom md:bg-[url(/images/airbus-a320.png)] md:bg-[length:1199px_388px]">
+        <div className="text-[40px] md:text-[80px] leading-normal md:leading-[87px] font-semibold">
           Airbus A320
           <br />
           Aircraft Ownership
           <br />
           Tokenization
         </div>
-        <div className="text-[40px] leading-[44px] font-normal text-end">
+        <div className='w-full mt-10 md:hidden'>
+          <AirbusBC />
+        </div>
+        <div className="text-[40px] leading-[44px] font-normal text-end hidden md:flex">
           Fractionalized
           <br />
           Aviation Investment
         </div>
       </div>
-      <div className="px-16 flex flex-row gap-4 items-center justify-end opacity-30">
+      <div className="px-16 flex flex-row gap-4 items-center justify-end opacity-30 mt-6 md:mt-0">
         <HongkongAirlinesLogo />
         <div className="w-px h-[25px] bg-primary" />
         <AirbusA320 />
       </div>
-      <div className="py-20 px-16 flex flex-row gap-20 items-stretch">
+      <div className="text-[40px] leading-[44px] font-normal text-end md:hidden mt-14 px-4">
+        Fractionalized
+        <br />
+        Aviation Investment
+      </div>
+      <div className="py-20 px-4 md:px-16 flex flex-col md:flex-row gap-20 items-stretch">
         <div className="flex-1 flex flex-col justify-between">
           <TotalPortfolioValueChart />
           <div className="flex flex-col items-start gap-2">
-            <div className="text-4xl font-semibold text-primary">
+            <div className="text-2xl md:text-4xl font-semibold text-primary">
               Earn 10%+ from
               <br />
               Tokenized Aircraft Leases
             </div>
-            <div className="mt-4 text-base font-medium text-secondary">
+            <div className="mt-4 text-sm md:text-base font-medium text-secondary">
               Paimon is offering DeFi investors fractional ownership in a $30M
               Airbus A320 leased to Hong Kong Airlines. This unique opportunity
               allows investors to tap into regular lease cash flows while
@@ -192,8 +201,8 @@ const ComingSoon: FC = () => {
           ))}
         </div>
       </div>
-      <div className="bg-[#2059FF] min-h-[740px] flex flex-row gap-20 items-stretch">
-        <div className="flex-1 flex flex-col items-start bg-no-repeat bg-left-bottom bg-[url(/images/aircraft-foreground.svg)] bg-[length:680px_638px]">
+      <div className="bg-[#2059FF] min-h-[740px] flex flex-col md:flex-row gap-20 items-stretch px-4 md:px-0">
+        <div className="flex-1 flex flex-col items-start bg-no-repeat bg-left-bottom md:bg-[url(/images/aircraft-foreground.svg)] md:bg-[length:680px_638px]">
           <div className="pt-10 pl-16 text-4xl text-white font-semibold">
             Commercial Aircraft Asset
             <br />

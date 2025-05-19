@@ -80,7 +80,7 @@ export default function ConnectWalletBtn() {
 
         {(kyc.type === 'unverified' || kyc.type === 'failed') && (
           <button
-            className="btn gap-1 bg-[#F990151A] px-2 py-1 rounded-[20px]"
+            className="btn gap-1 bg-[#F990151A] px-2 py-1 rounded-[20px] hidden md:flex"
             disabled={!kyc.token}
             onClick={() => {
               router.push('/start-certification');
@@ -124,7 +124,7 @@ export default function ConnectWalletBtn() {
         )}
         {kyc.type === 'pending' && (
           <button
-            className="btn gap-1 bg-[#0000000F] px-2 py-1 rounded-[20px]"
+            className="btn gap-1 bg-[#0000000F] px-2 py-1 rounded-[20px] hidden md:flex"
             disabled
           >
             <Loading className="w-5 text-[#00000080] animate-spin" />

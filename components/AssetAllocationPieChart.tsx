@@ -46,8 +46,8 @@ export default function AssetAllocationPieChart({
           margin={{ left: 0, top: 0, right: 0, bottom: 0 }}
         />
         <div className="absolute top-1/2 left-0 right-0 -translate-y-1/2">
-          <div className="text-4xl font-semibold text-center">{maxValue}%</div>
-          <div className="text-base font-semibold text-center">
+          <div className="text-[28px] md:text-4xl font-semibold text-center">{maxValue}%</div>
+          <div className="text-sm md:text-base font-semibold text-center">
             {pieData.find((item) => item.value === maxValue)?.label}
           </div>
         </div>
@@ -63,10 +63,10 @@ export default function AssetAllocationPieChart({
                 className="w-6 h-6"
                 style={{ backgroundColor: data.color }}
               />
-              <div className="text-base font-medium text-secondary">
+              <div className="text-sm md:text-base font-medium text-secondary">
                 {data.label}
               </div>
-              <div className="text-xl font-semibold text-primary">
+              <div className="text-sm md:text-xl font-semibold text-primary">
                 {data.value}%
               </div>
             </div>

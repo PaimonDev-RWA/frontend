@@ -29,8 +29,8 @@ function NumCard({
   children: ReactNode;
 }) {
   return (
-    <div className="min-h-[186px] bg-[#0000000F] p-7 flex flex-col justify-center items-center gap-2 flex-1 self-stretch">
-      <div className="text-[#1539A3] font-semibold text-4xl">{children}</div>
+    <div className="min-h-[160px] md:min-h-[186px] bg-[#0000000F] p-7 flex flex-col justify-center items-center gap-2 flex-1 self-stretch">
+      <div className="text-[#1539A3] font-semibold text-[28px] md:text-4xl">{children}</div>
       <div className="text-[#000] font-medium text-sm leading-[15px]">
         {title}
       </div>
@@ -46,8 +46,8 @@ function KeyNumCard({
   children: ReactNode;
 }) {
   return (
-    <div className="min-h-[160px] bg-main p-7 flex flex-col justify-center items-center gap-2 flex-1 self-stretch">
-      <div className="text-[#1539A3] font-semibold text-5xl">{children}</div>
+    <div className="min-h-[110px] md:min-h-[160px] bg-main p-7 flex flex-col justify-center items-center gap-2 flex-1 self-stretch">
+      <div className="text-[#1539A3] font-semibold text-[28px] md:text-5xl">{children}</div>
       <div className="text-[#000] font-medium text-base">{title}</div>
     </div>
   );
@@ -130,20 +130,20 @@ export default function Page() {
 
   return (
     <>
-      <div className="px-16 pt-6 pb-[38px] mb-[30px] bg-no-repeat bg-right-bottom bg-[url(/images/deposit-title-bc.png)] bg-[length:731px_551px] relative">
+      <div className="px-4 md:px-16 pt-6 pb-[380px] md:pb-[38px] mb-[30px] bg-no-repeat bg-bottom md:bg-right-bottom bg-[url(/images/deposit-title-bc-mobile.png)] md:bg-[url(/images/deposit-title-bc.png)] bg-[length:413px_413px] md:bg-[length:731px_551px] relative">
         <DepositNav color="#000000" />
-        <div className="mt-[100px] rounded-lg border border-[rgba(0, 0, 0, 0.1)] w-fit px-3 py-[6px] flex items-center gap-1">
+        <div className="mt-10 md:mt-[100px] rounded-lg border border-[rgba(0, 0, 0, 0.1)] w-fit px-3 py-[6px] flex items-center gap-1">
           <BlackstoneLogo />
           <div className="text-2xl leading-[26px] font-semibold">HYD</div>
         </div>
-        <div className="text-[80px] leading-[87px] font-semibold pt-5 max-w-[685px]">
+        <div className="text-[40px] md:text-[80px] leading-[87px] font-semibold pt-5 max-w-[685px]">
           Paimon High Yield Token (HYD)
         </div>
-        <div className="text-[28px] leading-[30px] font-medium pt-3 max-w-[685px]">
+        <div className="text-[20px] md:text-[28px] leading-[30px] font-medium pt-3 max-w-[685px]">
           Access Blackstone&apos;s Private Credit Fund
           (BCRED)—Institutional-Grade Private Credit, Now On-Chain
         </div>
-        <div className="text-base leading-[17px] text-secondary font-medium pt-10 max-w-[685px]">
+        <div className="text-[14px] md:text-base leading-[17px] text-secondary font-medium pt-10 max-w-[685px]">
           BCRED delivers 10%+ historical annualized returns via high-quality
           senior secured loans to 500+ companies, uncorrelated to crypto or
           equities. With &lt;3% max drawdown and institutional-grade
@@ -152,9 +152,9 @@ export default function Page() {
           real-world yield today
         </div>
       </div>
-      <div className="bg-[#F0F0F0] px-16 py-16 flex items-stretch gap-5">
+      <div className="bg-[#F0F0F0] p-4 md:p-16 flex items-stretch gap-5 flex-col md:flex-row">
         <div className="flex-1 flex flex-col gap-3">
-          <div className="flex-1 flex gap-3">
+          <div className="flex-1 flex gap-3 flex-col md:flex-row">
             <NumCard
               title={
                 <div className="flex flex-col items-center gap-2">
@@ -204,7 +204,7 @@ export default function Page() {
               </div>
             </NumCard>
           </div>
-          <div className="flex-1 flex gap-3">
+          <div className="flex-1 flex gap-3 flex-col md:flex-row">
             <NumCard title="Historical APY">
               <div>
                 {apy
@@ -223,14 +223,14 @@ export default function Page() {
               </div>
             </NumCard>
           </div>
-          <ul className="min-h-[100px] bg-[#0000000F] pl-10 pr-7 flex flex-col justify-center items-start gap-1 self-stretch list-disc text-secondary">
+          <ul className="min-h-[100px] bg-[#0000000F] p-4 pl-10 md:pr-7 flex flex-col justify-center items-start gap-1 self-stretch list-disc text-secondary">
             <li>
-              <div className="flex items-center gap-2">
+              <div className="flex items-start md:items-center gap-2 flex-col md:flex-row">
                 <div className="text-secondary text-sm font-medium">
                   Learn more about the subscription and redemption process
                 </div>
                 <button
-                  className="text-primary btn gap-2 bg-paperDarkContrast h-6 pl-5 pr-5"
+                  className="text-primary btn gap-2 bg-paperDarkContrast h-6 px-5 mb-3"
                   onClick={() => setDepositDialogOpen(true)}
                 >
                   <div className="text-xs font-semibold">Details</div>
@@ -271,18 +271,20 @@ export default function Page() {
             )}
           </ul>
         </div>
-        <DepositOrWithdrawForm
-          subscription={subscription?.[0]}
-          redemption={redemption?.[0]}
-          infoVisible={false}
-        />
+        <div className='hidden md:flex'>
+          <DepositOrWithdrawForm
+            subscription={subscription?.[0]}
+            redemption={redemption?.[0]}
+            infoVisible={false}
+          />
+        </div>
       </div>
-      <div className="bg-[#000] text-white text-center pt-16 pb-20 text-4xl font-semibold">
+      <div className="bg-[#000] text-white text-center py-7 md:pt-16 md:pb-20 text-[28px] md:text-4xl font-semibold">
         Why HYD Invests in BCRED?
       </div>
-      <div className="bg-[#FFF] px-16 py-[68px]">
+      <div className="bg-[#FFF] px-4 md:px-16 py-5 md:py-[68px]">
         <div className="flex-1 flex flex-col gap-3">
-          <div className="flex gap-3">
+          <div className="flex gap-3 flex-col md:flex-row">
             <KeyNumCard title="Blackstone AUM">
               <div>${formatBigNumber(intro?.totalValue)}+</div>
             </KeyNumCard>
@@ -290,7 +292,7 @@ export default function Page() {
               <div>39+</div>
             </KeyNumCard>
           </div>
-          <div className="flex gap-3">
+          <div className="flex gap-3 flex-col md:flex-row">
             <KeyNumCard title="BCRED Historical Max Drawdown">
               <div>&lt; 3%</div>
             </KeyNumCard>
@@ -306,18 +308,18 @@ export default function Page() {
           (Data updated on 12/31/2024)
         </div>
       </div>
-      <div className="bg-[#2059FF] pt-12 px-16 pb-16">
-        <div className="text-3xl text-white font-semibold text-center">
+      <div className="bg-[#2059FF] p-4 md:p-16 md:pt-12">
+        <div className="text-base md:text-3xl text-white font-semibold text-center">
           Strong Return Throughout Market Cycles
         </div>
         <ReturnLineChart />
       </div>
-      <div className="bg-[#F0F0F0] pt-12 px-16 pb-16">
-        <div className="text-3xl text-primary font-semibold text-center">
+      <div className="bg-[#F0F0F0] p-4 md:p-16 md:pt-12 mt-1 md:mt-0">
+        <div className="text-[28px] md:text-3xl text-primary font-semibold text-center">
           Portfolio Characteristics
         </div>
         <div className="mt-8 flex flex-col items-stretch gap-5">
-          <div className="flex gap-5">
+          <div className="flex gap-5 flex-col md:flex-row">
             <div className="flex-1 bg-paper min-h-[512px] flex flex-col items-center justify-center">
               <div className="text-xl font-semibold">Asset Allocation</div>
               <AssetAllocationPieChart data={intro?.assetAllocation} />
@@ -369,11 +371,11 @@ export default function Page() {
         </div>
       </div>
       <div className="bg-[#FFF] pt-5 px-4 pb-4 md:pt-12 md:px-16 md:pb-16">
-        <div className="text-3xl text-primary font-semibold text-center">
+        <div className="text-xl md:text-3xl text-primary font-semibold text-center">
           Frequently Asked Questions
         </div>
         <QAGroup/>
-        <div className='text-secondary text-base'>U.S. Securities Act of 1933, as amended (the “Act”), or the securities laws of any other jurisdiction. Interests in HYD may not be offered, sold, or otherwise transferred in the United States or to U.S. Persons (as defined in Regulation S under the Act) except pursuant to an exemption from, or in a transaction not subject to, the registration requirements of the Act and applicable state securities laws. Investment in HYD is suitable only for sophisticated investors who meet certain eligibility criteria (e.g., accredited investors, qualified purchasers) and who are able to bear the risks of an illiquid investment. Investing in HYD involves significant risks, including the potential loss of the entire investment amount. Past performance of BCRED or any other investment is not indicative of future results for HYD. Prospective investors should carefully review the private placement memorandum, subscription agreement, and other offering documents before making an investment decision and consult with their financial, legal, and tax advisors. Additional terms, conditions, and restrictions apply.</div>
+        <div className='text-secondary text-xs md:text-base'>U.S. Securities Act of 1933, as amended (the “Act”), or the securities laws of any other jurisdiction. Interests in HYD may not be offered, sold, or otherwise transferred in the United States or to U.S. Persons (as defined in Regulation S under the Act) except pursuant to an exemption from, or in a transaction not subject to, the registration requirements of the Act and applicable state securities laws. Investment in HYD is suitable only for sophisticated investors who meet certain eligibility criteria (e.g., accredited investors, qualified purchasers) and who are able to bear the risks of an illiquid investment. Investing in HYD involves significant risks, including the potential loss of the entire investment amount. Past performance of BCRED or any other investment is not indicative of future results for HYD. Prospective investors should carefully review the private placement memorandum, subscription agreement, and other offering documents before making an investment decision and consult with their financial, legal, and tax advisors. Additional terms, conditions, and restrictions apply.</div>
       </div>
 
       <HowToJoinModal

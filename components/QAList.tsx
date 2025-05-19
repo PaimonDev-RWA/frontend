@@ -4,9 +4,9 @@ function QAListItem({ qa, index }: { qa: {[key: string]: string}; index: number 
   const [open, setOpen] = useState(false);
   return (
     <div key={index} className={`${open ? 'bg-[#000]' : 'bg-[#F8FAFE]'}`}>
-      <h3 className="h-20 flex items-center px-4">
+      <h3 className="h-[56px] md:h-20 flex items-center px-4">
         <div
-          className={`text-xl font-semibold ${open ? 'text-white' : 'text-black'}`}
+          className={`text-sm md:text-xl font-semibold ${open ? 'text-white' : 'text-black'}`}
         >
           {qa.question}
         </div>
@@ -39,7 +39,7 @@ function QAListItem({ qa, index }: { qa: {[key: string]: string}; index: number 
       </h3>
       {open && (
         <div
-          className={`px-7 pb-7 whitespace-pre-wrap ${
+          className={`text-xs md:text-base px-7 pb-7 whitespace-pre-wrap ${
             open ? 'text-white' : 'text-black'
           }`}
         >

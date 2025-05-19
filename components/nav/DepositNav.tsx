@@ -20,7 +20,7 @@ export const DepositNav = ({ color }: DepositNavProps) => {
   const pathname = usePathname();
 
   return (
-    <div className="w-full justify-self-start bg-transparent flex flex-row items-center gap-7">
+    <div className="w-full justify-self-start bg-transparent flex-row items-center gap-7 hidden md:flex">
       {depositMenuList.map((menu) => {
         const isActive = pathname === menu.href;
         return (
