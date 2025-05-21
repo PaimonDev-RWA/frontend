@@ -11,7 +11,7 @@ import { useKYC } from '@/providers/KYCProvider';
 import { usePathname, useRouter } from 'next/navigation';
 import { Loading } from '@dodoex/icons';
 
-export default function MobileNav({ onClose }: { onClose?: () => void }) {
+export default function MobileNav() {
   const menuList = getMenuList();
   const [isActive, setIsActive] = useState(false);
   const onClickMenu = useCallback(() => setIsActive(!isActive), [isActive]);
@@ -123,7 +123,7 @@ export default function MobileNav({ onClose }: { onClose?: () => void }) {
                       rel="noopener noreferrer"
                       target="_blank"
                       className="relative z-[1] flex items-center justify-between text-base font-medium"
-                      onClick={() => onClose?.()}
+                      onClick={onClickMenu}
                     >
                       <div className="flex items-center gap-2">
                         {menu.icon}
@@ -143,7 +143,7 @@ export default function MobileNav({ onClose }: { onClose?: () => void }) {
                           'relative z-[1] flex items-center text-base font-medium justify-between flex-1',
                           (pathname === '/aircraft' && menu.url === '/') || pathname === menu.url ? 'text-active' : ''
                         )}
-                        onClick={() => onClose?.()}
+                        onClick={onClickMenu}
                       >
                         <div>{menu.name}</div>
                         <div className={clsx(menu.url === '/' ? 'rotate-[-90deg]' : '')}>
@@ -162,7 +162,7 @@ export default function MobileNav({ onClose }: { onClose?: () => void }) {
                         </div>
                       </ProgressLink>
                     </li>
-                    {menu.url === '/' && <DepositNavItems />}
+                    {menu.url === '/' && <DepositNavItems onClickMenu={onClickMenu}/>}
                   </>
                 );
               }
@@ -196,7 +196,7 @@ const depositMenuList = [
   },
 ];
 
-function DepositNavItems() {
+function DepositNavItems({ onClickMenu }: { onClickMenu: () => void }) {
   const pathname = usePathname();
   return <div className='flex flex-col gap-4'>
     {depositMenuList.map(menu => {
@@ -208,6 +208,7 @@ function DepositNavItems() {
             menu.url === '#' ? 'text-secondary' : '',
             pathname === menu.url ? 'text-active' : ''
           )}
+          onClick={onClickMenu}
         >
           <div>{menu.name}</div>
         </ProgressLink>
