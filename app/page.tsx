@@ -57,6 +57,7 @@ export default function Page() {
   const { contractRequests } = useContractRequest();
 
   const [depositDialogOpen, setDepositDialogOpen] = useState(false);
+  const [depositMobileShow, setDepositMobileShow] = useState(false);
 
   const { data } = useQuery<StatisticsI>({
     queryKey: ['statistics'],
@@ -230,7 +231,7 @@ export default function Page() {
                   Learn more about the subscription and redemption process
                 </div>
                 <button
-                  className="text-primary btn gap-2 bg-paperDarkContrast h-6 px-5 mb-3"
+                  className="text-primary btn gap-2 bg-paperDarkContrast h-6 px-5 mb-3 md:mb-0"
                   onClick={() => setDepositDialogOpen(true)}
                 >
                   <div className="text-xs font-semibold">Details</div>
@@ -277,6 +278,13 @@ export default function Page() {
             redemption={redemption?.[0]}
             infoVisible={false}
           />
+        </div>
+        <div className='fixed flex md:hidden bottom-2 left-4 right-4 z-10 bg-black text-white items-center justify-center py-4 rounded-[40px] text-lg cursor-pointer' onClick={() => setDepositDialogOpen(true)}>
+          <svg width="25" height="24" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M21.5 12C21.5 13.25 21.2625 14.4208 20.7875 15.5125C20.3125 16.6042 19.6708 17.5542 18.8625 18.3625C18.0542 19.1708 17.1042 19.8125 16.0125 20.2875C14.9208 20.7625 13.75 21 12.5 21C11.25 21 10.0792 20.7625 8.9875 20.2875C7.89583 19.8125 6.94583 19.1708 6.1375 18.3625C5.32917 17.5542 4.6875 16.6042 4.2125 15.5125C3.7375 14.4208 3.5 13.25 3.5 12L5.5 12C5.5 13.95 6.17917 15.6042 7.5375 16.9625C8.89583 18.3208 10.55 19 12.5 19C14.45 19 16.1042 18.3208 17.4625 16.9625C18.8208 15.6042 19.5 13.95 19.5 12L21.5 12Z" fill="white"/>
+            <path d="M8.92891 8.6L7.50391 10L12.5039 15L17.5039 10L16.1039 8.6L13.5039 11.175L13.5039 3L11.5039 3L11.5039 11.175L8.92891 8.6Z" fill="white"/>
+          </svg>
+          <div className='ml-2'>Deposit</div>
         </div>
       </div>
       <div className="bg-[#000] text-white text-center py-7 md:pt-16 md:pb-20 text-[28px] md:text-4xl font-semibold">

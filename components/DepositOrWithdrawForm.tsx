@@ -701,7 +701,7 @@ export const DepositOrWithdrawForm = ({
   return (
     <>
       {infoVisible && (
-        <div className="flex-1 flex flex-col items-stretch">
+        <div className="flex-1 hidden md:flex flex-col items-stretch">
           <Step
             index={1}
             title={type === 'deposit' ? 'Deposit USDC' : 'Request withdraw'}
@@ -734,7 +734,7 @@ export const DepositOrWithdrawForm = ({
       <div
         className={clsx(
           'w-full min-h-[496px] flex flex-col justify-between items-stretch bg-white shadow-[0_4px_10px_0px_rgba(0,0,0,0.1)]',
-          infoVisible ? 'max-w-[500px]' : 'max-w-[400px]',
+          infoVisible ? 'md:max-w-[500px]' : 'md:max-w-[400px]',
         )}
       >
         <div className="flex justify-start items-center gap-7 pt-5 px-5 border-b border-[#D9D9D9]">

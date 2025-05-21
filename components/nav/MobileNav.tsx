@@ -141,7 +141,7 @@ export default function MobileNav({ onClose }: { onClose?: () => void }) {
                         href={menu.url}
                         className={clsx(
                           'relative z-[1] flex items-center text-base font-medium justify-between flex-1',
-                          pathname === '/aircraft' || pathname === menu.url ? 'text-active' : ''
+                          (pathname === '/aircraft' && menu.url === '/') || pathname === menu.url ? 'text-active' : ''
                         )}
                         onClick={() => onClose?.()}
                       >
