@@ -46,8 +46,7 @@ const filterList = [
 ];
 
 export default function Holding() {
-  // const { account } = useWalletStore();
-  const account = '0x08292809a4431423efd84b93d92a26e720bad254';
+  const { account } = useWalletStore();
 
   const router = useRouter();
 
