@@ -140,7 +140,7 @@ export const RedeemModal = ({
   return (
     <>
       <button
-        className="btn secondary"
+        className="btn secondary flex-1 md:flex-none"
         disabled={disabled}
         onClick={() => {
           setRedeemDialogOpen(true);

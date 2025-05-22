@@ -85,9 +85,9 @@ export const UserTotalPortfolioValueChart = ({
   }
 
   return (
-    <div className="mt-10 px-16 flex items-center justify-between">
-      <div className="flex flex-col items-start gap-5">
-        <div className="flex items-center gap-2 text-xl font-semibold text-secondary">
+    <div className="mt-10 px-4 md:px-16 flex items-start md:items-center justify-between flex-col md:flex-row">
+      <div className="flex flex-col items-start gap-4 md:gap-5">
+        <div className="flex items-center gap-2 text-base md:text-xl font-semibold text-secondary">
           Total portfolio value
           <button
             className="text-secondary hover:text-primary"
@@ -122,12 +122,12 @@ export const UserTotalPortfolioValueChart = ({
             )}
           </button>
         </div>
-        <div className="flex items-center gap-3">
-          <div className="text-5xl font-semibold text-primary">
+        <div className="flex items-start md:items-center gap-3 flex-col md:flex-row">
+          <div className="text-[28px] md:text-5xl font-semibold text-primary">
             {isFundVisible ? formatBigNumber(Number(userTotalValue)) : '--'}
             &nbsp;USDC
           </div>
-          <div className="flex flex-col items-start">
+          <div className="flex md:flex-col items-center md:items-start flex-row">
             <div className="text-base font-medium text-secondary">
               {chartData[chartData.length - 1].date}
             </div>
@@ -152,7 +152,7 @@ export const UserTotalPortfolioValueChart = ({
           </div>
         </div>
       </div>
-      <div className="w-[50%] flex flex-col items-end">
+      <div className="w-[100%] md:w-[50%] flex flex-col items-start md:items-end mt-5 md:mt-0">
         <button
           className={clsx('btn gap-2 bg-[#0000000F] px-2 py-1 rounded-lg')}
           onClick={() => setChartType(chartType === 'line' ? 'bar' : 'line')}

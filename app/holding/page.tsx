@@ -46,7 +46,8 @@ const filterList = [
 ];
 
 export default function Holding() {
-  const { account } = useWalletStore();
+  // const { account } = useWalletStore();
+  const account = '0x08292809a4431423efd84b93d92a26e720bad254';
 
   const router = useRouter();
 
@@ -118,7 +119,7 @@ export default function Holding() {
     <>
       <UserTotalPortfolioValueChart account={account} />
 
-      <div className="my-7 px-16">
+      <div className="my-7 px-4 md:px-16">
         <div className="flex justify-start items-center gap-7 border-b border-[#D9D9D9]">
           <button
             className={`btn px-0 pb-2 relative ${
@@ -128,7 +129,7 @@ export default function Holding() {
             }`}
             onClick={() => setType('ongoing')}
           >
-            <div className="text-lg leading-[22px]">Ongoing</div>
+            <div className="text-xl md:text-lg leading-[22px]">Ongoing</div>
             <div
               className={`absolute bottom-0 left-0 w-full h-[2px] bg-[#2059FF] ${
                 isOngoing ? 'opacity-100' : 'opacity-0'
@@ -143,7 +144,7 @@ export default function Holding() {
             }`}
             onClick={() => setType('finished')}
           >
-            <div className="text-lg leading-[22px]">Finished</div>
+            <div className="text-xl md:text-lg leading-[22px]">Finished</div>
             <div
               className={`absolute bottom-0 left-0 w-full h-[2px] bg-[#2059FF] ${
                 !isOngoing ? 'opacity-100' : 'opacity-0'
@@ -152,13 +153,13 @@ export default function Holding() {
           </button>
         </div>
 
-        <div className="mt-5 flex justify-start items-center gap-2">
+        <div className="mt-5 flex justify-start items-center gap-2 overflow-auto">
           {filterList.map(({ id, name }) => {
             const isActive = filter === id;
             return (
               <button
                 key={id}
-                className={`btn flex items-center border px-5 py-[11px] ${
+                className={`btn flex items-center border px-5 py-3 md:py-[11px] ${
                   isActive
                     ? 'border-[#FFFFFF] bg-[#FFFFFF]'
                     : 'border-[#D9D9D9]'
@@ -168,7 +169,7 @@ export default function Holding() {
                   setProductId(null);
                 }}
               >
-                <div className="text-lg leading-[20px]">{name}</div>
+                <div className="text-sm md:text-lg leading-[20px]">{name}</div>
               </button>
             );
           })}
@@ -177,7 +178,7 @@ export default function Holding() {
             return (
               <button
                 key={name}
-                className={`btn flex items-center gap-2 border px-5 py-[11px] ${
+                className={`btn flex items-center gap-2 border px-5 py-3 md:py-[11px] ${
                   productId === id
                     ? 'border-[#FFFFFF] bg-[#FFFFFF]'
                     : 'border-[#D9D9D9]'
@@ -192,7 +193,7 @@ export default function Holding() {
                 ) : (
                   ICON && <ICON width={20} height={20} />
                 )}
-                <div className="text-lg leading-[20px]">{name}</div>
+                <div className="text-sm md:text-lg leading-[20px]">{name}</div>
               </button>
             );
           })}
@@ -291,13 +292,13 @@ export default function Holding() {
                   chainName={chainName}
                   cardTopRight={
                     <div>
-                      <span className="text-sm leading-[15px] text-secondary font-medium">
+                      <span className="text-xs md:text-sm leading-[15px] text-secondary font-medium">
                         {isDeposit
                           ? 'Deposit open date:'
                           : 'Withdraw open date:'}
                       </span>
                       &nbsp;
-                      <span className="text-sm leading-[15px] text-primary font-bold">
+                      <span className="text-xs md:text-sm leading-[15px] text-primary font-bold">
                         {formatDate(item.startTime)}
                       </span>
                     </div>
@@ -389,7 +390,7 @@ export default function Holding() {
                       refetch={refetch}
                     />
                     <button
-                      className="btn blue"
+                      className="btn blue flex-1 md:flex-none"
                       disabled={row1Disabled}
                       onClick={() => {
                         router.push('/');
@@ -399,7 +400,7 @@ export default function Holding() {
                     </button>
                   </OperationRowContainer>
 
-                  <div className="w-[3px] h-[56px] ml-[19px] bg-[#0000001A]" />
+                  <div className="w-[3px] h-[56px] ml-[19px] bg-[#0000001A] hidden md:flex" />
 
                   <OperationRowContainer
                     disabled={row2Disabled}
