@@ -77,7 +77,7 @@ export default async function RootLayout({
                   <ConnectWalletBtn />
                 </div>
               </header>
-              <main className="pt-[88px] flex flex-col">{children}</main>
+              <main className="pt-[60px] flex flex-col">{children}</main>
               <footer className="grow pt-10 md:pt-20 px-4 md:px-10 pb-20 bg-gradient-to-t from-[#F8FAFE] to-[#F8FAFE] bg-[#F9FAFB]">
                 <div className="flex justify-between items-start flex-col md:flex-row">
                   <div className="m-auto md:m-0">
