@@ -11,7 +11,7 @@ export const HowToJoinModal = (props: HowToJoinModalProps) => {
     <Dialog
       open={props.open}
       onClose={props.onClose}
-      bodyClassName="w-[1000px]"
+      bodyClassName="w-[1000px] rounded-t-lg md:rounded-none"
     >
       <div className="md:flex justify-between items-center bg-main hidden">
         <div className="ml-5 text-xl font-medium">How to join</div>

@@ -86,7 +86,7 @@ export default async function RootLayout({
                       Democratize Wall Street investment opportunities for all
                       investors.
                     </div>
-                    <div className="mt-7 flex items-center gap-3 flex-col md:flex-row w-[320px] md:w-auto m-auto md:m-0">
+                    <div className="mt-7 flex items-center gap-3 flex-col md:flex-row w-[320px] md:w-auto">
                       <a
                         href="https://discord.com/invite/uFF7VNF3"
                         target="_blank"

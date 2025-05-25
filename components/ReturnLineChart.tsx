@@ -54,7 +54,7 @@ export default function ReturnLineChart() {
   return (
     <div className="mt-7 bg-[#FFF]">
       <div className="p-4 md:p-10 flex items-start md:items-center justify-between flex-col md:flex-row">
-        <div className="text-lg font-medium text-primary max-w-[530px]">
+        <div className="text-sm md:text-lg font-medium text-primary max-w-[530px]">
           BCRED has delivered strong returns and low volatility since inception
           in January 2021
         </div>

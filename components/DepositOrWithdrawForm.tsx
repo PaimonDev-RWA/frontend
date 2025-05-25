@@ -737,37 +737,44 @@ export const DepositOrWithdrawForm = ({
           infoVisible ? 'md:max-w-[500px]' : 'md:max-w-[400px]',
         )}
       >
-        <div className="flex justify-start items-center gap-7 pt-5 px-5 border-b border-[#D9D9D9]">
-          <button
-            className={`btn px-0 pb-2 relative ${
-              type === 'deposit'
-                ? 'font-semibold'
-                : 'text-secondary font-medium'
-            }`}
-            onClick={() => setType('deposit')}
-          >
-            <div className="text-lg leading-[20px]">Deposit</div>
-            <div
-              className={`absolute bottom-[-1px] left-0 w-full h-px bg-[#000000] ${
-                type === 'deposit' ? 'opacity-100' : 'opacity-0'
+        <div className="flex justify-between items-center pt-5 px-5 border-b border-[#D9D9D9]">
+          <div className='flex gap-7'>
+            <button
+              className={`btn px-0 pb-4 md:pb-0 relative ${
+                type === 'deposit'
+                  ? 'font-semibold'
+                  : 'text-secondary font-medium'
               }`}
-            />
-          </button>
-          <button
-            className={`btn px-0 pb-2 relative ${
-              type === 'withdraw'
-                ? 'font-semibold'
-                : 'text-secondary font-medium'
-            }`}
-            onClick={() => setType('withdraw')}
-          >
-            <div className="text-lg leading-[20px]">Withdraw</div>{' '}
-            <div
-              className={`absolute bottom-[-1px] left-0 w-full h-px bg-[#000000] ${
-                type === 'withdraw' ? 'opacity-100' : 'opacity-0'
+              onClick={() => setType('deposit')}
+            >
+              <div className="text-lg leading-[20px]">Deposit</div>
+              <div
+                className={`absolute bottom-[-1px] left-0 w-full h-px bg-[#000000] ${
+                  type === 'deposit' ? 'opacity-100' : 'opacity-0'
+                }`}
+              />
+            </button>
+            <button
+              className={`btn px-0 pb-4 md:pb-0 relative ${
+                type === 'withdraw'
+                  ? 'font-semibold'
+                  : 'text-secondary font-medium'
               }`}
-            />
-          </button>
+              onClick={() => setType('withdraw')}
+            >
+              <div className="text-lg leading-[20px]">Withdraw</div>{' '}
+              <div
+                className={`absolute bottom-[-1px] left-0 w-full h-px bg-[#000000] ${
+                  type === 'withdraw' ? 'opacity-100' : 'opacity-0'
+                }`}
+              />
+            </button>
+          </div>
+          <div className='mb-4 md:hidden' onClick={onClose}>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path fillRule="evenodd" clipRule="evenodd" d="M18.3642 16.9497L16.95 18.364L12.0002 13.4142L7.05048 18.364L5.63627 16.9497L10.586 12L5.63627 7.05025L7.05048 5.63604L12.0002 10.5858L16.95 5.63604L18.3642 7.05025L13.4144 12L18.3642 16.9497Z" fill="black"/>
+            </svg>
+          </div>
         </div>
         <div className="flex-1 flex flex-col justify-between items-stretch gap-5 pt-7 px-5 pb-5">
           <div className="flex flex-col gap-2">

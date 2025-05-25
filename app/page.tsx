@@ -131,20 +131,20 @@ export default function Page() {
 
   return (
     <>
-      <div className="px-4 md:px-16 pt-6 pb-[380px] md:pb-[38px] mb-[30px] bg-no-repeat bg-bottom md:bg-right-bottom bg-[url(/images/deposit-title-bc-mobile.png)] md:bg-[url(/images/deposit-title-bc.png)] bg-[length:413px_413px] md:bg-[length:731px_551px] relative">
+      <div className="px-4 md:px-16 md:pt-6 pb-[380px] md:pb-[38px] mb-[30px] bg-no-repeat bg-bottom md:bg-right-bottom bg-[url(/images/deposit-title-bc-mobile.png)] md:bg-[url(/images/deposit-title-bc.png)] bg-[length:413px_413px] md:bg-[length:731px_551px] relative">
         <DepositNav color="#000000" />
         <div className="mt-10 md:mt-[100px] rounded-lg border border-[rgba(0, 0, 0, 0.1)] w-fit px-3 py-[6px] flex items-center gap-1">
           <BlackstoneLogo />
           <div className="text-2xl leading-[26px] font-semibold">HYD</div>
         </div>
-        <div className="text-[40px] md:text-[80px] leading-[87px] font-semibold pt-5 max-w-[685px]">
+        <div className="text-[40px] md:text-[80px] leading-[60px] md:leading-[87px] font-semibold pt-3 md:pt-5 max-w-[685px]">
           Paimon High Yield Token (HYD)
         </div>
         <div className="text-[20px] md:text-[28px] leading-[30px] font-medium pt-3 max-w-[685px]">
           Access Blackstone&apos;s Private Credit Fund
           (BCRED)—Institutional-Grade Private Credit, Now On-Chain
         </div>
-        <div className="text-[14px] md:text-base leading-[17px] text-secondary font-medium pt-10 max-w-[685px]">
+        <div className="text-[14px] md:text-base leading-[17px] text-secondary font-medium pt-5 md:pt-10 max-w-[685px]">
           BCRED delivers 10%+ historical annualized returns via high-quality
           senior secured loans to 500+ companies, uncorrelated to crypto or
           equities. With &lt;3% max drawdown and institutional-grade
@@ -217,7 +217,7 @@ export default function Page() {
             </NumCard>
             <NumCard title="Invest in Top Tier Private Credit Funds like BCRED">
               <div>
-                <div className="text-center text-4xl leading-[37px]">BCRED</div>
+                <div className="text-center text-[28px] md:text-4xl leading-[37px]">BCRED</div>
                 <div className="text-center text-lg leading-[19px]">
                   (Blackstone Private Credit Fund)
                 </div>
@@ -287,7 +287,7 @@ export default function Page() {
           <div className='ml-2'>Deposit</div>
         </div>
       </div>
-      <div className="bg-[#000] text-white text-center py-7 md:pt-16 md:pb-20 text-[28px] md:text-4xl font-semibold">
+      <div className="bg-[#000] text-white text-center py-7 md:pt-16 md:pb-20 text-xl md:text-4xl font-semibold">
         Why HYD Invests in BCRED?
       </div>
       <div className="bg-[#FFF] px-4 md:px-16 py-5 md:py-[68px]">
@@ -316,14 +316,14 @@ export default function Page() {
           (Data updated on 12/31/2024)
         </div>
       </div>
-      <div className="bg-[#2059FF] p-4 md:p-16 md:pt-12">
-        <div className="text-base md:text-3xl text-white font-semibold text-center">
+      <div className="bg-[#2059FF] p-4 pt-7 md:p-16 md:pt-12">
+        <div className="text-xl md:text-3xl text-white font-semibold text-center">
           Strong Return Throughout Market Cycles
         </div>
         <ReturnLineChart />
       </div>
-      <div className="bg-[#F0F0F0] p-4 md:p-16 md:pt-12 mt-1 md:mt-0">
-        <div className="text-[28px] md:text-3xl text-primary font-semibold text-center">
+      <div className="bg-[#F0F0F0] p-4 pt-7 md:p-16 md:pt-12 mt-1 md:mt-0">
+        <div className="text-xl md:text-3xl text-primary font-semibold text-center">
           Portfolio Characteristics
         </div>
         <div className="mt-8 flex flex-col items-stretch gap-5">
@@ -332,7 +332,7 @@ export default function Page() {
               <div className="text-xl font-semibold">Asset Allocation</div>
               <AssetAllocationPieChart data={intro?.assetAllocation} />
             </div>
-            <div className="flex-1 bg-paper min-h-[512px] flex flex-col items-center justify-center">
+            <div className="flex-1 bg-paper min-h-[512px] flex flex-col items-center justify-center pt-5 md:pt-0">
               <div className="text-xl font-semibold">
                 Top 5 Industries (FMV)
               </div>
