@@ -386,7 +386,7 @@ export default function Holding() {
                     </div>
                   }
                 >
-                  <div className='md:hidden flex items-center bg-white p-5 pb-2'>
+                  <div className='md:hidden flex items-center bg-white p-5 pb-2 overflow-auto'>
                     <div
                       className={clsx(
                         'md:w-[285px] grow-0 shrink-0 flex',
@@ -408,7 +408,7 @@ export default function Holding() {
                         </div>
                       </div>
                     </div>
-                    <div className="w-[20px] h-[3px] bg-[#0000001A]" />
+                    <div className="min-w-[20px] h-[3px] bg-[#0000001A]" />
                     <div
                       className={clsx(
                         'md:w-[285px] grow-0 shrink-0 flex',

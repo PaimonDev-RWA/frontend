@@ -68,7 +68,7 @@ export const OperationRowContainer = ({
           disabled ? 'opacity-30' : 'opacity-100',
         )}
       >
-        <div className="text-sm leading-[15px] text-secondary font-medium">
+        <div className="text-sm leading-[15px] text-secondary font-medium pt-2 md:pt-0">
           {column2Title}
         </div>
         <div className="flex items-center gap-2">

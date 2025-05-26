@@ -214,10 +214,17 @@ const ComingSoon: FC = () => {
       </div>
       <div className="bg-[#2059FF] min-h-[740px] flex flex-col md:flex-row md:gap-20 items-stretch px-4 md:px-0">
         <div className="relative flex-1 flex flex-col items-start bg-no-repeat bg-left-bottom md:bg-[url(/images/aircraft-foreground.svg)] md:bg-[length:680px_638px]">
-          <div className="z-10 pt-10 md:pl-16 text-[24px] md:text-4xl text-white font-semibold">
+          <div className="hidden md:flex z-10 pt-10 pl-16 text-4xl text-white font-semibold">
             Commercial Aircraft Asset
             <br />
             and Lease Terms
+          </div>
+          <div className="flex md:hidden z-10 pt-10 text-[24px] text-white font-semibold">
+            Commercial 
+            <br />
+            Aircraft Asset and
+            <br />
+            Lease Terms
           </div>
           <div className='md:hidden absolute right-[-20px] top-10'>
             <svg width="173" height="165" viewBox="0 0 173 165" fill="none" xmlns="http://www.w3.org/2000/svg">
