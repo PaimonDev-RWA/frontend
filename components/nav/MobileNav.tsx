@@ -109,7 +109,7 @@ export default function MobileNav() {
           </button>
         )}
       </div>
-      <div className='z-50 fixed top-[60px] flex-col left-0 h-full bg-white text-black w-full' style={{ display: isActive ? 'flex' : 'none' }}>
+      <div className='z-50 fixed top-[60px] flex-col left-0 pb-10 bg-[#F8FAFE] text-black w-full' style={{ display: isActive ? 'flex' : 'none' }}>
         <nav className='pt-6 mx-4'>
           <ul className="flex flex-col gap-4">
             {menuList.map((menu) => {
@@ -145,7 +145,7 @@ export default function MobileNav() {
                         )}
                         onClick={onClickMenu}
                       >
-                        <div>{menu.name}</div>
+                        <div className='text-xl md:text-base'>{menu.name}</div>
                         <div className={clsx(menu.url === '/' ? 'rotate-[-90deg]' : '')}>
                           <svg
                             xmlns="http://www.w3.org/2000/svg"
@@ -170,12 +170,6 @@ export default function MobileNav() {
             })}
           </ul>
         </nav>
-
-        <div className='px-4 fixed w-full bottom-10'>
-          <button className="w-full btn bg-transparent text-base px-4 h-10 border">
-            Contact us
-          </button>
-        </div>
       </div>
     </header>
   );

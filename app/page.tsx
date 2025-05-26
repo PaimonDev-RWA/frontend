@@ -31,7 +31,7 @@ function NumCard({
   return (
     <div className="min-h-[160px] md:min-h-[186px] bg-[#0000000F] p-7 flex flex-col justify-center items-center gap-2 flex-1 self-stretch">
       <div className="text-[#1539A3] font-semibold text-[28px] md:text-4xl">{children}</div>
-      <div className="text-[#000] font-medium text-sm leading-[15px]">
+      <div className="text-center text-[#000] font-medium text-sm leading-[15px]">
         {title}
       </div>
     </div>

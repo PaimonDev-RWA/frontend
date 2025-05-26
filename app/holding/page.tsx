@@ -22,6 +22,7 @@ import { useWalletStore } from '@dodoex/wallet-web3';
 import { formatTokenAmountNumber } from '@dodoex/widgets';
 import { useQuery } from '@tanstack/react-query';
 import BigNumber from 'bignumber.js';
+import clsx from 'clsx';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
@@ -55,7 +56,7 @@ export default function Holding() {
     (typeof filterList)[number]['id'] | null
   >('All');
   const [productId, setProductId] = useState<number | null>(null);
-
+  const [cardActive, setCardActive] = useState(0);
   const {
     data: { data: productList },
   } = useQuery<ProductListI>({
@@ -281,7 +282,89 @@ export default function Holding() {
                     `1e${isDeposit ? config.USDCMock.decimals : config.RWAToken.decimals}`,
                   )
                 : null;
-
+              const icon1 = row1Ended ? (
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="25"
+                    viewBox="0 0 24 25"
+                    fill="none"
+                  >
+                    <path
+                      d="M9.54998 18.5L3.84998 12.8L5.27498 11.375L9.54998 15.65L18.725 6.47498L20.15 7.89998L9.54998 18.5Z"
+                      fill={isDeposit ? '#3CA26F' : '#EFAF09'}
+                    />
+                  </svg>
+                ) : isDeposit ? (
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 25"
+                    fill="none"
+                  >
+                    <path
+                      d="M21 12.5C21 13.75 20.7625 14.9208 20.2875 16.0125C19.8125 17.1042 19.1708 18.0542 18.3625 18.8625C17.5542 19.6708 16.6042 20.3125 15.5125 20.7875C14.4208 21.2625 13.25 21.5 12 21.5C10.75 21.5 9.57917 21.2625 8.4875 20.7875C7.39583 20.3125 6.44583 19.6708 5.6375 18.8625C4.82917 18.0542 4.1875 17.1042 3.7125 16.0125C3.2375 14.9208 3 13.75 3 12.5L5 12.5C5 14.45 5.67917 16.1042 7.0375 17.4625C8.39583 18.8208 10.05 19.5 12 19.5C13.95 19.5 15.6042 18.8208 16.9625 17.4625C18.3208 16.1042 19 14.45 19 12.5L21 12.5Z"
+                      fill="#3CA26F"
+                    />
+                    <path
+                      d="M8.42891 9.1L7.00391 10.5L12.0039 15.5L17.0039 10.5L15.6039 9.1L13.0039 11.675L13.0039 3.5L11.0039 3.5L11.0039 11.675L8.42891 9.1Z"
+                      fill="#3CA26F"
+                    />
+                  </svg>
+                ) : (
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                  >
+                    <path
+                      d="M21 12C21 13.25 20.7625 14.4208 20.2875 15.5125C19.8125 16.6042 19.1708 17.5542 18.3625 18.3625C17.5542 19.1708 16.6042 19.8125 15.5125 20.2875C14.4208 20.7625 13.25 21 12 21C10.75 21 9.57917 20.7625 8.4875 20.2875C7.39583 19.8125 6.44583 19.1708 5.6375 18.3625C4.82917 17.5542 4.1875 16.6042 3.7125 15.5125C3.2375 14.4208 3 13.25 3 12L5 12C5 13.95 5.67917 15.6042 7.0375 16.9625C8.39583 18.3208 10.05 19 12 19C13.95 19 15.6042 18.3208 16.9625 16.9625C18.3208 15.6042 19 13.95 19 12L21 12Z"
+                      fill="#EFAF09"
+                    />
+                    <path
+                      d="M15.575 9.4L17 8L12 3L7 8L8.4 9.4L11 6.825V15H13V6.825L15.575 9.4Z"
+                      fill="#EFAF09"
+                    />
+                  </svg>
+                )
+              const icon2 =  isDeposit ? (
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="25"
+                  viewBox="0 0 24 25"
+                  fill="none"
+                >
+                  <path
+                    d="M21 12.5C21 13.75 20.7625 14.9208 20.2875 16.0125C19.8125 17.1042 19.1708 18.0542 18.3625 18.8625C17.5542 19.6708 16.6042 20.3125 15.5125 20.7875C14.4208 21.2625 13.25 21.5 12 21.5C10.75 21.5 9.57917 21.2625 8.4875 20.7875C7.39583 20.3125 6.44583 19.6708 5.6375 18.8625C4.82917 18.0542 4.1875 17.1042 3.7125 16.0125C3.2375 14.9208 3 13.75 3 12.5L5 12.5C5 14.45 5.67917 16.1042 7.0375 17.4625C8.39583 18.8208 10.05 19.5 12 19.5C13.95 19.5 15.6042 18.8208 16.9625 17.4625C18.3208 16.1042 19 14.45 19 12.5L21 12.5Z"
+                    fill="#3CA26F"
+                  />
+                  <path
+                    d="M8.42891 9.1L7.00391 10.5L12.0039 15.5L17.0039 10.5L15.6039 9.1L13.0039 11.675L13.0039 3.5L11.0039 3.5L11.0039 11.675L8.42891 9.1Z"
+                    fill="#3CA26F"
+                  />
+                </svg>
+              ) : (
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="25"
+                  viewBox="0 0 24 25"
+                  fill="none"
+                >
+                  <path
+                    d="M21 12.5C21 13.75 20.7625 14.9208 20.2875 16.0125C19.8125 17.1042 19.1708 18.0542 18.3625 18.8625C17.5542 19.6708 16.6042 20.3125 15.5125 20.7875C14.4208 21.2625 13.25 21.5 12 21.5C10.75 21.5 9.57917 21.2625 8.4875 20.7875C7.39583 20.3125 6.44583 19.6708 5.6375 18.8625C4.82917 18.0542 4.1875 17.1042 3.7125 16.0125C3.2375 14.9208 3 13.75 3 12.5L5 12.5C5 14.45 5.67917 16.1042 7.0375 17.4625C8.39583 18.8208 10.05 19.5 12 19.5C13.95 19.5 15.6042 18.8208 16.9625 17.4625C18.3208 16.1042 19 14.45 19 12.5L21 12.5Z"
+                    fill="#EFAF09"
+                  />
+                  <path
+                    d="M15.575 9.9L17 8.5L12 3.5L7 8.5L8.4 9.9L11 7.325V15.5H13V7.325L15.575 9.9Z"
+                    fill="#EFAF09"
+                  />
+                </svg>
+              )
               return (
                 <CardContainer
                   key={`${item.productId}-${item.startTime}`}
@@ -303,63 +386,60 @@ export default function Holding() {
                     </div>
                   }
                 >
+                  <div className='md:hidden flex items-center bg-white p-5 pb-2'>
+                    <div
+                      className={clsx(
+                        'md:w-[285px] grow-0 shrink-0 flex',
+                        cardActive === 0 ? '' : 'opacity-30',
+                      )}
+                      onClick={() => setCardActive(0)}
+                    >
+                      <div
+                        className="pl-2 py-2 pr-4 rounded-[18px] flex items-center justify-start gap-2"
+                        style={{
+                          backgroundColor: cardActive === 0 ? 'rgba(239, 175, 9, 0.1)' : 'rgba(0, 0, 0, 0.1)',
+                        }}
+                      >
+                        {icon1}
+                        <div className="text-base leading-[17px] text-primary font-medium">
+                          {isDeposit
+                            ? `Deposit ${config?.USDCMock.symbol ?? '-'}`
+                            : 'Request Withdraw'}
+                        </div>
+                      </div>
+                    </div>
+                    <div className="w-[20px] h-[3px] bg-[#0000001A]" />
+                    <div
+                      className={clsx(
+                        'md:w-[285px] grow-0 shrink-0 flex',
+                        cardActive === 1 ? '' : 'opacity-30',
+                      )}
+                      onClick={() => setCardActive(1)}
+                    >
+                      <div
+                        className="pl-2 py-2 pr-4 rounded-[18px] flex items-center justify-start gap-2"
+                        style={{
+                          backgroundColor: cardActive === 1 ? 'rgba(239, 175, 9, 0.1)' : 'rgba(0, 0, 0, 0.1)',
+                        }}
+                      >
+                        {icon1}
+                        <div className="text-base leading-[17px] text-primary font-medium">
+                          {isDeposit
+                            ? `Deposit ${config?.USDCMock.symbol ?? '-'}`
+                            : 'Request Withdraw'}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                   <OperationRowContainer
+                    active={cardActive === 0}
                     disabled={row1Disabled}
                     title={
                       isDeposit
                         ? `Deposit ${config?.USDCMock.symbol ?? '-'}`
                         : 'Request Withdraw'
                     }
-                    icon={
-                      row1Ended ? (
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="24"
-                          height="25"
-                          viewBox="0 0 24 25"
-                          fill="none"
-                        >
-                          <path
-                            d="M9.54998 18.5L3.84998 12.8L5.27498 11.375L9.54998 15.65L18.725 6.47498L20.15 7.89998L9.54998 18.5Z"
-                            fill={isDeposit ? '#3CA26F' : '#EFAF09'}
-                          />
-                        </svg>
-                      ) : isDeposit ? (
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="24"
-                          height="24"
-                          viewBox="0 0 24 25"
-                          fill="none"
-                        >
-                          <path
-                            d="M21 12.5C21 13.75 20.7625 14.9208 20.2875 16.0125C19.8125 17.1042 19.1708 18.0542 18.3625 18.8625C17.5542 19.6708 16.6042 20.3125 15.5125 20.7875C14.4208 21.2625 13.25 21.5 12 21.5C10.75 21.5 9.57917 21.2625 8.4875 20.7875C7.39583 20.3125 6.44583 19.6708 5.6375 18.8625C4.82917 18.0542 4.1875 17.1042 3.7125 16.0125C3.2375 14.9208 3 13.75 3 12.5L5 12.5C5 14.45 5.67917 16.1042 7.0375 17.4625C8.39583 18.8208 10.05 19.5 12 19.5C13.95 19.5 15.6042 18.8208 16.9625 17.4625C18.3208 16.1042 19 14.45 19 12.5L21 12.5Z"
-                            fill="#3CA26F"
-                          />
-                          <path
-                            d="M8.42891 9.1L7.00391 10.5L12.0039 15.5L17.0039 10.5L15.6039 9.1L13.0039 11.675L13.0039 3.5L11.0039 3.5L11.0039 11.675L8.42891 9.1Z"
-                            fill="#3CA26F"
-                          />
-                        </svg>
-                      ) : (
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="24"
-                          height="24"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                        >
-                          <path
-                            d="M21 12C21 13.25 20.7625 14.4208 20.2875 15.5125C19.8125 16.6042 19.1708 17.5542 18.3625 18.3625C17.5542 19.1708 16.6042 19.8125 15.5125 20.2875C14.4208 20.7625 13.25 21 12 21C10.75 21 9.57917 20.7625 8.4875 20.2875C7.39583 19.8125 6.44583 19.1708 5.6375 18.3625C4.82917 17.5542 4.1875 16.6042 3.7125 15.5125C3.2375 14.4208 3 13.25 3 12L5 12C5 13.95 5.67917 15.6042 7.0375 16.9625C8.39583 18.3208 10.05 19 12 19C13.95 19 15.6042 18.3208 16.9625 16.9625C18.3208 15.6042 19 13.95 19 12L21 12Z"
-                            fill="#EFAF09"
-                          />
-                          <path
-                            d="M15.575 9.4L17 8L12 3L7 8L8.4 9.4L11 6.825V15H13V6.825L15.575 9.4Z"
-                            fill="#EFAF09"
-                          />
-                        </svg>
-                      )
-                    }
+                    icon={icon1}
                     backgroundColor={isDeposit ? '#3CA26F1A' : '#EFAF091A'}
                     column1Title={
                       isDeposit ? 'Deposit ends in' : 'Request ends in'
@@ -402,49 +482,14 @@ export default function Holding() {
                   <div className="w-[3px] h-[56px] ml-[19px] bg-[#0000001A] hidden md:flex" />
 
                   <OperationRowContainer
+                    active={cardActive === 1}
                     disabled={row2Disabled}
                     title={
                       isDeposit
                         ? `Claim ${config?.RWAToken.symbol ?? '-'}`
                         : `Claim ${config?.USDCMock.symbol ?? '-'}`
                     }
-                    icon={
-                      isDeposit ? (
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="24"
-                          height="25"
-                          viewBox="0 0 24 25"
-                          fill="none"
-                        >
-                          <path
-                            d="M21 12.5C21 13.75 20.7625 14.9208 20.2875 16.0125C19.8125 17.1042 19.1708 18.0542 18.3625 18.8625C17.5542 19.6708 16.6042 20.3125 15.5125 20.7875C14.4208 21.2625 13.25 21.5 12 21.5C10.75 21.5 9.57917 21.2625 8.4875 20.7875C7.39583 20.3125 6.44583 19.6708 5.6375 18.8625C4.82917 18.0542 4.1875 17.1042 3.7125 16.0125C3.2375 14.9208 3 13.75 3 12.5L5 12.5C5 14.45 5.67917 16.1042 7.0375 17.4625C8.39583 18.8208 10.05 19.5 12 19.5C13.95 19.5 15.6042 18.8208 16.9625 17.4625C18.3208 16.1042 19 14.45 19 12.5L21 12.5Z"
-                            fill="#3CA26F"
-                          />
-                          <path
-                            d="M8.42891 9.1L7.00391 10.5L12.0039 15.5L17.0039 10.5L15.6039 9.1L13.0039 11.675L13.0039 3.5L11.0039 3.5L11.0039 11.675L8.42891 9.1Z"
-                            fill="#3CA26F"
-                          />
-                        </svg>
-                      ) : (
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="24"
-                          height="25"
-                          viewBox="0 0 24 25"
-                          fill="none"
-                        >
-                          <path
-                            d="M21 12.5C21 13.75 20.7625 14.9208 20.2875 16.0125C19.8125 17.1042 19.1708 18.0542 18.3625 18.8625C17.5542 19.6708 16.6042 20.3125 15.5125 20.7875C14.4208 21.2625 13.25 21.5 12 21.5C10.75 21.5 9.57917 21.2625 8.4875 20.7875C7.39583 20.3125 6.44583 19.6708 5.6375 18.8625C4.82917 18.0542 4.1875 17.1042 3.7125 16.0125C3.2375 14.9208 3 13.75 3 12.5L5 12.5C5 14.45 5.67917 16.1042 7.0375 17.4625C8.39583 18.8208 10.05 19.5 12 19.5C13.95 19.5 15.6042 18.8208 16.9625 17.4625C18.3208 16.1042 19 14.45 19 12.5L21 12.5Z"
-                            fill="#EFAF09"
-                          />
-                          <path
-                            d="M15.575 9.9L17 8.5L12 3.5L7 8.5L8.4 9.9L11 7.325V15.5H13V7.325L15.575 9.9Z"
-                            fill="#EFAF09"
-                          />
-                        </svg>
-                      )
-                    }
+                    icon={icon2}
                     backgroundColor={
                       row2NotStarted
                         ? '#0000001A'

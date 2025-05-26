@@ -128,7 +128,7 @@ export const UserTotalPortfolioValueChart = ({
             &nbsp;USDC
           </div>
           <div className="flex md:flex-col items-center md:items-start flex-row">
-            <div className="text-base font-medium text-secondary">
+            <div className="text-xs md:text-base font-medium text-secondary mr-1 md:mr-0">
               {chartData[chartData.length - 1].date}
             </div>
             <div className="text-sm font-medium text-[#3CA26F]">
@@ -183,7 +183,7 @@ export const UserTotalPortfolioValueChart = ({
             />
           </svg>
         </button>
-        <div className="w-full h-[160px] flex justify-end items-center gap-12">
+        <div className="w-full mt-2 md:mt-0 md:h-[160px] flex flex-col md:flex-row justify-end items-center gap-12">
           {chartType === 'line' && (
             <LineChart
               sx={{
@@ -307,7 +307,7 @@ export const UserTotalPortfolioValueChart = ({
                   height={160}
                 />
               </div>
-              <div className="flex flex-col items-end gap-3">
+              <div className="flex flex-col md:items-end gap-3 w-full md:w-auto">
                 {pieData.map((item) => {
                   return (
                     <div key={item.label} className="flex items-center gap-5">

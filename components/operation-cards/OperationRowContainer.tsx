@@ -13,6 +13,7 @@ export interface OperationRowContainerProps {
   column2Value: React.ReactNode;
   children: React.ReactNode;
   backgroundColor: string;
+  active?: boolean;
 }
 
 export const OperationRowContainer = ({
@@ -26,12 +27,13 @@ export const OperationRowContainer = ({
   column2Value,
   children,
   backgroundColor,
+  active
 }: OperationRowContainerProps) => {
   return (
-    <div className="flex items-start md:items-center gap-3 flex-col md:flex-row mb-5 md:mb-0 bg-white md:bg-transparent p-5 md:p-0">
+    <div className={clsx("items-start md:items-center gap-3 flex-col md:flex-row bg-white md:bg-transparent p-5 md:p-0", active ? 'flex' : 'hidden md:flex')}>
       <div
         className={clsx(
-          'md:w-[285px] grow-0 shrink-0 flex',
+          'md:w-[285px] grow-0 shrink-0 hidden md:flex',
           disabled ? 'opacity-30' : 'opacity-100',
         )}
       >
@@ -84,7 +86,7 @@ export const OperationRowContainer = ({
           </div>
         </div>
       </div>
-      <div className="md:ml-auto grow shrink flex items-center justify-end gap-2 w-full md:w-auto">
+      <div className="md:ml-auto grow shrink flex items-center justify-end gap-2 w-full md:w-auto mt-7 md:mt-0">
         {children}
       </div>
     </div>
