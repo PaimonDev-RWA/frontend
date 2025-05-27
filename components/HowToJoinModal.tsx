@@ -11,9 +11,9 @@ export const HowToJoinModal = (props: HowToJoinModalProps) => {
     <Dialog
       open={props.open}
       onClose={props.onClose}
-      bodyClassName="w-[1000px]"
+      bodyClassName="w-[1000px] rounded-t-lg md:rounded-none"
     >
-      <div className="flex justify-between items-center bg-main">
+      <div className="md:flex justify-between items-center bg-main hidden">
         <div className="ml-5 text-xl font-medium">How to join</div>
         <button className="btn bg-[#2059FF] h-12 w-12" onClick={props.onClose}>
           <svg
@@ -32,8 +32,8 @@ export const HowToJoinModal = (props: HowToJoinModalProps) => {
       </div>
       <div className="bg-[#D9D9D9] h-px w-full" />
       <div className="overflow-y-auto">
-        <div className="p-10 bg-main flex items-center">{props.children}</div>
-        <div className="bg-[#D8D8D8] px-10 py-7 text-base leading-[17px] font-medium text-secondary">
+        <div className="md:p-10 bg-main flex items-center">{props.children}</div>
+        <div className="bg-[#D8D8D8] px-10 py-7 text-base leading-[17px] font-medium text-secondary hidden md:flex">
           *Because the fund invests in less liquid real-world assets, it must
           align subscription and redemption dates with the timing of Net Asset
           Value (NAV) calculations. Subscriptions happen monthly, and

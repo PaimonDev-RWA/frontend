@@ -21,6 +21,7 @@ import Image from 'next/image';
 import { Suspense } from 'react';
 import { getI18nInstance } from '../providers/i18n/appRouterI18n';
 import './globals.css';
+import MobileNav from '@/components/nav/MobileNav';
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -56,10 +57,11 @@ export default async function RootLayout({
         >
           <Suspense>
             <ClientProvider>
-              <header className="fixed inset-x-0 top-0 z-10 bg-main flex justify-end items-center px-16 py-6 text-base shadow-sm">
+              <header className="fixed inset-x-0 top-0 z-10 bg-main flex justify-end items-center px-4 md:px-16 md:py-6 text-base shadow-sm h-[60px] md:h-auto">
                 <TopNav />
+                <MobileNav />
 
-                <div className="flex items-center gap-2">
+                <div className="md:flex items-center gap-2 hidden">
                   <button
                     className="btn gap-2 bg-paperDarkContrast text-sm h-10 pr-4"
                     disabled
@@ -75,48 +77,50 @@ export default async function RootLayout({
                   <ConnectWalletBtn />
                 </div>
               </header>
-              <main className="pt-[88px] flex flex-col">{children}</main>
-              <footer className="grow pt-20 px-10 pb-20 bg-gradient-to-t from-[#F8FAFE] to-[#F8FAFE] bg-[#F9FAFB]">
-                <div className="flex justify-between items-start">
-                  <div className="">
-                    <LogoAndText style={{ width: 156, height: 32 }} />
-                    <div className="mt-4 w-[320px] text-base text-secondary">
+              <main className="pt-[60px] md:pt-[88px] flex flex-col">{children}</main>
+              <footer className="grow pt-10 md:pt-20 px-4 md:px-10 pb-20 bg-gradient-to-t from-[#F8FAFE] to-[#F8FAFE] bg-[#F9FAFB]">
+                <div className="flex justify-between items-start flex-col md:flex-row">
+                  <div className="m-auto md:m-0">
+                    <LogoAndText className="hidden md:block" style={{ width: 156, height: 32 }} />
+                    <div className="mt-4 w-auto md:w-[320px] text-sm md:text-base text-secondary">
                       Democratize Wall Street investment opportunities for all
                       investors.
                     </div>
-                    <div className="mt-7 flex items-center gap-3">
+                    <div className="mt-7 flex items-center gap-3 flex-col md:flex-row w-[320px] md:w-auto">
                       <a
                         href="https://discord.com/invite/uFF7VNF3"
                         target="_blank"
-                        className="px-4 h-8 flex items-center justify-center gap-2 bg-[#0000000A] rounded-full hover:bg-[#000]/10 text-base font-semibold"
+                        className="px-4 h-8 flex items-center justify-center gap-2 bg-[#0000000A] rounded-full hover:bg-[#000]/10 text-base font-semibold w-full md:w-auto"
                       >
                         <DiscordLogo />
                         Have questions? Contact us
                       </a>
-                      <a
-                        href="https://x.com/Paimon_Finance"
-                        target="_blank"
-                        className="w-8 h-8 flex items-center justify-center bg-[#0000000A] rounded-full hover:bg-[#000]/10"
-                      >
-                        <XLogo />
-                      </a>
-                      <a
-                        href="https://t.me/paimon_rwa"
-                        target="_blank"
-                        className="w-8 h-8 flex items-center justify-center bg-[#0000000A] rounded-full hover:bg-[#000]/10"
-                      >
-                        <TelegramLogo />
-                      </a>
-                      <a
-                        href="https://medium.com/@Paimon.Finance"
-                        target="_blank"
-                        className="w-8 h-8 flex items-center justify-center bg-[#0000000A] rounded-full hover:bg-[#000]/10"
-                      >
-                        <MediumLogo />
-                      </a>
+                      <div className='flex gap-3 w-full justify-between md:w-auto'>
+                        <a
+                          href="https://x.com/Paimon_Finance"
+                          target="_blank"
+                          className="flex-1 md:w-8 h-8 flex items-center justify-center bg-[#0000000A] rounded-full hover:bg-[#000]/10"
+                        >
+                          <XLogo />
+                        </a>
+                        <a
+                          href="https://t.me/paimon_rwa"
+                          target="_blank"
+                          className="flex-1 md:w-8 h-8 flex items-center justify-center bg-[#0000000A] rounded-full hover:bg-[#000]/10"
+                        >
+                          <TelegramLogo />
+                        </a>
+                        <a
+                          href="https://medium.com/@Paimon.Finance"
+                          target="_blank"
+                          className="flex-1 md:w-8 h-8 flex items-center justify-center bg-[#0000000A] rounded-full hover:bg-[#000]/10"
+                        >
+                          <MediumLogo />
+                        </a>
+                      </div>
                     </div>
                   </div>
-                  <div className="flex items-start gap-16">
+                  <div className="flex items-start gap-16 flex-col md:flex-row mt-16 md:mt-0">
                     <div className="flex flex-col items-start gap-7">
                       <div className="text-base font-semibold text-primary">
                         Products

@@ -221,7 +221,7 @@ export const ClaimModal = ({
   return (
     <>
       <button
-        className="btn blue"
+        className="btn blue flex-1 md:flex-none"
         disabled={disabled || claimBalanceDisabled}
         onClick={() => {
           setClaimDialogOpen(true);

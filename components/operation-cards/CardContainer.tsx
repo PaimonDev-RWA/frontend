@@ -16,8 +16,8 @@ export const CardContainer = ({
   children,
 }: CardContainerProps) => {
   return (
-    <div className="bg-[#FFFFFF]">
-      <div className="flex items-center justify-between px-7 pt-5 pb-[19px] border-b border-[#D9D9D9]">
+    <div className="md:bg-[#FFFFFF]">
+      <div className="bg-white md:bg-transparent flex md:items-center justify-between px-5 md:px-7 pt-5 pb-[19px] border-b border-[#D9D9D9] flex-col md:flex-row">
         <div className="flex items-center gap-2">
           <div className="flex items-end">
             {productLogo}
@@ -25,12 +25,12 @@ export const CardContainer = ({
           </div>
           <div className="flex flex-col items-start gap-1">
             {productFullname}
-            {chainName}
+            <div className="hidden md:flex">{chainName}</div>
+            <div className="flex md:hidden">{cardTopRight}</div>
           </div>
         </div>
-        {cardTopRight}
       </div>
-      <div className="px-7 py-10">{children}</div>
+      <div className="md:px-7 md:py-10">{children}</div>
     </div>
   );
 };

@@ -50,7 +50,7 @@ export const QAGroup = () => {
     <div className="mt-7 space-y-5">
       {Object.keys(qaGroup).map((group, index) => {
         return <div className='py-7 border-b last:border-0' key={index}>
-          <div className='flex items-center text-2xl text-primary font-semibold text-start'>
+          <div className='flex items-center  text-base md:text-2xl text-primary font-semibold text-start'>
             <div className='w-2 h-2 bg-[#2059FF] mr-3'></div>
             {group}
           </div>
