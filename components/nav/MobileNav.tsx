@@ -4,12 +4,13 @@ import { getMenuList } from '@/constants/menuList';
 import clsx from 'clsx';
 import ProgressLink from '../ProgressLink';
 import { useCallback, useState } from 'react';
-import { ChainConfig, SINGLE_CHAIN_NAME } from '@/constants/config';
+import { ChainConfig } from '@/constants/config';
 import Image from 'next/image';
 import ConnectWalletBtn from '../walletConnect/ConnectWalletBtn';
 import { useKYC } from '@/providers/KYCProvider';
 import { usePathname, useRouter } from 'next/navigation';
 import { Loading } from '@dodoex/icons';
+import { MenuItem } from './type';
 
 export default function MobileNav() {
   const menuList = getMenuList();
@@ -163,7 +164,7 @@ export default function MobileNav() {
                         </div>
                       </ProgressLink>
                     </li>
-                    {menu.url === '/' && <DepositNavItems onClickMenu={onClickMenu}/>}
+                    <NavMenuItems onClickMenu={onClickMenu} menus={menu.menus}/>
                   </>
                 );
               }
@@ -176,28 +177,14 @@ export default function MobileNav() {
   );
 }
 
-const depositMenuList = [
-  {
-    name: 'Paimon High Yield Token (HYD)',
-    url: '/',
-  },
-  {
-    name: 'Paimon A320 Leasing Token',
-    url: '/aircraft',
-  },
-  {
-    name: 'Paimon Car Dealer Loan Token',
-    url: '#',
-  },
-];
-
-function DepositNavItems({ onClickMenu }: { onClickMenu: () => void }) {
+function NavMenuItems({ onClickMenu, menus }: { onClickMenu: () => void; menus?: MenuItem[] }) {
+  if (!menus) return null;
   const pathname = usePathname();
   return <div className='flex flex-col gap-4'>
-    {depositMenuList.map(menu => {
+    {menus.map(menu => {
       return (
         <ProgressLink
-          href={menu.url}
+          href={menu.url ?? ''}
           className={clsx(
             'relative z-[1] flex items-center text-base font-medium justify-between flex-1 pl-3', 
             menu.url === '#' ? 'text-secondary' : '',

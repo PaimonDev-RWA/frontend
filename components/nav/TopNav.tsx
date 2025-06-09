@@ -5,10 +5,14 @@ import { getMenuList } from '@/constants/menuList';
 import clsx from 'clsx';
 import { usePathname } from 'next/navigation';
 import ProgressLink from '../ProgressLink';
+import { useCallback, useState } from 'react';
+import { MenuItem } from './type';
 
 export default function TopNav({ onClose }: { onClose?: () => void }) {
   const menuList = getMenuList();
   const pathname = usePathname();
+  const [isActive, setIsActive] = useState(false);
+  const onClickMenu = useCallback(() => setIsActive(!isActive), [isActive]);
 
   return (
     <div className="grow flex-row items-center gap-5 hidden md:flex">
@@ -78,7 +82,7 @@ export default function TopNav({ onClose }: { onClose?: () => void }) {
                     </div>
                   )}
                   <ProgressLink
-                    href={menu.url}
+                    href={menu.isFolder ? '' : menu.url}
                     className={clsx(
                       'relative z-[1] flex items-center gap-2 px-2 py-1 font-semibold rounded-lg text-lg',
                       active ? 'text-primary' : 'text-secondary',
@@ -87,11 +91,28 @@ export default function TopNav({ onClose }: { onClose?: () => void }) {
                         ? 'hover:text-contrastText'
                         : 'hover:bg-hover hover:text-primary',
                     )}
-                    onClick={() => onClose?.()}
+                    onClick={menu.isFolder ? onClickMenu : undefined}
                   >
                     {menu.name}
+                    {menu.isFolder && <div className={clsx(isActive ? 'rotate-[-90deg]' : 'rotate-[90deg]')}>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 18 18"
+                        fill="none"
+                      >
+                        <path
+                          d="M9.45024 9L6.00024 5.55L7.05024 4.5L11.5502 9L7.05024 13.5L6.00024 12.45L9.45024 9Z"
+                          fill="#000"
+                        />
+                      </svg>
+                    </div>}
                   </ProgressLink>
-                </li>
+                  
+                  <NavMenuItems onClickMenu={onClickMenu} menus={menu.menus} isActive={isActive}/>
+                  {isActive ? <div className='fixed left-0 right-0 top-0 bottom-0 h-full w-full' onClick={onClickMenu}></div> : undefined}
+                </li>  
               );
             }
             return null;
@@ -100,4 +121,27 @@ export default function TopNav({ onClose }: { onClose?: () => void }) {
       </nav>
     </div>
   );
+}
+
+function NavMenuItems({ onClickMenu, menus, isActive }: { onClickMenu: () => void; menus?: MenuItem[]; isActive: boolean }) {
+  if (!menus || !isActive) return null;
+  const pathname = usePathname();
+  return <div className='absolute flex flex-wrap flex-col gap-4 bg-white w-[772px] h-[204px] p-5 top-12 rounded-lg' style={{ boxShadow:' 0px 4px 8px 0px rgba(0, 0, 0, 0.1)' }}>
+    {menus.map(menu => {
+      return (
+        <ProgressLink
+          href={menu.url ?? ''}
+          className={clsx(
+            'relative z-[1] flex flex-col text-base flex-1 max-w-[360px] max-h-[75px] px-5 py-3 hover:bg-[#0000000A]', 
+            menu.url === '#' ? 'text-secondary' : '',
+            pathname === menu.url ? 'text-active' : ''
+          )}
+          onClick={onClickMenu}
+        >
+          <div className='text-base font-bold'>{menu.name}</div>
+          <div className={clsx('text-xs', pathname === menu.url ? 'text-active': 'text-secondary')}>{menu.desc}</div>
+        </ProgressLink>
+      )
+    })}
+  </div>
 }

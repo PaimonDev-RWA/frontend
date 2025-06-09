@@ -112,9 +112,6 @@ const ComingSoon: FC = () => {
 
   return (
     <>
-      <div className={`hidden md:flex bg-main px-16 pt-6 pb-6`}>
-        <DepositNav color="#000000" />
-      </div>
       <div className="pt-10 md:px-16 md:pb-[314px] flex flex-col md:flex-row items-start justify-between bg-no-repeat bg-bottom md:bg-[url(/images/airbus-a320.png)] md:bg-[length:1199px_388px]">
         <div className="md:px-0 px-4 text-[40px] md:text-[80px] leading-[44px] md:leading-[87px] font-semibold">
           Airbus A320

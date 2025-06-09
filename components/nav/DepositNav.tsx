@@ -31,9 +31,7 @@ export const DepositNav = ({ color }: DepositNavProps) => {
               'flex flex-col gap-2 text-xl hover:opacity-100',
               isActive ? 'opacity-100 font-bold' : 'opacity-50 font-normal',
             )}
-            style={{
-              color,
-            }}
+            style={{ color }}
           >
             <div>{menu.label}</div>
             <div

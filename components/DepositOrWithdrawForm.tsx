@@ -740,7 +740,7 @@ export const DepositOrWithdrawForm = ({
         <div className="flex justify-between items-center pt-5 px-5 border-b border-[#D9D9D9]">
           <div className='flex gap-7'>
             <button
-              className={`btn px-0 pb-4 md:pb-0 relative ${
+              className={`btn px-0 pb-4 md:pb-5 relative ${
                 type === 'deposit'
                   ? 'font-semibold'
                   : 'text-secondary font-medium'
@@ -755,7 +755,7 @@ export const DepositOrWithdrawForm = ({
               />
             </button>
             <button
-              className={`btn px-0 pb-4 md:pb-0 relative ${
+              className={`btn px-0 pb-4 md:pb-5 relative ${
                 type === 'withdraw'
                   ? 'font-semibold'
                   : 'text-secondary font-medium'

@@ -7,4 +7,7 @@ export interface MenuItem {
   icon: NonNullable<React.ReactNode>;
   isOuterLink?: boolean;
   hoverBgImage?: React.ReactNode;
+  isFolder?: boolean;
+  desc?: string;
+  menus?: MenuItem[]
 }
