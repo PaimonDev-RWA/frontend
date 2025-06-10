@@ -7,7 +7,6 @@ import { usePathname } from 'next/navigation';
 import ProgressLink from '../ProgressLink';
 import { useCallback, useState } from 'react';
 import { MenuItem } from './type';
-import { Box } from '@dodoex/components';
 
 export default function TopNav({ onClose }: { onClose?: () => void }) {
   const menuList = getMenuList();
@@ -72,7 +71,7 @@ export default function TopNav({ onClose }: { onClose?: () => void }) {
               const active =
                 pathname === menu.url ||
                 (pathname === '/aircraft' && menu.url === '/');
-              const MenuElement = menu.isFolder ? Box : ProgressLink;
+              const MenuElement = menu.isFolder ? 'div' : ProgressLink;
               return (
                 <li
                   className="relative [&:hover_.hover-bg]:inline-block"
