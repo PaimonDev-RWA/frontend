@@ -7,6 +7,7 @@ import { usePathname } from 'next/navigation';
 import ProgressLink from '../ProgressLink';
 import { useCallback, useState } from 'react';
 import { MenuItem } from './type';
+import { Box } from '@dodoex/components';
 
 export default function TopNav({ onClose }: { onClose?: () => void }) {
   const menuList = getMenuList();
@@ -71,6 +72,7 @@ export default function TopNav({ onClose }: { onClose?: () => void }) {
               const active =
                 pathname === menu.url ||
                 (pathname === '/aircraft' && menu.url === '/');
+              const MenuElement = menu.isFolder ? Box : ProgressLink;
               return (
                 <li
                   className="relative [&:hover_.hover-bg]:inline-block"
@@ -81,10 +83,10 @@ export default function TopNav({ onClose }: { onClose?: () => void }) {
                       {menu.hoverBgImage}
                     </div>
                   )}
-                  <ProgressLink
+                  <MenuElement
                     href={menu.isFolder ? '' : menu.url}
                     className={clsx(
-                      'relative z-[1] flex items-center gap-2 px-2 py-1 font-semibold rounded-lg text-lg',
+                      'relative z-[1] flex items-center gap-2 px-2 py-1 font-semibold rounded-lg text-lg cursor-pointer',
                       active ? 'text-primary' : 'text-secondary',
                       { '[&_.active-color]:text-active': active },
                       menu.hoverBgImage
@@ -108,7 +110,7 @@ export default function TopNav({ onClose }: { onClose?: () => void }) {
                         />
                       </svg>
                     </div>}
-                  </ProgressLink>
+                  </MenuElement>
                   
                   <NavMenuItems onClickMenu={onClickMenu} menus={menu.menus} isActive={isActive}/>
                   {isActive ? <div className='fixed left-0 right-0 top-0 bottom-0 h-full w-full' onClick={onClickMenu}></div> : undefined}
