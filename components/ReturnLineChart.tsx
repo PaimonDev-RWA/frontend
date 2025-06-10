@@ -50,7 +50,7 @@ export default function ReturnLineChart() {
 
   const chartDataLength = Math.min(
     BCRED_data.length,
-    Investment_data.length,
+    Investment_data?.length,
     US_data?.length,
     SP_data?.length,
     Leveraged_data?.length,
