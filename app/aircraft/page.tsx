@@ -3,7 +3,6 @@
 import AirbusA320 from '@/assets/Airbus-A320.svg';
 import AirbusBC from '@/assets/airbus-bc.svg';
 import { AircraftSubscribeModal } from '@/components/AircraftSubscribeModal';
-import { DepositNav } from '@/components/nav/DepositNav';
 import { TotalPortfolioValueChart } from '@/components/TotalPortfolioValueChart';
 import clsx from 'clsx';
 import { FC, Fragment, useState } from 'react';

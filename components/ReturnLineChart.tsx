@@ -3,14 +3,16 @@ import { STATISTICS_CHART_URL } from '@/constants/url';
 import {
   StatisticsChartI,
   BCRED,
-  Carlyle,
-  iShares,
-  KKR,
   BCRED_id,
-  Carlyle_id,
-  iShares_id,
-  KKR_id,
   productKeyToName,
+  Investment,
+  US,
+  SP,
+  Leveraged,
+  Investment_id,
+  US_id,
+  SP_id,
+  Leveraged_id,
 } from '@/utils/types';
 import { formatBigNumber } from '@/utils/utils';
 import { LineChart } from '@mui/x-charts/LineChart';
@@ -24,9 +26,10 @@ export default function ReturnLineChart() {
     data: {
       data: {
         [BCRED]: BCRED_data,
-        [Carlyle]: Carlyle_data,
-        [iShares]: iShares_data,
-        [KKR]: KKR_data,
+        [Investment]: Investment_data,
+        [US]: US_data,
+        [SP]: SP_data,
+        [Leveraged]: Leveraged_data,
       },
     },
   } = useQuery<StatisticsChartI>({
@@ -39,6 +42,7 @@ export default function ReturnLineChart() {
       if (!response.ok) {
         throw new Error('Network response was not ok');
       }
+
       return response.json();
     },
     initialData: DEFAULT_STATISTICS_CHART_DATA,
@@ -46,9 +50,10 @@ export default function ReturnLineChart() {
 
   const chartDataLength = Math.min(
     BCRED_data.length,
-    Carlyle_data?.length,
-    iShares_data?.length,
-    KKR_data?.length,
+    Investment_data.length,
+    US_data?.length,
+    SP_data?.length,
+    Leveraged_data?.length,
   );
 
   return (
@@ -141,14 +146,17 @@ export default function ReturnLineChart() {
           [`& .MuiAreaElement-series-${BCRED_id}`]: {
             fill: "url('#myGradient1')",
           },
-          [`& .MuiAreaElement-series-${Carlyle_id}`]: {
+          [`& .MuiAreaElement-series-${Investment_id}`]: {
             fill: "url('#myGradient2')",
           },
-          [`& .MuiAreaElement-series-${KKR_id}`]: {
+          [`& .MuiAreaElement-series-${US_id}`]: {
             fill: "url('#myGradient3')",
           },
-          [`& .MuiAreaElement-series-${iShares_id}`]: {
+          [`& .MuiAreaElement-series-${SP_id}`]: {
             fill: "url('#myGradient4')",
+          },
+          [`& .MuiAreaElement-series-${Leveraged_id}`]: {
+            fill: "url('#myGradient5')",
           },
         }}
         xAxis={[
@@ -183,8 +191,8 @@ export default function ReturnLineChart() {
             ? []
             : [
                 {
-                  id: Carlyle_id,
-                  data: Carlyle_data?.slice(0, chartDataLength).map((item) => {
+                  id: US_id,
+                  data: US_data?.slice(0, chartDataLength).map((item) => {
                     return Number(item.rate) / 100;
                   }),
                   area: true,
@@ -192,8 +200,8 @@ export default function ReturnLineChart() {
                   color: '#E99D65',
                 },
                 {
-                  id: KKR_id,
-                  data: KKR_data?.slice(0, chartDataLength).map((item) => {
+                  id: Investment_id,
+                  data: Investment_data?.slice(0, chartDataLength).map((item) => {
                     return Number(item.rate) / 100;
                   }),
                   area: true,
@@ -201,13 +209,22 @@ export default function ReturnLineChart() {
                   color: '#64D5D1',
                 },
                 {
-                  id: iShares_id,
-                  data: iShares_data?.slice(0, chartDataLength).map((item) => {
+                  id: SP_id,
+                  data: SP_data?.slice(0, chartDataLength).map((item) => {
                     return Number(item.rate) / 100;
                   }),
                   area: true,
                   showMark: false,
                   color: '#B3E94F',
+                },
+                {
+                  id: Leveraged_id,
+                  data: Leveraged_data?.slice(0, chartDataLength).map((item) => {
+                    return Number(item.rate) / 100;
+                  }),
+                  area: true,
+                  showMark: false,
+                  color: '#000',
                 },
               ]),
         ]}

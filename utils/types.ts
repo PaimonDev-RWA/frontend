@@ -243,20 +243,23 @@ type DataItem = {
 };
 
 export const BCRED = 'BCRED';
-export const Carlyle = 'Carlyle - TAKIX\n';
-export const iShares = 'iShares Core U.S. Aggregate Bond ETF';
-export const KKR = 'KKR - KCOP';
+export const Investment = 'Investment Grade Bonds';
+export const US = 'US High Yield';
+export const SP = 'S&P500';
+export const Leveraged = 'Leveraged Loans';
 
 export const BCRED_id = BCRED.replace(/[.\s]/g, '');
-export const Carlyle_id = Carlyle.replace(/[.\s]/g, '');
-export const iShares_id = iShares.replace(/[.\s]/g, '');
-export const KKR_id = KKR.replace(/[.\s]/g, '');
+export const Investment_id = Investment.replace(/[.\s]/g, '');
+export const US_id = US.replace(/[.\s]/g, '');
+export const SP_id = SP.replace(/[.\s]/g, '');
+export const Leveraged_id = Leveraged.replace(/[.\s]/g, '');
 
 export const productKeyToName = {
   [BCRED_id]: BCRED,
-  [Carlyle_id]: Carlyle,
-  [iShares_id]: iShares,
-  [KKR_id]: KKR,
+  [Investment_id]: Investment,
+  [US_id]: US,
+  [SP_id]: SP,
+  [Leveraged_id]: Leveraged,
 };
 
 export interface StatisticsChartI {
@@ -266,9 +269,10 @@ export interface StatisticsChartI {
      * 产品名称
      */
     [BCRED]: DataItem[];
-    [Carlyle]: DataItem[];
-    [iShares]: DataItem[];
-    [KKR]: DataItem[];
+    [Investment]: DataItem[];
+    [US]: DataItem[];
+    [SP]: DataItem[];
+    [Leveraged]: DataItem[];
   };
   message: string;
 }

@@ -4,12 +4,11 @@ import BlackstoneLogo from '@/assets/blackstone-logo.svg';
 import AssetAllocationPieChart from '@/components/AssetAllocationPieChart';
 import { DepositOrWithdrawForm } from '@/components/DepositOrWithdrawForm';
 import { HowToJoinModal } from '@/components/HowToJoinModal';
-// import { DepositNav } from '@/components/nav/DepositNav';
 import { QAGroup } from '@/components/QAGroup';
 import ReturnLineChart from '@/components/ReturnLineChart';
 import Tooltip from '@/components/Tooltip';
 import { Top5BarChart } from '@/components/Top5BarChart';
-import { TERMS_OF_USE_URL } from '@/constants/config';
+import { ProductName, TERMS_OF_USE_URL } from '@/constants/config';
 import { STATISTICS_URL } from '@/constants/url';
 import { usePenaltyRatio } from '@/hooks/usePenaltyRatio';
 import { useContractRequest } from '@/providers/ContractRequestProvider';
@@ -62,7 +61,7 @@ export default function Page() {
   const { data } = useQuery<StatisticsI>({
     queryKey: ['statistics'],
     queryFn: async () => {
-      const response = await fetch(STATISTICS_URL, {
+      const response = await fetch(`${STATISTICS_URL}?productName=${ProductName.BCRED}`, {
         method: 'GET',
         redirect: 'follow',
       });

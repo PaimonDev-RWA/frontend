@@ -9,7 +9,7 @@ import { SpcxQAGroup } from '@/components/SpcxQAGroup';
 import ReturnLineChart from '@/components/ReturnLineChart';
 import Tooltip from '@/components/Tooltip';
 import { Top5BarChart } from '@/components/Top5BarChart';
-import { TERMS_OF_USE_URL } from '@/constants/config';
+import { ProductName, TERMS_OF_USE_URL } from '@/constants/config';
 import { STATISTICS_URL } from '@/constants/url';
 import { usePenaltyRatio } from '@/hooks/usePenaltyRatio';
 import { StatisticsI } from '@/utils/types';
@@ -46,7 +46,7 @@ export default function Page() {
   const { data } = useQuery<StatisticsI>({
     queryKey: ['statistics'],
     queryFn: async () => {
-      const response = await fetch(STATISTICS_URL, {
+      const response = await fetch(`${STATISTICS_URL}?productName=${ProductName.SpaceX}`, {
         method: 'GET',
         redirect: 'follow',
       });
@@ -88,8 +88,8 @@ export default function Page() {
 
   return (
     <>
-      <div className="flex px-4 md:px-16 md:pt-6 pb-0 bg-no-repeat bg-bottom md:bg-right-bottom relative">
-        <div>
+      <div className="flex flex-col md:flex-row px-4 md:px-16 md:pt-6 pb-0 bg-no-repeat bg-bottom md:bg-right-bottom relative">
+        <div className='relative'>
           <div className="mt-10 md:mt-[40px] rounded-lg border border-[rgba(0, 0, 0, 0.1)] w-fit px-3 py-[6px] flex items-center gap-1">
             <BlackstoneLogo />
             <div className="text-2xl leading-[26px] font-semibold">SPCX</div>
@@ -105,9 +105,11 @@ export default function Page() {
               Invest Now
             </div>
           </button>
-          <div className='absolute bottom-0'><SpcxBG /></div>
+          <div className='md:absolute bottom-0'>
+            <SpcxBG/>
+          </div>
         </div>
-        <div className='ml-20 flex-1'>
+        <div className='md:ml-20 flex-1 mt-10 md:mt-0'>
           <div className="w-full h-px bg-[#000] opacity-10" />
           <div
             className="flex-1 flex flex-col items-start gap-5 py-7"
@@ -203,19 +205,19 @@ export default function Page() {
                 Core Businesses
               </div>
               <div className='flex flex-wrap'>
-                <div className='basis-1/2 mb-5'>
+                <div className='w-full md:w-auto md:basis-1/2 mb-5'>
                   <div className="text-lg font-semibold">
                     Hawthorne, California, USA
                   </div>
                   <div className='text-sm text-secondary'>Reusable rockets (Falcon 9, Falcon Heavy)</div>
                 </div>
-                 <div className='basis-1/2 mb-5'>
+                 <div className='w-full md:w-auto md:basis-1/2 mb-5'>
                   <div className="text-lg font-semibold">
                     Satellite Internet
                   </div>
                   <div className='text-sm text-secondary'>Starlink, providing global broadband connectivity</div>
                 </div>
-                <div className='basis-1/2'>
+                <div className='w-full md:w-auto md:basis-1/2'>
                   <div className="text-lg font-semibold">
                     In-Development
                   </div>
@@ -343,7 +345,7 @@ export default function Page() {
           </div>  
         </div>
       </div>
-      <div className="p-10 flex items-stretch flex-col md:flex-row bg-white">
+      <div className="px-4 py-10 md:p-10 flex items-stretch flex-col md:flex-row bg-white">
         <div className='px-[68px] py-10 border basis-1/2 border-r-0'>
           <div className='mb-10'>
             <div className='text-xl font-semibold'>Estimated Revenue</div>
@@ -586,12 +588,19 @@ export default function Page() {
             </ul>
           </div>
         </div>
-        <div>
+        <div className='hidden md:flex'>
           <DepositOrWithdrawForm
             subscription={subscription?.[0]}
             redemption={redemption?.[0]}
             infoVisible={false}
           />
+        </div>
+        <div className='fixed flex md:hidden bottom-2 left-4 right-4 z-10 bg-black text-white items-center justify-center py-4 rounded-[40px] text-lg cursor-pointer' onClick={() => setDepositDialogOpen(true)}>
+          <svg width="25" height="24" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M21.5 12C21.5 13.25 21.2625 14.4208 20.7875 15.5125C20.3125 16.6042 19.6708 17.5542 18.8625 18.3625C18.0542 19.1708 17.1042 19.8125 16.0125 20.2875C14.9208 20.7625 13.75 21 12.5 21C11.25 21 10.0792 20.7625 8.9875 20.2875C7.89583 19.8125 6.94583 19.1708 6.1375 18.3625C5.32917 17.5542 4.6875 16.6042 4.2125 15.5125C3.7375 14.4208 3.5 13.25 3.5 12L5.5 12C5.5 13.95 6.17917 15.6042 7.5375 16.9625C8.89583 18.3208 10.55 19 12.5 19C14.45 19 16.1042 18.3208 17.4625 16.9625C18.8208 15.6042 19.5 13.95 19.5 12L21.5 12Z" fill="white"/>
+            <path d="M8.92891 8.6L7.50391 10L12.5039 15L17.5039 10L16.1039 8.6L13.5039 11.175L13.5039 3L11.5039 3L11.5039 11.175L8.92891 8.6Z" fill="white"/>
+          </svg>
+          <div className='ml-2'>Deposit</div>
         </div>
       </div>
       <div className="bg-[#FFF] pt-5 px-4 pb-4 md:pt-12 md:px-16 md:pb-16">
@@ -601,6 +610,17 @@ export default function Page() {
         <SpcxQAGroup/>
         <div className='text-secondary text-xs md:text-base'>※ For any additional questions not covered in this FAQ, please contact Paimon's investor relations team at support@paimon.finance.</div>
       </div>
+      <HowToJoinModal
+        open={depositDialogOpen}
+        onClose={() => setDepositDialogOpen(false)}
+      >
+        <DepositOrWithdrawForm
+          subscription={subscription?.[0]}
+          redemption={redemption?.[0]}
+          infoVisible={true}
+          onClose={() => setDepositDialogOpen(false)}
+        />
+      </HowToJoinModal>
     </>
   );
 }
