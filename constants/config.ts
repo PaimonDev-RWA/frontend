@@ -54,6 +54,26 @@ const SepoliaChainConfig: ChainConfigI = {
         chainId: ChainId.SEPOLIA,
       },
     },
+    '0x4F40F6547b4636CD20D8e2E3AebBCbe51eCfEa17': {
+      USDCMock: {
+        decimals: 18,
+        logoURI:
+          'https://images.dodoex.io/XbtxsPIscM6p5ClHbLO0JumFHA9U23eON8-MDh-Plkg/rs:fit:96:96:0/g:no/aHR0cHM6Ly9pbWFnZS1wcm94eS5kb2RvZXguaW8vaG1nM3hRa1BUTUtkcUNFVnd0LXU4S2lwTW5od1JCdGhLYWxENW9vSWlTZy9hSFIwY0hNNkx5OXpkRzl5WVdkbExtZHZiMmRzWldGd2FYTXVZMjl0TDJSdlpHOHRiV1ZrYVdFdGMzUmhaMmx1Wnk5MWNHeHZZV1JmYVcxblh6UXlNRFEyTkRaZk1qQXlNakEwTWpJd01UQTFNekF4TmpVdWNHNW4ucG5n.webp',
+        name: 'USD Coin',
+        address: '0xcbF9D06330dAfE263DFFc69f5eb037771195c055',
+        symbol: 'USDC',
+        chainId: ChainId.SEPOLIA,
+      },
+      RWAToken: {
+        decimals: 18,
+        logoURI:
+          'https://images.dodoex.io/DEBeLu0yv5D4DUPkL-DJyv1b_LA9Vyc4j83nGteTGwE/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy9kZXYvMTExNTUxMTEvMHhjM2NjOTAzZTllOGQ3ZmFlMTQxOTJmYzQ0NWUxNGQwM2ZkNWZkYzA5.webp',
+        name: 'Paimon SpaceX SPV Token',
+        address: '0x91E25b1dC163aa523a41A29d2CcDE71Ee0bEaAe2',
+        symbol: 'SPCX',
+        chainId: ChainId.SEPOLIA,
+      },
+    },
   },
 };
 
@@ -191,26 +211,6 @@ export const BSCChainConfig: ChainConfigI = {
         name: 'Paimon Blackstone Private Credit Fund',
         address: '0xF5058f000a902878D01DA64d2aE462E8D5613CD7',
         symbol: 'PBCR',
-        chainId: ChainId.BSC,
-      },
-    },
-    '0xc241c9c7b3C24a2E80D053F6C3BEe2A6c174E821': {
-      USDCMock: {
-        decimals: 18,
-        logoURI:
-          'https://images.dodoex.io/XbtxsPIscM6p5ClHbLO0JumFHA9U23eON8-MDh-Plkg/rs:fit:96:96:0/g:no/aHR0cHM6Ly9pbWFnZS1wcm94eS5kb2RvZXguaW8vaG1nM3hRa1BUTUtkcUNFVnd0LXU4S2lwTW5od1JCdGhLYWxENW9vSWlTZy9hSFIwY0hNNkx5OXpkRzl5WVdkbExtZHZiMmRzWldGd2FYTXVZMjl0TDJSdlpHOHRiV1ZrYVdFdGMzUmhaMmx1Wnk5MWNHeHZZV1JmYVcxblh6UXlNRFEyTkRaZk1qQXlNakEwTWpJd01UQTFNekF4TmpVdWNHNW4ucG5n.webp',
-        name: 'USD Coin',
-        address: '0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d',
-        symbol: 'USDC',
-        chainId: ChainId.BSC,
-      },
-      RWAToken: {
-        decimals: 18,
-        logoURI:
-          'https://images.dodoex.io/DEBeLu0yv5D4DUPkL-DJyv1b_LA9Vyc4j83nGteTGwE/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy9kZXYvMTExNTUxMTEvMHhjM2NjOTAzZTllOGQ3ZmFlMTQxOTJmYzQ0NWUxNGQwM2ZkNWZkYzA5.webp',
-        name: 'Paimon SpaceX SPV Token',
-        address: '0xF5058f000a902878D01DA64d2aE462E8D5613CD7',
-        symbol: 'SPCX',
         chainId: ChainId.BSC,
       },
     },
