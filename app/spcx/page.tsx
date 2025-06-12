@@ -543,7 +543,7 @@ export default function Page() {
                             }}
                           />
                           <div
-                            className="min-w-[40px] text-center mt-[-4px] px-1 py-[2px] rounded-lg text-xs font-medium leading-[13px] z-10"
+                            className="min-w-[40px] text-center mt-[-4px] px-1 py-[2px] rounded-lg text-xs font-medium leading-[13px]"
                             style={{
                               backgroundColor: isSoon ? '#CBCBCB' : '#CFD4E5',
                               color: isSoon ? 'rgba(0, 0, 0, 0.3)' : '#2059FF',
@@ -642,6 +642,8 @@ export default function Page() {
           redemption={redemption?.[0]}
           infoVisible={true}
           onClose={() => setDepositDialogOpen(false)}
+          onlyDepositInfo
+          disableWithdraw
         />
       </HowToJoinModal>
     </>

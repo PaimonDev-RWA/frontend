@@ -34,7 +34,7 @@ export const TradeRedirectModal = (props: TradeRedirectModalProps) => {
         <div className='w-full px-5'>
           <button
             className="btn primary w-full h-[52px]"
-            onClick={onClose}
+            onClick={() => window.open('https://pancakeswap.finance/liquidity/pool/bsc/0x7d94b911A51670f78a44A7Af3C2Bf773C42f2497', '_blank')}
           >
             <div className="inline-block text-lg font-medium leading-[20px]">
               Confirm

@@ -15,10 +15,10 @@ export default function TopNav({ onClose }: { onClose?: () => void }) {
   const onClickMenu = useCallback(() => setIsActive(!isActive), [isActive]);
 
   return (
-    <div className="grow flex-row items-center gap-5 hidden md:flex">
+    <div className="grow flex-row items-center gap-5 hidden md:flex">        
       <LogoAndText />
       <div className="w-px h-5 bg-[#000]" />
-      <nav>
+      <nav className='z-20'>
         <ul className="flex flex-row gap-6">
           {menuList.map((menu) => {
             const key = menu.url;
@@ -93,7 +93,7 @@ export default function TopNav({ onClose }: { onClose?: () => void }) {
                         ? 'hover:text-contrastText'
                         : 'hover:bg-hover hover:text-primary',
                     )}
-                    onClick={menu.isFolder ? onClickMenu : undefined}
+                    onMouseEnter={menu.isFolder ? onClickMenu : undefined}
                   >
                     {menu.name}
                     {menu.isFolder && <div className={clsx(isActive ? 'rotate-[-90deg]' : 'rotate-[90deg]')}>
@@ -113,7 +113,6 @@ export default function TopNav({ onClose }: { onClose?: () => void }) {
                   </MenuElement>
                   
                   <NavMenuItems onClickMenu={onClickMenu} menus={menu.menus} isActive={isActive}/>
-                  {isActive ? <div className='fixed left-0 right-0 top-0 bottom-0 h-full w-full' onClick={onClickMenu}></div> : undefined}
                 </li>  
               );
             }
@@ -121,6 +120,7 @@ export default function TopNav({ onClose }: { onClose?: () => void }) {
           })}
         </ul>
       </nav>
+       {isActive ? <div className='z-10 fixed left-0 right-0 top-20 bottom-0 h-full w-full' onMouseEnter={onClickMenu}></div> : undefined}
     </div>
   );
 }
