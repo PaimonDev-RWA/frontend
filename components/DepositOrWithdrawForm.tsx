@@ -670,6 +670,15 @@ export const DepositOrWithdrawForm = ({
         text: 'Enter amount',
       };
     }
+    if (
+      !redemptionConfig ||
+      Date.now() < redemptionConfig.startTime * 1000
+    ) {
+      return {
+        disabled: true,
+        text: 'Request withdraw',
+      };
+    }
     if (isWithdrawExceeded) {
       return {
         disabled: true,
