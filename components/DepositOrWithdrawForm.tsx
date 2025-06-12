@@ -61,6 +61,8 @@ export interface DepositFormProps {
   subscription: StatisticsI['data']['subscription'][number] | undefined;
   redemption: StatisticsI['data']['redemption'][number] | undefined;
   infoVisible: boolean;
+  onlyDepositInfo?: boolean;
+  disableWithdraw?: boolean;
   onClose?: () => void;
 }
 
@@ -68,6 +70,8 @@ export const DepositOrWithdrawForm = ({
   subscription,
   redemption,
   infoVisible,
+  onlyDepositInfo,
+  disableWithdraw,
   onClose,
 }: DepositFormProps) => {
   const { account } = useWalletStore();
@@ -704,37 +708,38 @@ export const DepositOrWithdrawForm = ({
         <div className="flex-1 hidden md:flex flex-col items-stretch">
           <Step
             index={1}
-            title={type === 'deposit' ? 'Deposit USDC' : 'Request withdraw'}
+            title={type === 'deposit' ? `Deposit ${subscriptionConfig?.USDCMock.symbol}` : 'Request withdraw'}
             active
           >
             {type === 'deposit'
               ? 'Deposit USDC token before the time below to participate in the program'
-              : 'Request withdraw and lock your HYD in contract'}
+              : `Request withdraw and lock your ${subscriptionConfig?.RWAToken.symbol} in contract`}
           </Step>
           <Step
             index={2}
-            title={type === 'deposit' ? 'Claim HYD' : 'Redeem open'}
+            title={type === 'deposit' ? `Claim ${subscriptionConfig?.RWAToken.symbol}` : 'Redeem open'}
             active={false}
           >
             {type === 'deposit'
-              ? 'HYD will become claimable after the date'
+              ? `${subscriptionConfig?.RWAToken.symbol} will become claimable after the date`
               : 'Redeem will open after withdraw open date'}
           </Step>
           <Step
             index={3}
-            title={type === 'deposit' ? 'Enjoy the yield' : 'Claim USDC'}
+            title={type === 'deposit' ? 'Enjoy the yield' : `Claim ${subscriptionConfig?.USDCMock.symbol}`}
             active={false}
           >
             {type === 'deposit'
-              ? 'Keep your HYD and enjoy the yield by the most famous wall street fund'
-              : 'Enjoy your yield and claim your USDC'}
+              ? `Keep your ${subscriptionConfig?.RWAToken.symbol} and enjoy the yield by the most famous wall street fund`
+              : `Enjoy your yield and claim your ${subscriptionConfig?.USDCMock.symbol}`}
           </Step>
         </div>
       )}
       <div
         className={clsx(
-          'w-full min-h-[496px] flex flex-col justify-between items-stretch bg-white shadow-[0_4px_10px_0px_rgba(0,0,0,0.1)]',
+          'w-full flex flex-col justify-between items-stretch bg-white shadow-[0_4px_10px_0px_rgba(0,0,0,0.1)]',
           infoVisible ? 'md:max-w-[500px]' : 'md:max-w-[400px]',
+          onlyDepositInfo ? 'min-h-[402px]' : 'min-h-[496px]'
         )}
       >
         <div className="flex justify-between items-center pt-5 px-5 border-b border-[#D9D9D9]">
@@ -755,6 +760,7 @@ export const DepositOrWithdrawForm = ({
               />
             </button>
             <button
+              disabled={disableWithdraw}
               className={`btn px-0 pb-4 md:pb-5 relative ${
                 type === 'withdraw'
                   ? 'font-semibold'
@@ -762,7 +768,11 @@ export const DepositOrWithdrawForm = ({
               }`}
               onClick={() => setType('withdraw')}
             >
-              <div className="text-lg leading-[20px]">Withdraw</div>{' '}
+              <div className="flex items-center text-lg leading-[20px]">
+                Withdraw
+                {disableWithdraw && <div className='text-xs p-1 ml-1 rounded-[2px] bg-[#0000000A]'>Not Available</div>}
+              </div>
+              {' '}
               <div
                 className={`absolute bottom-[-1px] left-0 w-full h-px bg-[#000000] ${
                   type === 'withdraw' ? 'opacity-100' : 'opacity-0'
@@ -923,22 +933,26 @@ export const DepositOrWithdrawForm = ({
                     {subscriptionConfig?.USDCMock.symbol ?? '-'}
                   </div>
                 </div>
-                <div className="flex justify-between text-sm font-medium leading-[15px]">
-                  <div>Effective Date</div>
-                  <div className="font-semibold">
-                    {subscriptionConfig
-                      ? formatDate(subscriptionConfig.startTime)
-                      : '-'}
-                  </div>
-                </div>
-                <div className="flex justify-between text-sm font-medium leading-[15px]">
-                  <div>Next Redemption Date</div>
-                  <div className="font-semibold">
-                    {redemptionConfig
-                      ? formatDate(redemptionConfig.startTime)
-                      : '-'}
-                  </div>
-                </div>
+                {
+                  onlyDepositInfo ? null : <>
+                    <div className="flex justify-between text-sm font-medium leading-[15px]">
+                      <div>Effective Date</div>
+                      <div className="font-semibold">
+                        {subscriptionConfig
+                          ? formatDate(subscriptionConfig.startTime)
+                          : '-'}
+                      </div>
+                    </div>
+                    <div className="flex justify-between text-sm font-medium leading-[15px]">
+                      <div>Next Redemption Date</div>
+                      <div className="font-semibold">
+                        {redemptionConfig
+                          ? formatDate(redemptionConfig.startTime)
+                          : '-'}
+                      </div>
+                    </div>
+                  </>
+                }
               </>
             )}
             {/* <div className="flex items-start gap-2 p-3 border border-[#D9D9D9] rounded-lg">

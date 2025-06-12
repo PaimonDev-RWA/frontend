@@ -2,21 +2,16 @@
 
 import BlackstoneLogo from '@/assets/blackstone-logo.svg';
 import SpcxBG from '@/assets/spcx-bg.svg';
-import AssetAllocationPieChart from '@/components/AssetAllocationPieChart';
 import { DepositOrWithdrawForm } from '@/components/DepositOrWithdrawForm';
 import { HowToJoinModal } from '@/components/HowToJoinModal';
 import { SpcxQAGroup } from '@/components/SpcxQAGroup';
-import ReturnLineChart from '@/components/ReturnLineChart';
 import Tooltip from '@/components/Tooltip';
-import { Top5BarChart } from '@/components/Top5BarChart';
-import { ProductName, TERMS_OF_USE_URL } from '@/constants/config';
+import { TradeRedirectModal } from '@/components/TradeRedirectModal';
+import { ProductName } from '@/constants/config';
 import { STATISTICS_URL } from '@/constants/url';
 import { usePenaltyRatio } from '@/hooks/usePenaltyRatio';
 import { StatisticsI } from '@/utils/types';
-import { formatBigNumber } from '@/utils/utils';
-import { formatPercentageNumber } from '@dodoex/widgets';
 import { useQuery } from '@tanstack/react-query';
-import BigNumber from 'bignumber.js';
 import clsx from 'clsx';
 import Image from 'next/image';
 import { ReactNode, useMemo, useState } from 'react';
@@ -42,7 +37,8 @@ function NumCard({
 
 export default function Page() {
   const [depositDialogOpen, setDepositDialogOpen] = useState(false);
-  const [isFoldMilstones, setIsFoldMistones] = useState(true);
+  const [isFoldMilstones, setIsFoldMilstones] = useState(true);
+  const [isOpenTradeModal, setIsOpenTradeModal] = useState(false);
   const { data } = useQuery<StatisticsI>({
     queryKey: ['statistics'],
     queryFn: async () => {
@@ -90,22 +86,22 @@ export default function Page() {
     <>
       <div className="flex flex-col md:flex-row px-4 md:px-16 md:pt-6 pb-0 bg-no-repeat bg-bottom md:bg-right-bottom relative">
         <div className='relative'>
-          <div className="mt-10 md:mt-[40px] rounded-lg border border-[rgba(0, 0, 0, 0.1)] w-fit px-3 py-[6px] flex items-center gap-1">
+          <div className="rounded-lg border border-[rgba(0, 0, 0, 0.1)] w-fit px-3 py-[6px] flex items-center gap-1">
             <BlackstoneLogo />
             <div className="text-2xl leading-[26px] font-semibold">SPCX</div>
           </div>
           <div className="text-[40px] md:text-[80px] leading-[60px] md:leading-[87px] font-semibold pt-3 md:pt-5 max-w-[702px]">
             Paimon SpaceX SPV Token (SPCX)
           </div>
-          <button
+          <a
             className="mt-10 btn primary w-[240px] h-[52px]"
-            onClick={() => {}}
+            href="#deposit"
           >
             <div className="inline-block text-lg font-medium leading-[20px]">
               Invest Now
             </div>
-          </button>
-          <div className='md:absolute bottom-0'>
+          </a>
+          <div className='md:absolute bottom-0 md:w-[702px]'>
             <SpcxBG/>
           </div>
         </div>
@@ -127,7 +123,7 @@ export default function Page() {
                   fill="currentColor"
                 />
               </svg>
-              name
+              Name
             </div>
             <div className="text-lg font-semibold">
               Space Exploration Technologies Corp. (SpaceX)
@@ -207,7 +203,7 @@ export default function Page() {
               <div className='flex flex-wrap'>
                 <div className='w-full md:w-auto md:basis-1/2 mb-5'>
                   <div className="text-lg font-semibold">
-                    Hawthorne, California, USA
+                    Launch Services
                   </div>
                   <div className='text-sm text-secondary'>Reusable rockets (Falcon 9, Falcon Heavy)</div>
                 </div>
@@ -246,7 +242,7 @@ export default function Page() {
                 </svg>
                 Business Milestones
               </div>
-              <div className='flex text-secondary text-xs items-center cursor-pointer' onClick={() => setIsFoldMistones(!isFoldMilstones)}>
+              <div className='flex text-secondary text-xs items-center cursor-pointer hover:text-primary' onClick={() => setIsFoldMilstones(!isFoldMilstones)}>
                 {isFoldMilstones ? 'View All' : 'Fold'}
                 <div className={clsx('flex items-center ml-1', isFoldMilstones ? 'rotate-[90deg]' : 'rotate-[-90deg]')}>
                   <svg
@@ -265,75 +261,75 @@ export default function Page() {
               </div>
             </div>
             <div className='flex flex-col relative'>
-              <div className='flex items-start relative'>
+              <div className='flex items-start relative h-[76px]'>
                 <div className='relative'>
                   <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <circle cx="5" cy="5" r="5" transform="rotate(90 5 5)" fill="black" fillOpacity="0.1"/>
                   </svg>
                   <div className='bg-[#0000001A] flex-1 w-[1px] min-h-14 ml-1 relative top-[-5px] h-full'></div>
                 </div>
-                <div className='flex items-center'>
+                <div className='flex items-start'>
                   <div className='text-lg font-semibold ml-10'>2023</div>
                   <div className='text-secondary text-sm flex flex-wrap ml-5'>89% YoY revenue growth, driven by launch cadence and Starlink subscriptions</div>
                 </div>
               </div>
-              <div className='flex items-start relative mt-[-12px]'>
+              <div className='flex items-start relative h-[76px] mt-[-12px]'>
                 <div className='relative'>
                   <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <circle cx="5" cy="5" r="5" transform="rotate(90 5 5)" fill="black" fillOpacity="0.1"/>
                   </svg>
                   <div className='bg-[#0000001A] flex-1 w-[1px] min-h-14 ml-1 relative top-[-5px] h-full'></div>
                 </div>
-                <div className='flex items-center'>
+                <div className='flex items-start'>
                   <div className='text-lg font-semibold ml-10'>2021</div>
                   <div className='text-secondary text-sm flex flex-wrap ml-5'>Starlink reaches over 100,000 users globally</div>
                 </div>
               </div>
-              <div className='flex items-start relative mt-[-12px]'>
+              <div className='flex items-start relative h-[76px] mt-[-12px]'>
                 <div className='relative'>
                   <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <circle cx="5" cy="5" r="5" transform="rotate(90 5 5)" fill="black" fillOpacity="0.1"/>
                   </svg>
                   <div className='bg-[#0000001A] flex-1 w-[1px] min-h-14 ml-1 relative top-[-5px] h-full'></div>
                 </div>
-                <div className='flex items-center'>
+                <div className='flex items-start'>
                   <div className='text-lg font-semibold ml-10'>2020</div>
                   <div className='text-secondary text-sm flex flex-wrap ml-5'>First crewed launch with NASA (Demo-2) under Commercial Crew Program</div>
                 </div>
               </div>
               {!isFoldMilstones && 
                 <>
-                  <div className='flex items-start relative mt-[-12px]'>
+                  <div className='flex items-start relative h-[76px] mt-[-12px]'>
                     <div className='relative'>
                       <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <circle cx="5" cy="5" r="5" transform="rotate(90 5 5)" fill="black" fillOpacity="0.1"/>
                       </svg>
                       <div className='bg-[#0000001A] flex-1 w-[1px] min-h-14 ml-1 relative top-[-5px] h-full'></div>
                     </div>
-                    <div className='flex items-center'>
+                    <div className='flex items-start'>
                       <div className='text-lg font-semibold ml-10'>2015</div>
                       <div className='text-secondary text-sm flex flex-wrap ml-5'>First successful Falcon 9 landing, proving rocket reusability</div>
                     </div>
                   </div>
-                  <div className='flex items-start relative mt-[-12px]'>
+                  <div className='flex items-start relative h-[76px] mt-[-12px]'>
                     <div className='relative'>
                       <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <circle cx="5" cy="5" r="5" transform="rotate(90 5 5)" fill="black" fillOpacity="0.1"/>
                       </svg>
                       <div className='bg-[#0000001A] flex-1 w-[1px] min-h-14 ml-1 relative top-[-5px] h-full'></div>
                     </div>
-                    <div className='flex items-center'>
+                    <div className='flex items-start'>
                       <div className='text-lg font-semibold ml-10'>2012</div>
                       <div className='text-secondary text-sm flex flex-wrap ml-5'>Dragon becomes first commercial spacecraft to deliver cargo to the ISS</div>
                     </div>
                   </div>
-                  <div className='flex items-start relative mt-[-12px] mb-5'>
+                  <div className='flex items-start relative h-[76px] mt-[-12px] mb-5'>
                     <div className='relative'>
                       <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <circle cx="5" cy="5" r="5" transform="rotate(90 5 5)" fill="black" fillOpacity="0.1"/>
                       </svg>
                     </div>
-                    <div className='flex items-center'>
+                    <div className='flex items-start'>
                       <div className='text-lg font-semibold ml-10'>2008</div>
                       <div className='text-secondary text-sm flex flex-wrap ml-5'>Falcon 1 becomes first privately developed liquid-fuel rocket to reach orbit</div>
                     </div>
@@ -496,7 +492,7 @@ export default function Page() {
           </div>
         </div>
       </div>
-      <div className='flex px-[68px] py-20 gap-5'>
+      <div id='deposit' className='flex px-[68px] py-20 gap-5'>
         <div className='flex py-3 px-5 border flex-1'>
           <div className="flex-1 flex flex-col">
             <div className="flex-1 flex flex-col md:flex-row border-b pb-3">
@@ -508,7 +504,22 @@ export default function Page() {
                   </div>
                 }
               >
-                <div>$215</div>
+                
+                <div className='flex items-start'>
+                  <div className='mr-1'>$215</div>
+                   <Tooltip
+                    title='SPCX Current Price: 1 SPCX = $ 215'
+                    arrow
+                    maxWidth={240}
+                  >
+                    <div className="flex items-start cursor-pointer">
+                      <svg width="15" height="16" viewBox="0 0 15 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fillRule="evenodd" clipRule="evenodd" d="M7.5 0.75C3.36 0.75 0 4.11 0 8.25C0 12.39 3.36 15.75 7.5 15.75C11.64 15.75 15 12.39 15 8.25C15 4.11 11.64 0.75 7.5 0.75ZM6.75 4.5V6H8.25V4.5H6.75ZM6.75 7.5V12H8.25V7.5H6.75ZM1.5 8.25C1.5 11.5575 4.1925 14.25 7.5 14.25C10.8075 14.25 13.5 11.5575 13.5 8.25C13.5 4.9425 10.8075 2.25 7.5 2.25C4.1925 2.25 1.5 4.9425 1.5 8.25Z" fill="black" fill-opacity="0.5"/>
+                      </svg>
+                    </div>
+                  </Tooltip>
+                </div>
+               
               </NumCard>
               <NumCard className='basis-1/2' title="Support chains">
                 <div className="flex gap-2 items-end mb-[3px]">
@@ -588,12 +599,24 @@ export default function Page() {
             </ul>
           </div>
         </div>
-        <div className='hidden md:flex'>
+        <div className='hidden md:flex flex-col'>
           <DepositOrWithdrawForm
             subscription={subscription?.[0]}
             redemption={redemption?.[0]}
             infoVisible={false}
+            onlyDepositInfo
+            disableWithdraw
           />
+          <button className='bg-[#0000001A] h-[36px] text-xs text-secondary flex items-center justify-center mt-2' onClick={() => setIsOpenTradeModal(true)}>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9.49078 0C10.0983 0 10.6035 0.238491 10.939 0.683594C11.2566 1.10515 11.3746 1.64828 11.3746 2.18848C11.3745 2.6447 11.235 3.26722 11.0923 3.79785C10.9857 4.19444 10.8657 4.57873 10.7701 4.87207C11.1928 5.06749 11.8001 5.40801 12.3502 5.93848C13.0521 6.61534 13.6724 7.61634 13.6724 9.00488C13.6724 10.4462 13.0506 11.7206 11.8785 12.6182C10.7204 13.5048 9.06287 13.9984 7.00543 14H6.99469C4.93724 13.9984 3.27975 13.5049 2.12164 12.6182C0.949573 11.7206 0.327698 10.4462 0.327698 9.00488C0.327751 7.61639 0.948093 6.61534 1.64996 5.93848C2.20011 5.40801 2.80731 5.06749 3.23004 4.87207C3.13446 4.57873 3.01543 4.19442 2.90875 3.79785C2.76603 3.26718 2.6256 2.64476 2.62555 2.18848C2.62555 1.64828 2.74354 1.10515 3.0611 0.683594C3.39661 0.238439 3.90186 0 4.50934 0C4.98414 5.65893e-05 5.3871 0.176626 5.7027 0.480469C6.00434 0.770931 6.20567 1.15652 6.3443 1.55859C6.58788 2.26518 6.68293 3.15323 6.70953 4.03906H7.29156C7.31821 3.15325 7.41221 2.26517 7.65582 1.55859C7.79444 1.15656 7.99578 0.770921 8.29742 0.480469C8.613 0.176652 9.01605 8.71229e-05 9.49078 0ZM4.67926 7.26855C4.28399 7.26855 3.9635 7.62564 3.96344 8.31055C3.96344 8.99558 4.28395 9.35254 4.67926 9.35254C5.07442 9.35236 5.39508 8.9954 5.39508 8.31055C5.39502 7.62582 5.07438 7.26874 4.67926 7.26855ZM9.3316 7.26855C8.93633 7.26855 8.61584 7.62564 8.61578 8.31055C8.61578 8.99558 8.9363 9.35254 9.3316 9.35254C9.72674 9.35232 10.0474 8.99536 10.0474 8.31055C10.0474 7.62585 9.7267 7.26878 9.3316 7.26855Z" fill="black" fill-opacity="0.3"/>
+            </svg>
+            <div className='mx-2'>Trade on Pancake</div>
+            <svg width="15" height="14" viewBox="0 0 15 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path fillRule="evenodd" clipRule="evenodd" d="M3.58897 2.91667V11.0833H11.7556V7H12.9223V11.0833C12.9223 11.725 12.3973 12.25 11.7556 12.25H3.58897C2.94147 12.25 2.4223 11.725 2.4223 11.0833V2.91667C2.4223 2.275 2.94147 1.75 3.58897 1.75H7.6723V2.91667H3.58897ZM8.83897 2.91667V1.75H12.9223V5.83333H11.7556V3.73917L6.02147 9.47333L5.19897 8.65083L10.9331 2.91667H8.83897Z" fill="black" fill-opacity="0.3"/>
+            </svg>
+          </button>
+          <TradeRedirectModal open={isOpenTradeModal} onClose={() => setIsOpenTradeModal(false)}/>
         </div>
         <div className='fixed flex md:hidden bottom-2 left-4 right-4 z-10 bg-black text-white items-center justify-center py-4 rounded-[40px] text-lg cursor-pointer' onClick={() => setDepositDialogOpen(true)}>
           <svg width="25" height="24" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg">

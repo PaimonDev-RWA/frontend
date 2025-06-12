@@ -22,6 +22,7 @@ import { Suspense } from 'react';
 import { getI18nInstance } from '../providers/i18n/appRouterI18n';
 import './globals.css';
 import MobileNav from '@/components/nav/MobileNav';
+import { DisclaimerModal } from '@/components/DisclaimerModal';
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -133,16 +134,16 @@ export default async function RootLayout({
                           Paimon High Yield Token (HYD)
                         </a>
                         <a
+                          href="/spcx"
+                          className="text-base font-normal text-primary hover:text-secondary"
+                        >
+                          Paimon SpaceX SPV Token (SPCX)
+                        </a>
+                        <a
                           href="/aircraft"
                           className="text-base font-normal text-primary hover:text-secondary"
                         >
                           Paimon A320 Leasing Token
-                        </a>
-                        <a
-                          // href="/"
-                          className="text-base font-normal text-secondary hover:text-secondary cursor-not-allowed"
-                        >
-                          Paimon Car Dealer Loan Token
                         </a>
                       </div>
                     </div>
@@ -208,7 +209,8 @@ export default async function RootLayout({
                       </div>
                     </div>
                   </div>
-                </div>
+                </div>        
+                <DisclaimerModal/>
                 <div className="mt-12 text-left text-base text-secondary">
                   © 2025 Paimon Finance. All rights reserved.
                 </div>

@@ -70,7 +70,8 @@ export default function TopNav({ onClose }: { onClose?: () => void }) {
             if (menu.url) {
               const active =
                 pathname === menu.url ||
-                (pathname === '/aircraft' && menu.url === '/');
+                (pathname === '/aircraft' && menu.url === '/') ||
+                (pathname === '/spcx' && menu.url === '/');
               const MenuElement = menu.isFolder ? 'div' : ProgressLink;
               return (
                 <li
@@ -133,7 +134,7 @@ function NavMenuItems({ onClickMenu, menus, isActive }: { onClickMenu: () => voi
         <ProgressLink
           href={menu.url ?? ''}
           className={clsx(
-            'relative z-[1] flex flex-col text-base flex-1 max-w-[360px] max-h-[75px] px-5 py-3 hover:bg-[#0000000A]', 
+            'relative z-[1] flex flex-col text-base flex-1 max-w-[360px] rounded max-h-[75px] px-5 py-3 hover:bg-[#0000000A]', 
             menu.url === '#' ? 'text-secondary' : '',
             pathname === menu.url ? 'text-active' : ''
           )}
