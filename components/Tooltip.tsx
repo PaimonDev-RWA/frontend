@@ -97,6 +97,7 @@ export default function Tooltip({
   placement = 'top',
   autoClose,
   autoCloseTimeout = 1500,
+  maxWidth,
   ...attrs
 }: TooltipProps) {
   const enterTooltip = useRef(false);
@@ -258,6 +259,7 @@ export default function Tooltip({
       >
         <div
           className="p-3 rounded-lg text-xs	font-medium bg-paper text-secondary border whitespace-pre-wrap"
+          style={maxWidth ? {maxWidth} : {}}
           onMouseEnter={handleOverTooltip}
           onMouseLeave={handleOutTooltip}
           onClick={(e) => e.stopPropagation()}

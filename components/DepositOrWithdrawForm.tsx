@@ -650,10 +650,11 @@ export const DepositOrWithdrawForm = ({
         onClick: () => useGlobalStatus.setState({ openConnectWallet: true }),
       };
     }
-    if (!redemptionConfig) {
+    if (!redemptionConfig || Date.now() < redemptionConfig.startTime * 1000) {
       return {
         disabled: true,
         text: 'Request withdraw',
+        isSubscriptionConfigIsNull: true
       };
     }
     const rwaTokenAmountBN = new BigNumber(rwaTokenAmount).dp(
@@ -668,15 +669,6 @@ export const DepositOrWithdrawForm = ({
       return {
         disabled: true,
         text: 'Enter amount',
-      };
-    }
-    if (
-      !redemptionConfig ||
-      Date.now() < redemptionConfig.startTime * 1000
-    ) {
-      return {
-        disabled: true,
-        text: 'Request withdraw',
       };
     }
     if (isWithdrawExceeded) {
@@ -1101,7 +1093,7 @@ export const DepositOrWithdrawForm = ({
               )}
               {isWithdraw ? withdrawBtn.text : depositBtn.text}
 
-              {!isWithdraw && depositBtn.isSubscriptionConfigIsNull ? (
+              {(isWithdraw ? withdrawBtn.isSubscriptionConfigIsNull : depositBtn.isSubscriptionConfigIsNull) ? (
                 <div className="text-xs text-[#0000004D] leading-[13px]">
                   (Coming soon)
                 </div>

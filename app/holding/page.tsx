@@ -259,7 +259,7 @@ export default function Holding() {
               const claimRatioBN = new BigNumber(item.claimRatio ?? 1e6);
               const penaltyRatioBN = new BigNumber(item.penaltyRatio ?? 0);
               const claimableAmount =
-                config && balanceBN
+                config && balanceBN && rateBN.gt(0)
                   ? isDeposit
                     ? convertUSDCToRWA(
                         balanceBN,
@@ -276,7 +276,6 @@ export default function Holding() {
                         )
                         .div(`1e${config.USDCMock.decimals}`)
                   : '-';
-
               const balanceAmountBN = config
                 ? new BigNumber(item.blance).div(
                     `1e${isDeposit ? config.USDCMock.decimals : config.RWAToken.decimals}`,
