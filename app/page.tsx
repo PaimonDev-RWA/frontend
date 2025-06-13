@@ -275,6 +275,7 @@ export default function Page() {
             subscription={subscription?.[0]}
             redemption={redemption?.[0]}
             infoVisible={false}
+            chains={chains}
           />
         </div>
         <div className='fixed flex md:hidden bottom-2 left-4 right-4 z-10 bg-black text-white items-center justify-center py-4 rounded-[40px] text-lg cursor-pointer' onClick={() => setDepositDialogOpen(true)}>
@@ -393,6 +394,7 @@ export default function Page() {
           redemption={redemption?.[0]}
           infoVisible={true}
           onClose={() => setDepositDialogOpen(false)}
+          chains={chains}
         />
       </HowToJoinModal>
     </>
