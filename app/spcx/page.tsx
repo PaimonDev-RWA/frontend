@@ -76,7 +76,6 @@ export default function Page() {
     // 插入到 index 1
     return [rest[0], liveChain, ...rest.slice(1)];
   }, [chains]);
-
   const penaltyRatio = usePenaltyRatio({
     chainId: subscription?.[0]?.chainId,
     manager: subscription?.[0]?.manager,
@@ -606,6 +605,7 @@ export default function Page() {
               <NumCard className='basis-1/2' title="Support chains">
                 <div className="flex gap-2 items-end mb-[3px]">
                   {sortedChains?.map((chain) => {
+                    if(!chain) return null;
                     const isSoon = chain.status === 1;
                     return (
                       <Tooltip
@@ -688,6 +688,7 @@ export default function Page() {
             infoVisible={false}
             onlyDepositInfo
             disableWithdraw
+            chains={chains}
           />
           <button className='bg-[#0000001A] h-[36px] text-xs text-secondary flex items-center justify-center mt-2' onClick={() => setIsOpenTradeModal(true)}>
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -726,6 +727,7 @@ export default function Page() {
           onClose={() => setDepositDialogOpen(false)}
           onlyDepositInfo
           disableWithdraw
+          chains={chains}
         />
       </HowToJoinModal>
     </>

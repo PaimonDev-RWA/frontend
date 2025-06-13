@@ -27,6 +27,7 @@ export interface StatisticsI {
       name: string;
       shortName: string;
       status: number;
+      managerAddress: string;
       updatedAt: string;
     }[];
     intro: {

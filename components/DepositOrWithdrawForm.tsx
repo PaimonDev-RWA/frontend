@@ -1,4 +1,4 @@
-import { ChainConfig, TERMS_OF_USE_URL } from '@/constants/config';
+import { ChainConfig, SINGLE_CHAIN_ID, TERMS_OF_USE_URL } from '@/constants/config';
 import { usePenaltyRatio } from '@/hooks/usePenaltyRatio';
 import { useContractRequest } from '@/providers/ContractRequestProvider';
 import { useKYC } from '@/providers/KYCProvider';
@@ -64,6 +64,7 @@ export interface DepositFormProps {
   onlyDepositInfo?: boolean;
   disableWithdraw?: boolean;
   onClose?: () => void;
+  chains?: StatisticsI['data']['chains'];
 }
 
 export const DepositOrWithdrawForm = ({
@@ -73,11 +74,13 @@ export const DepositOrWithdrawForm = ({
   onlyDepositInfo,
   disableWithdraw,
   onClose,
+  chains
 }: DepositFormProps) => {
   const { account } = useWalletStore();
   const execute = useSubmissionExecute();
   const { contractRequests } = useContractRequest();
   const router = useRouter();
+  const currentChain = useMemo(() => chains?.find((chain) => Number(chain.chainId) === SINGLE_CHAIN_ID), [chains])
 
   const [type, setType] = useState<'deposit' | 'withdraw'>('deposit');
   const [usdcAmount, setUsdcAmount] = useState('');
@@ -92,10 +95,8 @@ export const DepositOrWithdrawForm = ({
   const kyc = useKYC();
 
   const subscriptionConfig = useMemo(() => {
-    if (!subscription) {
-      return null;
-    }
-    const config = ChainConfig.RWAManagerConfig[subscription.manager];
+    if (!currentChain?.managerAddress) return null;
+    const config = ChainConfig.RWAManagerConfig[currentChain.managerAddress];
     if (!config) {
       return null;
     }
@@ -103,13 +104,11 @@ export const DepositOrWithdrawForm = ({
       ...config,
       ...subscription,
     };
-  }, [subscription]);
+  }, [subscription, currentChain]);
 
   const redemptionConfig = useMemo(() => {
-    if (!redemption) {
-      return null;
-    }
-    const config = ChainConfig.RWAManagerConfig[redemption.manager];
+    if (!currentChain?.managerAddress) return null;
+    const config = ChainConfig.RWAManagerConfig[currentChain.managerAddress];
     if (!config) {
       return null;
     }
@@ -117,7 +116,7 @@ export const DepositOrWithdrawForm = ({
       ...config,
       ...redemption,
     };
-  }, [redemption]);
+  }, [redemption, currentChain]);
 
   const penaltyRatio = usePenaltyRatio({
     chainId: subscription?.chainId,
