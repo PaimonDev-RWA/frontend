@@ -195,8 +195,9 @@ export default async function RootLayout({
                           Partnership Request
                         </a>
                         <a
-                          // href="/"
-                          className="text-base font-normal text-secondary hover:text-secondary cursor-not-allowed"
+                          href="https://drive.google.com/file/d/1bJdG7y-Ps1Xvr0ecFL8cT_-ko72EyA8V/view?usp=sharing"
+                          className="text-base font-normal text-primary hover:text-secondary"
+                          target="_blank"
                         >
                           Privacy Policy
                         </a>
