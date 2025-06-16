@@ -169,6 +169,7 @@ export default function Page() {
             <NumCard title="Support chains">
               <div className="flex gap-2 items-end mb-[3px]">
                 {sortedChains?.map((chain) => {
+                  if (!chain) return null;
                   const isSoon = chain.status === 1;
                   return (
                     <Tooltip
@@ -388,6 +389,16 @@ export default function Page() {
       <HowToJoinModal
         open={depositDialogOpen}
         onClose={() => setDepositDialogOpen(false)}
+        description='*Because the fund invests in less liquid real-world assets, it must
+          align subscription and redemption dates with the timing of Net Asset
+          Value (NAV) calculations. Subscriptions happen monthly, and
+          redemptions quarterly. The first waiting period comes after you submit
+          your request, while the fund finalizes its month-end NAV so everyone
+          gets a fair share price. The second waiting period is for the USDC to
+          be settled and distributed (in the case of redemption) or to deliver
+          your fund tokens (in the case of subscription). This schedule ensures
+          fair and accurate transactions despite the illiquid nature of the
+          underlying assets.'
       >
         <DepositOrWithdrawForm
           subscription={subscription?.[0]}

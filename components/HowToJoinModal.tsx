@@ -4,6 +4,7 @@ export interface HowToJoinModalProps {
   open: boolean;
   onClose: () => void;
   children: React.ReactNode;
+  description?: string;
 }
 
 export const HowToJoinModal = (props: HowToJoinModalProps) => {
@@ -33,18 +34,9 @@ export const HowToJoinModal = (props: HowToJoinModalProps) => {
       <div className="bg-[#D9D9D9] h-px w-full" />
       <div className="overflow-y-auto">
         <div className="md:p-10 bg-main flex items-center flex-col md:flex-row">{props.children}</div>
-        <div className="bg-[#D8D8D8] px-10 py-7 text-base leading-[17px] font-medium text-secondary hidden md:flex">
-          *Because the fund invests in less liquid real-world assets, it must
-          align subscription and redemption dates with the timing of Net Asset
-          Value (NAV) calculations. Subscriptions happen monthly, and
-          redemptions quarterly. The first waiting period comes after you submit
-          your request, while the fund finalizes its month-end NAV so everyone
-          gets a fair share price. The second waiting period is for the USDC to
-          be settled and distributed (in the case of redemption) or to deliver
-          your fund tokens (in the case of subscription). This schedule ensures
-          fair and accurate transactions despite the illiquid nature of the
-          underlying assets.
-        </div>
+        {props.description && <div className="bg-[#D8D8D8] px-10 py-7 text-base leading-[17px] font-medium text-secondary hidden md:flex">
+          {props.description}
+        </div>}
       </div>
     </Dialog>
   );
