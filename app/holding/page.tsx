@@ -205,7 +205,7 @@ export default function Holding() {
             <CardListEmpty />
           ) : (
             data.data.map((item) => {
-              const ICON = PRODUCT_LOGO_LIST[item.productId]?.ICON;
+              const ICON = PRODUCT_LOGO_LIST[item.productName]?.ICON;
               const productLogo = item.productLogo ? (
                 <Image
                   src={item.productLogo}

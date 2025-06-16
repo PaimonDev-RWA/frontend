@@ -1,5 +1,5 @@
-import React, { PureComponent } from 'react';
-import { BarChart, Bar, Rectangle, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import React, { PureComponent, useCallback, useMemo, useState } from 'react';
+import { BarChart, Bar, Rectangle, XAxis, YAxis, CartesianGrid, Tooltip, Text, ResponsiveContainer, ReferenceLine, ReferenceDot, ReferenceArea } from 'recharts';
 
 const data = [
   {
@@ -27,29 +27,101 @@ const data = [
     value:	227.30
   },
 ];
+const TooltipContent = (props: any) => {
+  const item = props.payload[0];
+  if (!item) return null;
+
+  return <div className='bg-white rounded-sm w-[324px] relative p-4 top-0' style={{boxShadow: '0px 2px 12px 0px #0000001F'}}>
+    <div className='text-sm text-secondary'>Absolute price</div>
+    <div className='flex justify-between'>
+      <div className='flex items-center'><div className='w-3 h-3 bg-[#2059FF] mr-2 rounded-sm'></div>{item.payload.product}</div>
+      <div className='font-semibold'>${item.payload.value}</div>
+    </div>
+  </div>
+}
+const XAxisTick = (props: any) => {
+  const { x, y, payload } = props;
+  let value = payload.value
+  if (value.length > 7) value = `${value.substring(0, 4)}...`;
+
+  return <Text
+            fontSize={"12px"}
+            width={"12px"}
+            x={x} 
+            y={y} 
+            textAnchor="middle" 
+            verticalAnchor="start"
+        >{value}</Text>
+}
+
+const YAxisTick = (props: any) => {
+  const { x, y, payload } = props;
+  return <Text
+            fontSize={"12px"}
+            width={"12px"}
+            x={x-20} 
+            y={y}
+        >{`$${payload.value}`}</Text>
+}
+
+const DiscountTooltip = () => {
+  return (
+    <div className='flex flex-col items-center'>
+      <div className='flex flex-col items-center '>
+        <div 
+          className="w-0 h-0 float-end" 
+          style={{
+            borderLeft: "4px solid transparent",
+            borderRight: "4px solid transparent",
+            borderBottom: "6px solid blue"
+            }}>
+        </div>
+        <div className="w-[1px] h-2 bg-[#2059FF] float-start"></div>
+      </div>
+      <div className='bg-[#F0F0F0] text-[#2059FF] flex flex-col items-center py-[6px] px-2 rounded-lg'>
+        <div className='text-sm font-medium'>14%</div>
+        <div className='text-xs font-medium'>discount</div>
+      </div>
+      <div className='flex flex-col items-center '>
+        <div className="w-[1px] h-2 bg-[#2059FF] float-start"></div>
+        <div 
+          className="w-0 h-0 float-end" 
+          style={{
+            borderLeft: "4px solid transparent",
+            borderRight: "4px solid transparent",
+            borderTop: "12p6solid blue"
+            }}>
+        </div>
+      </div>
+    </div>
+  )
+}
 
 export default function SpcxBarChart() {
-  const TooltipContent = () => {
-    return <div>123</div>
-  }
+  const [currentPoint, setCurrentPoint] = useState<any>(null);
 
-  const XAxisTick = ({ payload }:any) => {
-    return <div>{payload.value}</div>
-  }
+  const onMove = useCallback(
+    (data?: any) => {
+      if (!data || !data.activePayload) setCurrentPoint(null);
+      const { activePayload } = data;
+      if (activePayload && Array.isArray(activePayload)) {
+        const { payload } = activePayload[0];
+        setCurrentPoint(payload);
+      } else {
+        setCurrentPoint(null)
+      }
+    },
+    [],
+  );
 
   return (
     <BarChart
       width={370}
       height={376}
       data={data}
-      barGap={20}
       maxBarSize={28}
-      margin={{
-        top: 5,
-        right: 30,
-        left: 20,
-        bottom: 5,
-      }}
+      onMouseDown={onMove}
+      onMouseMove={onMove}
     >
       <defs>
         <linearGradient id={`color`} x1='0' y1='0' x2='0' y2='100%' spreadMethod='reflect'>
@@ -58,25 +130,54 @@ export default function SpcxBarChart() {
         </linearGradient>
       </defs>
       <CartesianGrid vertical={false} fillOpacity={1} />
-      <XAxis dataKey="product" tick={<XAxisTick />} />
+      <XAxis 
+        width={12}
+        dataKey="product" 
+        tick={<XAxisTick />} 
+        tickLine={false}
+        axisLine={false}
+        interval={0}
+      />
       <YAxis 
         tickMargin={20}
-        tickFormatter={(value) => `$${value}`}
         tickLine={false}
         axisLine={false}
         domain={[200, 380]} 
         ticks={[200, 220, 240, 260, 280, 300, 320, 340, 360, 380]}
+        tick={<YAxisTick/>}
       />
-      <Tooltip cursor={{fill: 'transparent'}} content={<TooltipContent/>}/>
-      <Legend />
+      {currentPoint ? 
+        <Tooltip 
+        position={{ y:0 }}
+        allowEscapeViewBox={{ x: true, y: true }}
+        cursor={{fill: 'transparent'}} 
+        content={<TooltipContent/>}
+      /> : <Tooltip
+        allowEscapeViewBox={{ x: true, y: true }}
+        cursor={{fill: 'transparent'}} 
+        content={<DiscountTooltip/>}
+        active={true}
+        position={{x:40, y: 256}}
+      />}
       <Bar
         background={false}
         barSize={28}
         dataKey="value" 
         activeBar={false}
         fill={`url(#color)`}
-      />
+      />    
+      <ReferenceLine y={256.59} stroke="#2059FF" strokeDasharray="3 3" />
+      {currentPoint && (
+        <ReferenceLine x={currentPoint.product} stroke="#0000004D" strokeDasharray="3 3" />
+      )}
+      {currentPoint && <ReferenceDot
+        x={currentPoint.product}
+        y={currentPoint.value}
+        fill='#2059FF'
+        r={5}
+        stroke="#2059FF"
+      />}
+      
     </BarChart>
   );
-
 }
