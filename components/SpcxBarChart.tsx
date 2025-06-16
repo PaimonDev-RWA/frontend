@@ -1,5 +1,5 @@
-import React, { PureComponent, useCallback, useMemo, useState } from 'react';
-import { BarChart, Bar, Rectangle, XAxis, YAxis, CartesianGrid, Tooltip, Text, ResponsiveContainer, ReferenceLine, ReferenceDot, ReferenceArea } from 'recharts';
+import React, { useCallback, useState } from 'react';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Text, ReferenceLine, ReferenceDot } from 'recharts';
 
 const data = [
   {
@@ -78,7 +78,7 @@ const DiscountTooltip = () => {
         </div>
         <div className="w-[1px] h-2 bg-[#2059FF] float-start"></div>
       </div>
-      <div className='bg-[#F0F0F0] text-[#2059FF] flex flex-col items-center py-[6px] px-2 rounded-lg'>
+      <div className='bg-[#F0F0F0] text-[#2059FF] flex flex-col items-center justify-center h-10 px-2 rounded-lg'>
         <div className='text-sm font-medium'>14%</div>
         <div className='text-xs font-medium'>discount</div>
       </div>
@@ -89,7 +89,7 @@ const DiscountTooltip = () => {
           style={{
             borderLeft: "4px solid transparent",
             borderRight: "4px solid transparent",
-            borderTop: "12p6solid blue"
+            borderTop: "6px solid blue"
             }}>
         </div>
       </div>
@@ -116,12 +116,13 @@ export default function SpcxBarChart() {
 
   return (
     <BarChart
-      width={370}
+      width={375}
       height={376}
       data={data}
       maxBarSize={28}
       onMouseDown={onMove}
       onMouseMove={onMove}
+      margin={{ left: -14 }}
     >
       <defs>
         <linearGradient id={`color`} x1='0' y1='0' x2='0' y2='100%' spreadMethod='reflect'>
@@ -157,7 +158,7 @@ export default function SpcxBarChart() {
         cursor={{fill: 'transparent'}} 
         content={<DiscountTooltip/>}
         active={true}
-        position={{x:40, y: 256}}
+        position={{x:42, y: 238}}
       />}
       <Bar
         background={false}
