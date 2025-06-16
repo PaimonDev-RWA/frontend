@@ -1,14 +1,20 @@
 'use client'
-import { useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import WarningDialog from './WarningDialog';
 
 export const DisclaimerModal = () => {
   const [open, setOpen] = useState(true);
-  
+  const openFn = useCallback((isOpen: boolean) => {
+    setOpen(isOpen);
+    sessionStorage.setItem('openDisclaimer', '1')
+  }, [setOpen])
+  const realOpen = useMemo(() => {
+    return open && !sessionStorage.getItem('openDisclaimer')
+  }, [open])
   return (
     <WarningDialog
-      open={open}
-      onClose={() => setOpen(false)}
+      open={realOpen}
+      onClose={() => openFn(false)}
       bodyClassName="md:w-[500px] px-5 py-7"
     >
       <div className="flex flex-col items-center">
@@ -17,7 +23,7 @@ export const DisclaimerModal = () => {
         </div>
         <button
           className="mt-10 btn primary w-full h-[52px]"
-          onClick={() => setOpen(false)}
+          onClick={() => openFn(false)}
         >
           <div className="inline-block text-lg font-medium leading-[20px]">
             I understand

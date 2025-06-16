@@ -61,7 +61,7 @@ export default async function RootLayout({
               <header className="fixed inset-x-0 top-0 z-10 bg-main flex justify-end items-center px-4 md:px-16 md:py-6 text-base h-[60px] md:h-auto">
                 <TopNav />
                 <MobileNav />
-
+                <DisclaimerModal/>
                 <div className="md:flex items-center gap-2 hidden">
                   <button
                     className="btn gap-2 bg-paperDarkContrast text-sm h-10 pr-4"
@@ -211,7 +211,6 @@ export default async function RootLayout({
                     </div>
                   </div>
                 </div>        
-                <DisclaimerModal/>
                 <div className="mt-12 text-left text-base text-secondary">
                   © 2025 Paimon Finance. All rights reserved.
                 </div>

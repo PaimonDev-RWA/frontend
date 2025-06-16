@@ -1127,9 +1127,10 @@ export const DepositOrWithdrawForm = ({
                 </label>
               </div>
             )}
+            <div className='flex md:hidden mb-[-20px]'>{redirectTradeButton}</div>
           </div>
         </div>
-        {redirectTradeButton}
+        <div className='hidden md:flex'>{redirectTradeButton}</div>
       </div>
     </>
   );
