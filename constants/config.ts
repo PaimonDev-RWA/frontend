@@ -2,6 +2,7 @@ import { ChainConfigI } from '@/utils/types';
 import { ChainId } from '@dodoex/api';
 import type { WidgetProps } from '@dodoex/widgets';
 import BCRED from '@/assets/BCRED.svg';
+import Spacx from '@/assets/Spacx.svg';
 import BigNumber from 'bignumber.js';
 
 export const TITLE = 'Paimon';
@@ -67,7 +68,7 @@ const SepoliaChainConfig: ChainConfigI = {
       RWAToken: {
         decimals: 18,
         logoURI:
-          'https://images.dodoex.io/DEBeLu0yv5D4DUPkL-DJyv1b_LA9Vyc4j83nGteTGwE/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy9kZXYvMTExNTUxMTEvMHhjM2NjOTAzZTllOGQ3ZmFlMTQxOTJmYzQ0NWUxNGQwM2ZkNWZkYzA5.webp',
+          'https://images.dodoex.io/sTzVNN7N34ORCA4Em5106u067MDPZ6Na73nU-4CSw0c/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy91cGxvYWRfaW1nXzc1MzEwNTNfMjAyNTA2MTYwMTQ4MTc2MDEuc3Zn.webp',
         name: 'Paimon SpaceX SPV Token',
         address: '0x91E25b1dC163aa523a41A29d2CcDE71Ee0bEaAe2',
         symbol: 'SPCX',
@@ -238,10 +239,13 @@ export const RWAToken = Object.values(ChainConfig.RWAManagerConfig).map(
 )[0];
 
 export const PRODUCT_LOGO_LIST: Record<
-  number,
+  string,
   { ICON: React.FC<React.ComponentProps<'svg'>> }
 > = {
-  1: {
+  'BCRED': {
     ICON: BCRED,
   },
+  'SpaceX': {
+    ICON: Spacx
+  }
 };

@@ -69,9 +69,9 @@ export function TransactionList({
     <>
       {isLoading && (
         <>
-          {increaseArray(3).map((i) => (
-            <div key={i} className="relative flex w-full pl-6 pr-12 py-5">
-              <div className="absolute bottom-0 right-6 left-20 h-[1px] bg-border" />
+          {increaseArray(3).map((i, index) => (
+            <div key={i} className="relative flex w-full px-3 py-5">
+              {index < 2 && <div className="absolute bottom-0 right-6 left-20 h-[1px] bg-border" />}
               <div className="animate-pulse bg-skeleton rounded-full w-10 h-10" />
               <div className="ml-2 flex-1">
                 <div className="animate-pulse bg-skeleton rounded-[2px] h-[22px]" />
@@ -103,7 +103,7 @@ export function TransactionList({
           return (
             <div
               key={item.id}
-              className={clsx('relative flex pl-5 py-4', {
+              className={clsx('relative flex px-3 py-5', {
                 'cursor-pointer hover:bg-hover [&:not(:hover)>svg:last-child]:invisible':
                   url,
               })}

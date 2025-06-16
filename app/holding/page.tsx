@@ -8,7 +8,7 @@ import { Countdown } from '@/components/operation-cards/Countdown';
 import { OperationRowContainer } from '@/components/operation-cards/OperationRowContainer';
 import { RedeemModal } from '@/components/operation-cards/RedeemModal';
 import { UserTotalPortfolioValueChart } from '@/components/UserTotalPortfolioValueChart';
-import { ChainConfig, PRODUCT_LOGO_LIST } from '@/constants/config';
+import { ChainConfig, PRODUCT_LOGO_LIST, ProductName } from '@/constants/config';
 import { DEFAULT_PRODUCT_LIST_DATA } from '@/constants/defaultData';
 import { PRODUCT_LIST_URL, USER_REQUEST_URL } from '@/constants/url';
 import { formatDate } from '@/utils/time';
@@ -48,7 +48,6 @@ const filterList = [
 
 export default function Holding() {
   const { account } = useWalletStore();
-
   const router = useRouter();
 
   const [type, setType] = useState<'ongoing' | 'finished'>('ongoing');
@@ -174,7 +173,7 @@ export default function Holding() {
             );
           })}
           {productList.map(({ id, name, logo }) => {
-            const ICON = PRODUCT_LOGO_LIST[id]?.ICON;
+            const ICON = PRODUCT_LOGO_LIST[name]?.ICON;
             return (
               <button
                 key={name}
@@ -220,6 +219,7 @@ export default function Holding() {
               const productName =
                 productList.find((product) => product.id === item.productId)
                   ?.fullName ?? item.productName;
+              const depositUrl = productName === ProductName.SpaceX ? '/spacx' : '/'
               const productFullname = (
                 <div className="text-lg leading-[20px]">{productName}</div>
               );
@@ -471,7 +471,7 @@ export default function Holding() {
                       className="btn blue flex-1 md:flex-none"
                       disabled={row1Disabled}
                       onClick={() => {
-                        router.push('/');
+                        router.push(depositUrl);
                       }}
                     >
                       {isDeposit ? 'Deposit more' : 'Request more'}

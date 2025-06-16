@@ -83,23 +83,23 @@ export default function Page() {
 
   return (
     <>
-      <div className="flex flex-col md:flex-row px-4 md:px-16 md:pt-6 pb-0 bg-no-repeat bg-bottom md:bg-right-bottom relative">
+      <div className="flex flex-col md:flex-row px-4 md:px-16 md:pt-6 pb-0 bg-no-repeat bg-bottom md:bg-right-bottom relative mt-10 md:mt-0">
         <div className='relative'>
           <div className="rounded-lg border border-[rgba(0, 0, 0, 0.1)] w-fit px-3 py-[6px] flex items-center gap-1">
             <BlackstoneLogo />
             <div className="text-2xl leading-[26px] font-semibold">SPCX</div>
           </div>
-          <div className="text-[40px] md:text-[80px] leading-[60px] md:leading-[87px] font-semibold pt-3 md:pt-5 max-w-[702px]">
+          <div className="text-[40px] md:text-[80px] leading-[44px] md:leading-[87px] font-semibold pt-3 md:pt-5 max-w-[702px]">
             Paimon SpaceX SPV Token (SPCX)
           </div>
-          <a
-            className="mt-10 btn primary w-[240px] h-[52px]"
-            href="#deposit"
+          <button
+            className="relative z-10 mt-10 btn primary w-[240px] h-[52px]"
+            onClick={() => setDepositDialogOpen(true)}
           >
             <div className="inline-block text-lg font-medium leading-[20px]">
               Invest Now
             </div>
-          </a>
+          </button>
           <div className='md:absolute bottom-0 md:w-[702px]'>
             <SpcxBG/>
           </div>
@@ -573,12 +573,12 @@ export default function Page() {
           <div className='mt-5 text-secondary flex items-center text-xs'>※ Data Sources: Public Information</div>
         </div>
       </div>
-      <div id='deposit' className='flex px-[68px] py-20 gap-5'>
+      <div id='deposit' className='flex px-4 py-10 md:px-[68px] md:py-20 gap-5'>
         <div className='flex py-3 px-5 border flex-1'>
           <div className="flex-1 flex flex-col">
             <div className="flex-1 flex flex-col md:flex-row border-b pb-3">
               <NumCard
-                className='border-r basis-1/2'
+                className='md:border-r basis-1/2 border-b md:border-b-0'
                 title={
                   <div className="flex flex-col items-center gap-2">
                     <div>per Share Price</div>
@@ -641,7 +641,7 @@ export default function Page() {
               </NumCard>
             </div>
             <div className="flex-1 flex flex-col md:flex-row py-3">
-              <NumCard title="Implied Valuation" className='border-r basis-1/2'>
+              <NumCard title="Implied Valuation" className='md:border-r basis-1/2 border-b md:border-b-0'>
                 <div>
                   $415B
                 </div>

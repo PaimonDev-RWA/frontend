@@ -28,7 +28,7 @@ function WalletPendingBtn(props: React.PropsWithChildren) {
     <Tooltip
       placement="bottom-end"
       title={
-        <div className="w-[200px] overflow-y-auto">
+        <div className="w-[356px] overflow-y-auto my-[-12px]">
           <TransactionList
             account={account}
             isLoading={
