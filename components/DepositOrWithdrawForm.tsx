@@ -321,7 +321,7 @@ export const DepositOrWithdrawForm = ({
 
   const [USDCBalance, USDCAllowance] = useMemo(() => {
     if (!USDCQuery.data) {
-      return [new BigNumber(0), new BigNumber(0)];
+      return [new BigNumber(NaN), new BigNumber(NaN)];
     }
     return [
       new BigNumber(USDCQuery.data?.balance.toString() ?? 0).div(
@@ -335,7 +335,7 @@ export const DepositOrWithdrawForm = ({
 
   const [RWATokenBalance] = useMemo(() => {
     if (!RWATokenQuery.data) {
-      return [new BigNumber(0), new BigNumber(0)];
+      return [new BigNumber(NaN), new BigNumber(NaN)];
     }
     return [
       new BigNumber(RWATokenQuery.data?.balance.toString() ?? 0).div(
@@ -941,7 +941,7 @@ export const DepositOrWithdrawForm = ({
                       <div className="flex justify-between text-sm font-medium leading-[15px]">
                         <div>Effective Date</div>
                         <div className="font-semibold">
-                          {subscriptionConfig
+                          {subscriptionConfig?.startTime
                             ? formatDate(subscriptionConfig.startTime)
                             : '-'}
                         </div>
@@ -949,7 +949,7 @@ export const DepositOrWithdrawForm = ({
                       <div className="flex justify-between text-sm font-medium leading-[15px]">
                         <div>Next Redemption Date</div>
                         <div className="font-semibold">
-                          {redemptionConfig
+                          {redemptionConfig?.startTime
                             ? formatDate(redemptionConfig.startTime)
                             : '-'}
                         </div>
