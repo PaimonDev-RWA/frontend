@@ -78,8 +78,7 @@ export const DepositOrWithdrawForm = ({
   chains,
   redirectTradeButton
 }: DepositFormProps) => {
-  // const { account } = useWalletStore();
-  const account = '0xf859fb7f8811a5016e9a5380b497957343f40476'
+  const { account } = useWalletStore();
   const execute = useSubmissionExecute();
   const { contractRequests } = useContractRequest();
   const router = useRouter();
