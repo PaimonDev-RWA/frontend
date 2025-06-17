@@ -928,12 +928,10 @@ export const DepositOrWithdrawForm = ({
                   <div className="flex justify-between text-sm font-medium leading-[15px]">
                     <div>Minimum Deposit</div>
                     <div className="font-semibold text-active">
-                      {formatTokenAmountNumber({
+                      ${formatTokenAmountNumber({
                         input: minDepositAmount,
                         decimals: subscriptionConfig?.USDCMock.decimals,
                       })}
-                      &nbsp;
-                      {subscriptionConfig?.USDCMock.symbol ?? '-'}
                     </div>
                   </div>
                   {

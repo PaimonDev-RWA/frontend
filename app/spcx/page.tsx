@@ -457,7 +457,7 @@ export default function Page() {
           <div className='mt-5 text-secondary flex items-center text-xs'>※ Data Sources: Public Information</div>
         </div>
       </div>
-      <div id='deposit' className='flex px-4 py-10 md:px-[68px] md:py-20 gap-5'>
+      <div className='flex px-4 py-10 md:px-[68px] md:py-20 gap-5'>
         <div className='flex py-3 px-5 border flex-1'>
           <div className="flex-1 flex flex-col">
             <div className="flex-1 flex flex-col md:flex-row border-b pb-3">

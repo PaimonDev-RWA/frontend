@@ -23,12 +23,14 @@ import { ReactNode, useMemo, useState } from 'react';
 function NumCard({
   title,
   children,
+  className
 }: {
   title: ReactNode;
   children: ReactNode;
+  className?: string;
 }) {
   return (
-    <div className="min-h-[160px] md:min-h-[186px] bg-[#0000000F] p-7 flex flex-col justify-center items-center gap-2 flex-1 self-stretch">
+    <div className={`min-h-[160px] md:min-h-[150px] bg-[#F0F0F0] p-7 flex flex-col justify-center items-center gap-2 flex-1 self-stretch ${className ?? ''}`}>
       <div className="text-[#1539A3] font-semibold text-[28px] md:text-4xl">{children}</div>
       <div className="text-center text-[#000] font-medium text-sm leading-[15px]">
         {title}
@@ -40,14 +42,16 @@ function NumCard({
 function KeyNumCard({
   title,
   children,
+  className
 }: {
   title: ReactNode;
   children: ReactNode;
+  className?: string;
 }) {
   return (
-    <div className="min-h-[110px] md:min-h-[160px] bg-main p-7 flex flex-col justify-center items-center gap-2 flex-1 self-stretch">
-      <div className="text-[#1539A3] font-semibold text-[28px] md:text-5xl">{children}</div>
-      <div className="text-[#000] font-medium text-base">{title}</div>
+    <div className={`min-h-[100px] md:min-h-[100px] py-4 flex flex-col border-b ${className ?? ''}`}>
+      <div className="text-secondary">{title}</div>
+      <div className="text-[#000] font-semibold text-[28px] md:text-4xl mt-1">{children}</div>
     </div>
   );
 }
@@ -130,7 +134,7 @@ export default function Page() {
 
   return (
     <>
-      <div className="px-4 md:px-16 md:pt-6 pb-[380px] md:pb-[38px] mb-[30px] bg-no-repeat bg-bottom md:bg-right-bottom bg-[url(/images/deposit-title-bc-mobile.png)] md:bg-[url(/images/deposit-title-bc.png)] bg-[length:413px_413px] md:bg-[length:731px_551px] relative">
+      <div className="bg-[#F0F0F0] px-4 md:px-16 md:pt-6 pb-[380px] md:pb-[38px] mb-[30px] bg-no-repeat bg-bottom md:bg-right-bottom bg-[url(/images/deposit-title-bc-mobile.png)] md:bg-[url(/images/deposit-title-bc.png)] bg-[length:413px_413px] md:bg-[length:731px_551px] relative">
         <div className="mt-10 md:mt-[75px] rounded-lg border border-[rgba(0, 0, 0, 0.1)] w-fit px-3 py-[6px] flex items-center gap-1">
           <BlackstoneLogo />
           <div className="text-2xl leading-[26px] font-semibold">HYD</div>
@@ -151,22 +155,23 @@ export default function Page() {
           real-world yield today
         </div>
       </div>
-      <div className="bg-[#F0F0F0] p-4 md:p-16 flex items-stretch gap-5 flex-col md:flex-row">
-        <div className="flex-1 flex flex-col gap-3">
-          <div className="flex-1 flex gap-3 flex-col md:flex-row">
+      <div className="bg-[#F0F0F0] p-3 md:p-16 flex items-stretch gap-5 flex-col md:flex-row">
+        <div className="flex-1 flex flex-col border p-3">
+          <div className="flex-1 flex flex-col md:flex-row border-b pb-3">
             <NumCard
+              className='md:border-r basis-1/2 border-b md:border-b-0'
               title={
                 <div className="flex flex-col items-center gap-2">
                   <div>Next Open date</div>
                   <div className="text-xs text-secondary leading-[13px]">
-                    (Deadline for 2025.06 Subscription)
+                    ((Deadline for 2025.07 Cohort Subscription))
                   </div>
                 </div>
               }
             >
-              <div>2025.05.20</div>
+              <div>2025.06.20</div>
             </NumCard>
-            <NumCard title="Support chains">
+            <NumCard className='basis-1/2' title="Support chains">
               <div className="flex gap-2 items-end mb-[3px]">
                 {sortedChains?.map((chain) => {
                   if (!chain) return null;
@@ -204,8 +209,18 @@ export default function Page() {
               </div>
             </NumCard>
           </div>
-          <div className="flex-1 flex gap-3 flex-col md:flex-row">
-            <NumCard title="Historical APY">
+          <div className="flex-1 flex flex-col md:flex-row py-3">
+            <NumCard 
+              title={
+                <div className="flex flex-col items-center gap-2">
+                  <div>Historical APY</div>
+                  <div className="text-xs text-secondary leading-[13px]">
+                    (HYD Current Price:1 HYD=1$)
+                  </div>
+                </div>
+              }
+              className='md:border-r basis-1/2 border-b md:border-b-0'
+            >
               <div>
                 {apy
                   ? formatPercentageNumber({
@@ -214,7 +229,7 @@ export default function Page() {
                   : '-'}
               </div>
             </NumCard>
-            <NumCard title="Invest in Top Tier Private Credit Funds like BCRED">
+            <NumCard className='basis-1/2' title="Invest in Top Tier Private Credit Funds like BCRED">
               <div>
                 <div className="text-center text-[28px] md:text-4xl leading-[37px]">BCRED</div>
                 <div className="text-center text-lg leading-[19px]">
@@ -223,7 +238,7 @@ export default function Page() {
               </div>
             </NumCard>
           </div>
-          <ul className="min-h-[100px] bg-[#0000000F] p-4 pl-10 md:pr-7 flex flex-col justify-center items-start gap-1 self-stretch list-disc text-secondary">
+          <ul className="min-h-[100px] p-4 pl-10 md:pr-7 flex flex-col justify-center items-start gap-1 self-stretch list-disc text-secondary border-t">
             <li>
               <div className="flex items-start md:items-center gap-2 flex-col md:flex-row">
                 <div className="text-secondary text-sm font-medium">
@@ -287,95 +302,55 @@ export default function Page() {
           <div className='ml-2'>Deposit</div>
         </div>
       </div>
-      <div className="bg-[#000] text-white text-center py-7 md:pt-16 md:pb-20 text-xl md:text-4xl font-semibold">
-        Why HYD Invests in BCRED?
+      <div className="bg-[#fff] text-black pt-10 pb-16 px-4 md:p-[68px]">
+        <div className='text-xl md:text-4xl font-semibold'>
+          Why HYD Invests in BCRED?
+        </div>
+        <div className='text-xl mt-3'>Strong Return Throughout Market Cycles.</div>
       </div>
-      <div className="bg-[#FFF] px-4 md:px-16 py-5 md:py-[68px]">
-        <div className="flex-1 flex flex-col gap-3">
-          <div className="flex gap-3 flex-col md:flex-row">
-            <KeyNumCard title="Blackstone AUM">
-              <div>${formatBigNumber(intro?.totalValue)}+</div>
-            </KeyNumCard>
-            <KeyNumCard title="Years Track Record">
-              <div>39+</div>
-            </KeyNumCard>
+      <div className='flex bg-[#FFF] pb-16 md:pb-[68px] flex-col md:flex-row'>
+        <div className="px-4 md:px-16 basis-1/2">
+          <KeyNumCard title="Blackstone AUM" className='border-t'>
+            <div>${formatBigNumber(intro?.totalValue)}+</div>
+          </KeyNumCard>
+          <KeyNumCard title="Years Track Record">
+            <div>39+</div>
+          </KeyNumCard>
+          <KeyNumCard title="BCRED Historical Max Drawdown">
+            <div>&lt; 3%</div>
+          </KeyNumCard>
+          <KeyNumCard title="Corporate Issuers">
+            <div>{intro?.corporateIssuers}+</div>
+          </KeyNumCard>
+          <KeyNumCard title="Investment Professionals Globally">
+            <div>{intro?.investmentProfessionalsGlobal}</div>
+          </KeyNumCard>
+          <div className="mt-5 text-sm leading-[15px] font-medium text-[#0000004D]">
+            ※ Data updated on 12/31/2025
           </div>
-          <div className="flex gap-3 flex-col md:flex-row">
-            <KeyNumCard title="BCRED Historical Max Drawdown">
-              <div>&lt; 3%</div>
-            </KeyNumCard>
-            <KeyNumCard title="Corporate Issuers">
-              <div>{intro?.corporateIssuers}+</div>
-            </KeyNumCard>
-            <KeyNumCard title="Investment Professionals Globally">
-              <div>{intro?.investmentProfessionalsGlobal}</div>
-            </KeyNumCard>
-          </div>
         </div>
-        <div className="mt-5 text-center text-sm leading-[15px] font-medium text-secondary">
-          (Data updated on 12/31/2024)
+        <div className='basis-1/2 px-4 mt-16 md:mt-0 md:pr-[68px]'>
+          <ReturnLineChart />
         </div>
       </div>
-      <div className="bg-[#2059FF] p-4 pt-7 md:p-16 md:pt-12">
-        <div className="text-xl md:text-3xl text-white font-semibold text-center">
-          Strong Return Throughout Market Cycles
-        </div>
-        <ReturnLineChart />
-      </div>
+      
       <div className="bg-[#F0F0F0] p-4 pt-7 md:p-16 md:pt-12 mt-1 md:mt-0">
         <div className="text-xl md:text-3xl text-primary font-semibold text-center">
           Portfolio Characteristics
         </div>
         <div className="mt-8 flex flex-col items-stretch gap-5">
-          <div className="flex gap-5 flex-col md:flex-row">
-            <div className="flex-1 bg-paper min-h-[512px] flex flex-col items-center justify-center">
+          <div className="flex flex-col md:flex-row">
+            <div className="flex-1 border md:border-r-0 min-h-[512px] flex flex-col items-center justify-center">
               <div className="text-xl font-semibold">Asset Allocation</div>
               <AssetAllocationPieChart data={intro?.assetAllocation} />
             </div>
-            <div className="flex-1 bg-paper min-h-[512px] flex flex-col items-center justify-center pt-5 md:pt-0">
+            <div className="flex-1 border border-t-0 md:border-t min-h-[512px] flex flex-col items-center justify-center pt-5 md:pt-0">
               <div className="text-xl font-semibold">
                 Top 5 Industries (FMV)
               </div>
               <Top5BarChart data={intro?.topFiveIndustries} />
             </div>
           </div>
-          {/* <div className="bg-paper px-10 pt-10 pb-16 flex flex-col items-stretch gap-10">
-            <div className="flex items-center gap-20">
-              <div className="w-[320px] grow-0 shrink-0 flex items-center justify-center">
-                <Image src={norstellaImg} alt="norstella" width={320} />
-              </div>
-              <div className="text-base font-medium">
-                Subscription-based provider of integrated data, insights, and
-                analytics to the global pharma community; provides real-time
-                information on thousands of clinical trials and drugs to assist
-                in market evaluation, clinical trial design, patient / HCP
-                recruitment, and disclosure / submission of trial results
-              </div>
-            </div>
-            <div className="h-px w-full bg-[#0000001A]" />
-            <div className="flex items-center gap-20">
-              <div className="w-[320px] grow-0 shrink-0 flex items-center justify-center">
-                <Image src={deviesImg} alt="devies" height={50} />
-              </div>
-              <div className="text-base font-medium">
-                Davies Group (“Davies”) is an international provider of
-                professional services and technology-enabled solutions to the
-                insurance industry
-              </div>
-            </div>
-            <div className="h-px w-full bg-[#0000001A]" />
-            <div className="flex items-center gap-20">
-              <div className="w-[320px] grow-0 shrink-0 flex items-center justify-center">
-                <Image src={agiImg} alt="agi" width={187} />
-              </div>
-              <div className="text-base font-medium">
-                Alliance Ground International (“AGI” ) is a U.S. based
-                outsourced provider of air cargo, ramp, passenger and USPS
-                priority mail handling services on behalf of air carrier
-                customers. AGI also offers security and cargo screening services
-              </div>
-            </div>
-          </div> */}
         </div>
       </div>
       <div className="bg-[#FFF] pt-5 px-4 pb-4 md:pt-12 md:px-16 md:pb-16">

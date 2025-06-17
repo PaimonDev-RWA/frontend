@@ -57,15 +57,21 @@ export default function ReturnLineChart() {
   );
 
   return (
-    <div className="mt-7 bg-[#FFF]">
-      <div className="p-4 md:p-10 flex items-start md:items-center justify-between flex-col md:flex-row">
-        <div className="text-sm md:text-lg font-medium text-primary max-w-[530px]">
-          BCRED has delivered strong returns and low volatility since inception
-          in January 2021
+    <div className="bg-[#FFF]">
+      <div className="flex items-start md:items-center justify-between flex-col md:flex-row">
+        <div>
+          <div className="text-lg font-semibold">
+            Strong Return Throughout Market Cycles
+          </div>
+          <div className="text-sm font-medium text-secondary">
+            BCRED has delivered strong returns and low volatility since inception
+            in January 2021
+          </div>
         </div>
+        
         <div className="flex items-center gap-2 mt-5 md:mt-0">
           <button
-            className="bg-[#0000000F] btn px-5 py-[10px] text-sm font-semibold text-secondary gap-2"
+            className="bg-[#0000000F] btn px-2 py-[10px] text-sm font-semibold text-secondary gap-2"
             onClick={() => {
               setOnlyBCRED(!onlyBCRED);
             }}
@@ -113,10 +119,10 @@ export default function ReturnLineChart() {
               </svg>
             )}
 
-            <div>Only see BCRED</div>
+            <div>Only BCRED</div>
           </button>
           <button
-            className="bg-[#0000000F] btn px-5 py-[10px] text-sm font-semibold text-secondary gap-2"
+            className="bg-[#0000000F] btn px-2 py-[10px] text-sm font-semibold text-secondary gap-2"
             onClick={() => {
               window.open('https://www.bcred.com/performance/', '_blank');
             }}
@@ -299,6 +305,13 @@ export default function ReturnLineChart() {
           </linearGradient>
         </defs>
       </LineChart>
+      <div className='flex border p-5 flex-wrap gap-5'>
+        <div className='flex items-center text-sm'><div className='bg-[#2059FF] w-3 h-3 rounded-sm mr-2'/><p className='text-secondary'><span className='text-black'>HYD</span>(Data source before May 2025 is from BCRED)</p></div>
+        <div className='flex items-center text-sm'><div className='bg-[#E99D65] w-3 h-3 rounded-sm mr-2'/>Investment Grade Bonds</div>
+        <div className='flex items-center text-sm'><div className='bg-[#6862CC] w-3 h-3 rounded-sm mr-2'/>Leveraged Loans</div>
+        <div className='flex items-center text-sm'><div className='bg-[#64D5D1] w-3 h-3 rounded-sm mr-2'/>US High Yield</div>
+        <div className='flex items-center text-sm'><div className='bg-[#B3E94F] w-3 h-3 rounded-sm mr-2'/>S&P500</div>
+      </div>
     </div>
   );
 }
