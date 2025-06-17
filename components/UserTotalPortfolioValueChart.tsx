@@ -1,6 +1,6 @@
 import { DEFAULT_STATISTICS_USER_TOTAL_PORTFOLIO_DATA } from '@/constants/defaultData';
 import { STATISTICS_USER_TOTAL_PORTFOLIO_URL } from '@/constants/url';
-import { BCRED, BCRED_id, StatisticsUserTotalPortfolioI } from '@/utils/types';
+import { BCRED, SpaceX, BCRED_id, StatisticsUserTotalPortfolioI } from '@/utils/types';
 import { formatBigNumber } from '@/utils/utils';
 import { LineChart } from '@mui/x-charts/LineChart';
 import { PieChart } from '@mui/x-charts/PieChart';
@@ -13,6 +13,7 @@ import { formatPercentageNumber } from '@dodoex/widgets';
 
 const pieChartColors = {
   [BCRED]: '#2059FF',
+  [SpaceX]: '#000'
 };
 
 export const UserTotalPortfolioValueChart = ({
@@ -27,7 +28,7 @@ export const UserTotalPortfolioValueChart = ({
     data: {
       data: {
         userTotalValue,
-        chart: { [BCRED]: BCRED_data },
+        chart: { [BCRED]: BCRED_data, [SpaceX]: SpaceX_data },
         productFinnalValue,
       },
     },
@@ -51,13 +52,14 @@ export const UserTotalPortfolioValueChart = ({
   });
 
   const chartData = useMemo(() => {
-    if (!BCRED_data) {
+    if (!BCRED_data || !SpaceX_data) {
       return [];
     }
     return Object.entries(BCRED_data)
+      .concat(Object.entries(SpaceX_data))
       .map(([, value]) => value)
       .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
-  }, [BCRED_data]);
+  }, [BCRED_data, SpaceX_data]);
 
   const chartDataLength = Math.min(chartData.length);
   const userTotalValueNumber = Number(userTotalValue);
