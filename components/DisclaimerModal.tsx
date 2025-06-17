@@ -9,7 +9,7 @@ export const DisclaimerModal = () => {
     sessionStorage.setItem('openDisclaimer', '1')
   }, [setOpen])
   const realOpen = useMemo(() => {
-    return open && !sessionStorage.getItem('openDisclaimer')
+    return open && !sessionStorage?.getItem('openDisclaimer')
   }, [open])
   return (
     <WarningDialog

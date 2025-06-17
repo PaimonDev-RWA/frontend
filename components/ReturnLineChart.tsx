@@ -59,19 +59,18 @@ export default function ReturnLineChart() {
   return (
     <div className="bg-[#FFF]">
       <div className="flex items-start md:items-center justify-between flex-col md:flex-row">
-        <div>
+        <div className='mr-5'>
           <div className="text-lg font-semibold">
-            Strong Return Throughout Market Cycles
+            $100 invested over time.
           </div>
           <div className="text-sm font-medium text-secondary">
-            BCRED has delivered strong returns and low volatility since inception
-            in January 2021
+            BCRED has delivered strong returns and low volatility since inception in January 2021
           </div>
         </div>
         
         <div className="flex items-center gap-2 mt-5 md:mt-0">
           <button
-            className="bg-[#0000000F] btn px-2 py-[10px] text-sm font-semibold text-secondary gap-2"
+            className="bg-[#0000000F] btn px-2 py-[10px] text-sm font-semibold text-secondary gap-2 min-w-[127px]"
             onClick={() => {
               setOnlyBCRED(!onlyBCRED);
             }}
@@ -122,7 +121,7 @@ export default function ReturnLineChart() {
             <div>Only BCRED</div>
           </button>
           <button
-            className="bg-[#0000000F] btn px-2 py-[10px] text-sm font-semibold text-secondary gap-2"
+            className="bg-[#0000000F] btn px-2 py-[10px] text-sm font-semibold text-secondary gap-2 min-w-[127px]"
             onClick={() => {
               window.open('https://www.bcred.com/performance/', '_blank');
             }}
@@ -189,7 +188,6 @@ export default function ReturnLineChart() {
             data: BCRED_data?.slice(0, chartDataLength).map((item) => {
               return Number(item.rate) / 100;
             }),
-            area: true,
             showMark: false,
             color: '#2059FF',
           },
@@ -201,7 +199,6 @@ export default function ReturnLineChart() {
                   data: US_data?.slice(0, chartDataLength).map((item) => {
                     return Number(item.rate) / 100;
                   }),
-                  area: true,
                   showMark: false,
                   color: '#E99D65',
                 },
@@ -210,7 +207,6 @@ export default function ReturnLineChart() {
                   data: Investment_data?.slice(0, chartDataLength).map((item) => {
                     return Number(item.rate) / 100;
                   }),
-                  area: true,
                   showMark: false,
                   color: '#64D5D1',
                 },
@@ -219,7 +215,6 @@ export default function ReturnLineChart() {
                   data: SP_data?.slice(0, chartDataLength).map((item) => {
                     return Number(item.rate) / 100;
                   }),
-                  area: true,
                   showMark: false,
                   color: '#B3E94F',
                 },
@@ -228,14 +223,13 @@ export default function ReturnLineChart() {
                   data: Leveraged_data?.slice(0, chartDataLength).map((item) => {
                     return Number(item.rate) / 100;
                   }),
-                  area: true,
                   showMark: false,
                   color: '#000',
                 },
               ]),
         ]}
         margin={{ left: 40, top: 0, right: 40 }}
-        height={423}
+        height={364}
         slots={{
           axisContent: (props) => {
             const { axisData, dataIndex, series } = props;

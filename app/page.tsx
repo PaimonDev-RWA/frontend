@@ -134,8 +134,8 @@ export default function Page() {
 
   return (
     <>
-      <div className="bg-[#F0F0F0] px-4 md:px-16 md:pt-6 pb-[380px] md:pb-[38px] mb-[30px] bg-no-repeat bg-bottom md:bg-right-bottom bg-[url(/images/deposit-title-bc-mobile.png)] md:bg-[url(/images/deposit-title-bc.png)] bg-[length:413px_413px] md:bg-[length:731px_551px] relative">
-        <div className="mt-10 md:mt-[75px] rounded-lg border border-[rgba(0, 0, 0, 0.1)] w-fit px-3 py-[6px] flex items-center gap-1">
+      <div className=" mt-10 md:mt-0 md:pt-6 bg-[#F0F0F0] px-4 md:px-16 pb-[380px] md:pb-[38px] mb-[30px] bg-no-repeat bg-bottom md:bg-right-bottom bg-[url(/images/deposit-title-bc-mobile.png)] md:bg-[url(/images/deposit-title-bc.png)] bg-[length:413px_413px] md:bg-[length:731px_551px] relative">
+        <div className="rounded-lg border border-[rgba(0, 0, 0, 0.1)] w-fit px-3 py-[6px] flex items-center gap-1">
           <BlackstoneLogo />
           <div className="text-2xl leading-[26px] font-semibold">HYD</div>
         </div>
