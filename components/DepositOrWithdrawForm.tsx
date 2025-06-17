@@ -78,7 +78,8 @@ export const DepositOrWithdrawForm = ({
   chains,
   redirectTradeButton
 }: DepositFormProps) => {
-  const { account } = useWalletStore();
+  // const { account } = useWalletStore();
+  const account = '0xf859fb7f8811a5016e9a5380b497957343f40476'
   const execute = useSubmissionExecute();
   const { contractRequests } = useContractRequest();
   const router = useRouter();
@@ -186,7 +187,7 @@ export const DepositOrWithdrawForm = ({
     ],
     enabled: !!account && subscriptionConfig?.address != null,
     queryFn: async () => {
-      if (!contractRequests || !account || !subscriptionConfig) {
+      if (!contractRequests || !account || !subscriptionConfig || !subscriptionConfig.chainId || !subscriptionConfig.address) {
         return null;
       }
       const iface = new Interface([
@@ -257,7 +258,7 @@ export const DepositOrWithdrawForm = ({
     ],
     enabled: !!account && redemptionConfig?.address != null,
     queryFn: async () => {
-      if (!contractRequests || !account || !redemptionConfig) {
+      if (!contractRequests || !account || !redemptionConfig || !redemptionConfig.chainId || !redemptionConfig.address) {
         return null;
       }
       const iface = new Interface([
@@ -454,6 +455,7 @@ export const DepositOrWithdrawForm = ({
         !account ||
         !subscriptionConfig ||
         !subscriptionConfig.manager ||
+        !subscriptionConfig.period ||
         isDepositExceeded ||
         isDepositLowerThanMinDepositAmount ||
         kyc.type !== 'verified'
@@ -552,6 +554,7 @@ export const DepositOrWithdrawForm = ({
     }
     if (
       !subscriptionConfig ||
+      !subscriptionConfig.startTime ||
       Date.now() < subscriptionConfig.startTime * 1000
     ) {
       return {
@@ -651,7 +654,7 @@ export const DepositOrWithdrawForm = ({
         onClick: () => useGlobalStatus.setState({ openConnectWallet: true }),
       };
     }
-    if (!redemptionConfig || Date.now() < redemptionConfig.startTime * 1000) {
+    if (!redemptionConfig || ! redemptionConfig.startTime || Date.now() < redemptionConfig.startTime * 1000) {
       return {
         disabled: true,
         text: 'Request withdraw',
