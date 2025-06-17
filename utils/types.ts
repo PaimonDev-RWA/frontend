@@ -162,9 +162,21 @@ export interface StatisticsUserTotalPortfolioI {
           type: number;
         }
       >;
+      SpaceX: Record<
+        string,
+        {
+          rwaBalance: number | string;
+          usdcBalance?: number | string;
+          date: string;
+          rate: number;
+          value: string;
+          type: number;
+        }
+      >;
     };
     productFinnalValue: {
       BCRED: string;
+      SpaceX: string;
     };
   };
   message: string;
@@ -244,6 +256,7 @@ type DataItem = {
 };
 
 export const BCRED = 'BCRED';
+export const SpaceX = 'SpaceX';
 export const Investment = 'Investment Grade Bonds';
 export const US = 'US High Yield';
 export const SP = 'S&P500';

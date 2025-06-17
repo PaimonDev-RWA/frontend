@@ -27,14 +27,14 @@ export const TradeRedirectModal = (props: TradeRedirectModalProps) => {
         <div className="text-base leading-[17px] max-h-[280px] text-secondary overflow-y-auto px-5 py-4 break-all">
           <div className='mb-3'>You are about to visit an external link:</div>
 
-          <a className='text-[#2059FF]' href="https://pancakeswap.finance/liquidity/pool/bsc/0x7d94b911A51670f78a44A7Af3C2Bf773C42f2497">https://pancakeswap.finance/liquidity/pool/bsc/0x7d94b911A51670f78a44A7Af3C2Bf773C42f2497</a>
+          <a className='text-[#2059FF]' href="https://pancakeswap.finance/swap">https://pancakeswap.finance/swap</a>
 
           <div className='mt-3'>Please pay attention to your asset security.   </div>  
         </div>
         <div className='w-full px-5'>
           <button
             className="btn primary w-full h-[52px]"
-            onClick={() => window.open('https://pancakeswap.finance/liquidity/pool/bsc/0x7d94b911A51670f78a44A7Af3C2Bf773C42f2497', '_blank')}
+            onClick={() => window.open('https://pancakeswap.finance/swap', '_blank')}
           >
             <div className="inline-block text-lg font-medium leading-[20px]">
               Confirm
