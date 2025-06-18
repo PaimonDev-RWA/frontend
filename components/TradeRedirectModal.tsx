@@ -15,7 +15,7 @@ export const TradeRedirectModal = (props: TradeRedirectModalProps) => {
       onClose={onClose}
       bodyClassName="md:w-[500px] pb-5"
     >
-      <div className="flex flex-col items-center">
+      <div className="flex flex-col">
         <div className='flex justify-between h-[48px] items-center w-full border-b pl-5'>
           <div className='text-xl'>Redirect Reminder</div>
           <button className='bg-[#2059FF] w-12 h-12 flex items-center justify-center cursor-pointer' onClick={onClose}>

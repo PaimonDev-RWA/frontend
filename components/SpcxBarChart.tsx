@@ -27,6 +27,42 @@ const data = [
     value:	227.30
   },
 ];
+const TooltipContent = (props: any) => {
+  const item = props.payload[0];
+  if (!item) return null;
+
+  return <div className='bg-white rounded-sm w-[324px] relative p-4 top-0' style={{boxShadow: '0px 2px 12px 0px #0000001F'}}>
+    <div className='text-sm text-secondary'>Absolute price</div>
+    <div className='flex justify-between'>
+      <div className='flex items-center'><div className='w-3 h-3 bg-[#2059FF] mr-2 rounded-sm'></div>{item.payload.product}</div>
+      <div className='font-semibold'>${item.payload.value}</div>
+    </div>
+  </div>
+}
+const XAxisTick = (props: any) => {
+  const { x, y, payload } = props;
+  let value = payload.value
+  if (value.length > 7) value = `${value.substring(0, 4)}...`;
+
+  return <Text
+            fontSize={"12px"}
+            width={"12px"}
+            x={x} 
+            y={y} 
+            textAnchor="middle" 
+            verticalAnchor="start"
+        >{value}</Text>
+}
+
+const YAxisTick = (props: any) => {
+  const { x, y, payload } = props;
+  return <Text
+            fontSize={"12px"}
+            width={"12px"}
+            x={x-20} 
+            y={y}
+        >{`$${payload.value}`}</Text>
+}
 
 const DiscountTooltip = () => {
   return (
@@ -59,47 +95,6 @@ const DiscountTooltip = () => {
       </div>
     </div>
   )
-}
-
-const TooltipContent = (props: any) => {
-  const item = props.payload[0];
-
-  return (
-    <>
-      {item && <div className='bg-white rounded-sm w-[324px] relative p-4 top-0' style={{boxShadow: '0px 2px 12px 0px #0000001F'}}>
-        <div className='text-sm text-secondary'>Absolute price</div>
-        <div className='flex justify-between'>
-          <div className='flex items-center'><div className='w-3 h-3 bg-[#2059FF] mr-2 rounded-sm'></div>{item.payload.product}</div>
-          <div className='font-semibold'>${item.payload.value}</div>
-        </div>
-      </div>}
-      <DiscountTooltip />
-    </>
-  )
-}
-const XAxisTick = (props: any) => {
-  const { x, y, payload } = props;
-  let value = payload.value
-  if (value.length > 7) value = `${value.substring(0, 4)}...`;
-
-  return <Text
-            fontSize={"12px"}
-            width={"12px"}
-            x={x} 
-            y={y} 
-            textAnchor="middle" 
-            verticalAnchor="start"
-        >{value}</Text>
-}
-
-const YAxisTick = (props: any) => {
-  const { x, y, payload } = props;
-  return <Text
-            fontSize={"12px"}
-            width={"12px"}
-            x={x-20} 
-            y={y}
-        >{`$${payload.value}`}</Text>
 }
 
 export default function SpcxBarChart() {
@@ -152,13 +147,19 @@ export default function SpcxBarChart() {
         ticks={[200, 220, 240, 260, 280, 300, 320, 340, 360, 380]}
         tick={<YAxisTick/>}
       />
-      <Tooltip 
+      {currentPoint ? 
+        <Tooltip 
         position={{ y:0 }}
         allowEscapeViewBox={{ x: true, y: true }}
-        cursor={{ fill: 'transparent' }} 
+        cursor={{fill: 'transparent'}} 
         content={<TooltipContent/>}
+      /> : <Tooltip
+        allowEscapeViewBox={{ x: true, y: true }}
+        cursor={{fill: 'transparent'}} 
+        content={<DiscountTooltip/>}
         active={true}
-      />
+        position={{x:42, y: 238}}
+      />}
       <Bar
         background={false}
         barSize={28}

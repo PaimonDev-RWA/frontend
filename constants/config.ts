@@ -113,7 +113,7 @@ export const BSCChainConfig: ChainConfigI = {
   shortName: 'bsc',
   chainId: ChainId.BSC,
   logo: 'https://images.dodoex.io/jCzuyzrErvaMsBoyNuXbYcG8_qlcLa3bkmD0BII_iHo/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy91cGxvYWRfaW1nXzQ2Njg3MTlfMjAyMzA4MTUwODE0MzMyMzUud2VicA.webp',
-  minDepositAmount: new BigNumber(1),
+  minDepositAmount: new BigNumber(50000),
   RWAManagerConfig: {
     '0xF63D0a8E8c124d7c75e0E8aeeae6eF565b6ca703': {
       USDCMock: {

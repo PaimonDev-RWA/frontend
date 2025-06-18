@@ -343,7 +343,7 @@ export default function Page() {
         </div>
       </div>
       <div className="px-4 py-10 md:p-10 flex items-stretch flex-col md:flex-row bg-white">
-        <div className='px-[68px] py-10 border basis-1/3 border-r-0'>
+        <div className='px-[68px] py-10 border basis-1/2 border-r-0'>
           <div className='mb-10 max-h-[60px]'>
             <div className='text-xl font-semibold'>Estimated Revenue</div>
             <div className='text-sm text-secondary flex items-center'>
@@ -365,7 +365,7 @@ export default function Page() {
             <SpcxSingleBarChart/>
           </div>
         </div>
-        <div className='px-[68px] py-10 border basis-1/3 border-r-0'>
+        <div className='px-[68px] py-10 border basis-1/2'>
           <div className='mb-10 max-h-[60px]'>
             <div className='text-xl font-semibold'>Our discount</div>
             <div className='text-sm text-secondary'>Our average price is 10% lower than the average price of competing products.</div>
@@ -375,7 +375,7 @@ export default function Page() {
           </div>
           <div className='mt-10 text-secondary flex items-center text-xs'><div className='border-t border-dashed h-[1px] w-5 border-[#2059FF] mr-2'></div>The average price of competing products</div>
         </div>
-        <div className='px-[68px] py-10 border basis-1/3'>
+        {/* <div className='px-[68px] py-10 border basis-1/3'>
           <div className='mb-10'>
             <div className='text-xl font-semibold'>Market Valuation</div>
             <div className='text-sm text-secondary'>SpaceX's valuation milestones based on private funding rounds and secondary market transactions</div>
@@ -455,7 +455,7 @@ export default function Page() {
             </svg>
           </div>
           <div className='mt-5 text-secondary flex items-center text-xs'>※ Data Sources: Public Information</div>
-        </div>
+        </div> */}
       </div>
       <div className='flex px-4 py-10 md:px-[68px] md:py-20 gap-5'>
         <div className='flex py-3 px-5 border flex-1'>

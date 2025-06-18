@@ -47,7 +47,8 @@ const filterList = [
 ];
 
 export default function Holding() {
-  const { account } = useWalletStore();
+  // const { account } = useWalletStore();
+  const account = '0xF859Fb7F8811a5016e9A5380b497957343f40476'
   const router = useRouter();
 
   const [type, setType] = useState<'ongoing' | 'finished'>('ongoing');
