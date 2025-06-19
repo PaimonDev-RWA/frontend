@@ -195,7 +195,7 @@ export default async function RootLayout({
                           Partnership Request
                         </a>
                         <a
-                          href="https://drive.google.com/file/d/1bJdG7y-Ps1Xvr0ecFL8cT_-ko72EyA8V/view?usp=sharing"
+                          href="https://app.paimon.finance/privacy.pdf"
                           className="text-base font-normal text-primary hover:text-secondary"
                           target="_blank"
                         >
