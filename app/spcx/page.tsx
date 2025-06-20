@@ -5,6 +5,7 @@ import SpcxBG from '@/assets/spcx-bg.svg';
 import { DepositOrWithdrawForm } from '@/components/DepositOrWithdrawForm';
 import { HowToJoinModal } from '@/components/HowToJoinModal';
 import SpcxBarChart from '@/components/SpcxBarChart';
+import SpcxMarketValuationChart from '@/components/SpcxMarketValuationChart';
 import { SpcxQAGroup } from '@/components/SpcxQAGroup';
 import SpcxSingleBarChart from '@/components/SpcxSingleBarChart';
 import Tooltip from '@/components/Tooltip';
@@ -21,15 +22,19 @@ import { ReactNode, useMemo, useState } from 'react';
 function NumCard({
   title,
   children,
-  className
+  className,
 }: {
   title: ReactNode;
   children: ReactNode;
   className?: string;
 }) {
   return (
-    <div className={`min-h-[160px] md:min-h-[150px] flex flex-col justify-center items-center gap-2 flex-1 self-stretch ${className ?? ''}`}>
-      <div className="text-[#1539A3] font-semibold text-[28px] md:text-4xl">{children}</div>
+    <div
+      className={`min-h-[160px] md:min-h-[150px] flex flex-col justify-center items-center gap-2 flex-1 self-stretch ${className ?? ''}`}
+    >
+      <div className="text-[#1539A3] font-semibold text-[28px] md:text-4xl">
+        {children}
+      </div>
       <div className="text-center text-[#000] font-medium text-sm leading-[15px]">
         {title}
       </div>
@@ -44,10 +49,13 @@ export default function Page() {
   const { data } = useQuery<StatisticsI>({
     queryKey: ['statistics'],
     queryFn: async () => {
-      const response = await fetch(`${STATISTICS_URL}?productName=${ProductName.SpaceX}`, {
-        method: 'GET',
-        redirect: 'follow',
-      });
+      const response = await fetch(
+        `${STATISTICS_URL}?productName=${ProductName.SpaceX}`,
+        {
+          method: 'GET',
+          redirect: 'follow',
+        },
+      );
       if (!response.ok) {
         throw new Error('Network response was not ok');
       }
@@ -86,7 +94,7 @@ export default function Page() {
   return (
     <>
       <div className="flex flex-col md:flex-row px-4 md:px-16 md:pt-6 pb-0 bg-no-repeat bg-bottom md:bg-right-bottom relative mt-10 md:mt-0">
-        <div className='relative'>
+        <div className="relative">
           <div className="rounded-lg border border-[rgba(0, 0, 0, 0.1)] w-fit px-3 py-[6px] flex items-center gap-1">
             <BlackstoneLogo />
             <div className="text-2xl leading-[26px] font-semibold">SPCX</div>
@@ -102,15 +110,13 @@ export default function Page() {
               Invest Now
             </div>
           </button>
-          <div className='md:absolute bottom-0 md:w-[702px]'>
-            <SpcxBG/>
+          <div className="md:absolute bottom-0 md:w-[702px]">
+            <SpcxBG />
           </div>
         </div>
-        <div className='md:ml-20 flex-1 mt-10 md:mt-0'>
+        <div className="md:ml-20 flex-1 mt-10 md:mt-0">
           <div className="w-full h-px bg-[#000] opacity-10" />
-          <div
-            className="flex-1 flex flex-col items-start gap-5 py-7"
-          >
+          <div className="flex-1 flex flex-col items-start gap-5 py-7">
             <div className="text-xs font-medium flex items-center gap-1 px-2 py-[3px] rounded-[4px] border border-[#0000001A]">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -131,11 +137,9 @@ export default function Page() {
             </div>
           </div>
           <div className="w-full h-px bg-[#000] opacity-10" />
-          <div className='flex'>
-            <div className='flex-1'>
-              <div
-                className="flex-1 flex flex-col items-start gap-5 py-7"
-              >
+          <div className="flex">
+            <div className="flex-1">
+              <div className="flex-1 flex flex-col items-start gap-5 py-7">
                 <div className="text-xs font-medium flex items-center gap-1 px-2 py-[3px] rounded-[4px] border border-[#0000001A]">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -151,15 +155,11 @@ export default function Page() {
                   </svg>
                   Founded
                 </div>
-                <div className="text-lg font-semibold">
-                  2002 by Elon Musk
-                </div>
+                <div className="text-lg font-semibold">2002 by Elon Musk</div>
               </div>
             </div>
-            <div className='flex-1'>
-              <div
-                className="flex-1 flex flex-col items-start gap-5 py-7"
-              >
+            <div className="flex-1">
+              <div className="flex-1 flex flex-col items-start gap-5 py-7">
                 <div className="text-xs font-medium flex items-center gap-1 px-2 py-[3px] rounded-[4px] border border-[#0000001A]">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -183,9 +183,7 @@ export default function Page() {
           </div>
           <div className="w-full h-px bg-[#000] opacity-10" />
           <div>
-            <div
-              className="flex-1 flex flex-col items-start gap-5 py-7"
-            >
+            <div className="flex-1 flex flex-col items-start gap-5 py-7">
               <div className="text-xs font-medium flex items-center gap-1 px-2 py-[3px] rounded-[4px] border border-[#0000001A]">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -201,33 +199,34 @@ export default function Page() {
                 </svg>
                 Core Businesses
               </div>
-              <div className='flex flex-wrap'>
-                <div className='w-full md:w-auto md:basis-1/2 mb-5'>
-                  <div className="text-lg font-semibold">
-                    Launch Services
+              <div className="flex flex-wrap">
+                <div className="w-full md:w-auto md:basis-1/2 mb-5">
+                  <div className="text-lg font-semibold">Launch Services</div>
+                  <div className="text-sm text-secondary">
+                    Reusable rockets (Falcon 9, Falcon Heavy)
                   </div>
-                  <div className='text-sm text-secondary'>Reusable rockets (Falcon 9, Falcon Heavy)</div>
                 </div>
-                 <div className='w-full md:w-auto md:basis-1/2 mb-5'>
+                <div className="w-full md:w-auto md:basis-1/2 mb-5">
                   <div className="text-lg font-semibold">
                     Satellite Internet
                   </div>
-                  <div className='text-sm text-secondary'>Starlink, providing global broadband connectivity</div>
-                </div>
-                <div className='w-full md:w-auto md:basis-1/2'>
-                  <div className="text-lg font-semibold">
-                    In-Development
+                  <div className="text-sm text-secondary">
+                    Starlink, providing global broadband connectivity
                   </div>
-                  <div className='text-sm text-secondary'>Starship (interplanetary transport), Mars colonization plans, LEO platforms</div>
+                </div>
+                <div className="w-full md:w-auto md:basis-1/2">
+                  <div className="text-lg font-semibold">In-Development</div>
+                  <div className="text-sm text-secondary">
+                    Starship (interplanetary transport), Mars colonization
+                    plans, LEO platforms
+                  </div>
                 </div>
               </div>
             </div>
           </div>
           <div className="w-full h-px bg-[#000] opacity-10" />
-          <div
-            className="flex-1 flex flex-col items-start gap-5 pt-7"
-          >
-            <div className='flex justify-between w-full'>
+          <div className="flex-1 flex flex-col items-start gap-5 pt-7">
+            <div className="flex justify-between w-full">
               <div className="text-xs font-medium flex items-center gap-1 px-2 py-[3px] rounded-[4px] border border-[#0000001A]">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -243,9 +242,17 @@ export default function Page() {
                 </svg>
                 Business Milestones
               </div>
-              <div className='flex text-secondary text-xs items-center cursor-pointer hover:text-primary' onClick={() => setIsFoldMilstones(!isFoldMilstones)}>
+              <div
+                className="flex text-secondary text-xs items-center cursor-pointer hover:text-primary"
+                onClick={() => setIsFoldMilstones(!isFoldMilstones)}
+              >
                 {isFoldMilstones ? 'View All' : 'Fold'}
-                <div className={clsx('flex items-center ml-1', isFoldMilstones ? 'rotate-[90deg]' : 'rotate-[-90deg]')}>
+                <div
+                  className={clsx(
+                    'flex items-center ml-1',
+                    isFoldMilstones ? 'rotate-[90deg]' : 'rotate-[-90deg]',
+                  )}
+                >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="14"
@@ -261,234 +268,306 @@ export default function Page() {
                 </div>
               </div>
             </div>
-            <div className='flex flex-col relative'>
-              <div className='flex items-start relative h-[76px]'>
-                <div className='relative'>
-                  <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="5" cy="5" r="5" transform="rotate(90 5 5)" fill="black" fillOpacity="0.1"/>
+            <div className="flex flex-col relative">
+              <div className="flex items-start relative h-[76px]">
+                <div className="relative">
+                  <svg
+                    width="10"
+                    height="10"
+                    viewBox="0 0 10 10"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <circle
+                      cx="5"
+                      cy="5"
+                      r="5"
+                      transform="rotate(90 5 5)"
+                      fill="black"
+                      fillOpacity="0.1"
+                    />
                   </svg>
-                  <div className='bg-[#0000001A] flex-1 w-[1px] min-h-14 ml-1 relative top-[-5px] h-full'></div>
+                  <div className="bg-[#0000001A] flex-1 w-[1px] min-h-14 ml-1 relative top-[-5px] h-full"></div>
                 </div>
-                <div className='flex items-start'>
-                  <div className='text-lg font-semibold ml-10'>2023</div>
-                  <div className='text-secondary text-sm flex flex-wrap ml-5'>89% YoY revenue growth, driven by launch cadence and Starlink subscriptions</div>
+                <div className="flex items-start">
+                  <div className="text-lg font-semibold ml-10">2023</div>
+                  <div className="text-secondary text-sm flex flex-wrap ml-5">
+                    89% YoY revenue growth, driven by launch cadence and
+                    Starlink subscriptions
+                  </div>
                 </div>
               </div>
-              <div className='flex items-start relative h-[76px] mt-[-12px]'>
-                <div className='relative'>
-                  <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="5" cy="5" r="5" transform="rotate(90 5 5)" fill="black" fillOpacity="0.1"/>
+              <div className="flex items-start relative h-[76px] mt-[-12px]">
+                <div className="relative">
+                  <svg
+                    width="10"
+                    height="10"
+                    viewBox="0 0 10 10"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <circle
+                      cx="5"
+                      cy="5"
+                      r="5"
+                      transform="rotate(90 5 5)"
+                      fill="black"
+                      fillOpacity="0.1"
+                    />
                   </svg>
-                  <div className='bg-[#0000001A] flex-1 w-[1px] min-h-14 ml-1 relative top-[-5px] h-full'></div>
+                  <div className="bg-[#0000001A] flex-1 w-[1px] min-h-14 ml-1 relative top-[-5px] h-full"></div>
                 </div>
-                <div className='flex items-start'>
-                  <div className='text-lg font-semibold ml-10'>2021</div>
-                  <div className='text-secondary text-sm flex flex-wrap ml-5'>Starlink reaches over 100,000 users globally</div>
+                <div className="flex items-start">
+                  <div className="text-lg font-semibold ml-10">2021</div>
+                  <div className="text-secondary text-sm flex flex-wrap ml-5">
+                    Starlink reaches over 100,000 users globally
+                  </div>
                 </div>
               </div>
-              <div className='flex items-start relative h-[76px] mt-[-12px]'>
-                <div className='relative'>
-                  <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="5" cy="5" r="5" transform="rotate(90 5 5)" fill="black" fillOpacity="0.1"/>
+              <div className="flex items-start relative h-[76px] mt-[-12px]">
+                <div className="relative">
+                  <svg
+                    width="10"
+                    height="10"
+                    viewBox="0 0 10 10"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <circle
+                      cx="5"
+                      cy="5"
+                      r="5"
+                      transform="rotate(90 5 5)"
+                      fill="black"
+                      fillOpacity="0.1"
+                    />
                   </svg>
-                  <div className='bg-[#0000001A] flex-1 w-[1px] min-h-14 ml-1 relative top-[-5px] h-full'></div>
+                  <div className="bg-[#0000001A] flex-1 w-[1px] min-h-14 ml-1 relative top-[-5px] h-full"></div>
                 </div>
-                <div className='flex items-start'>
-                  <div className='text-lg font-semibold ml-10'>2020</div>
-                  <div className='text-secondary text-sm flex flex-wrap ml-5'>First crewed launch with NASA (Demo-2) under Commercial Crew Program</div>
+                <div className="flex items-start">
+                  <div className="text-lg font-semibold ml-10">2020</div>
+                  <div className="text-secondary text-sm flex flex-wrap ml-5">
+                    First crewed launch with NASA (Demo-2) under Commercial Crew
+                    Program
+                  </div>
                 </div>
               </div>
-              {!isFoldMilstones && 
+              {!isFoldMilstones && (
                 <>
-                  <div className='flex items-start relative h-[76px] mt-[-12px]'>
-                    <div className='relative'>
-                      <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <circle cx="5" cy="5" r="5" transform="rotate(90 5 5)" fill="black" fillOpacity="0.1"/>
+                  <div className="flex items-start relative h-[76px] mt-[-12px]">
+                    <div className="relative">
+                      <svg
+                        width="10"
+                        height="10"
+                        viewBox="0 0 10 10"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <circle
+                          cx="5"
+                          cy="5"
+                          r="5"
+                          transform="rotate(90 5 5)"
+                          fill="black"
+                          fillOpacity="0.1"
+                        />
                       </svg>
-                      <div className='bg-[#0000001A] flex-1 w-[1px] min-h-14 ml-1 relative top-[-5px] h-full'></div>
+                      <div className="bg-[#0000001A] flex-1 w-[1px] min-h-14 ml-1 relative top-[-5px] h-full"></div>
                     </div>
-                    <div className='flex items-start'>
-                      <div className='text-lg font-semibold ml-10'>2015</div>
-                      <div className='text-secondary text-sm flex flex-wrap ml-5'>First successful Falcon 9 landing, proving rocket reusability</div>
+                    <div className="flex items-start">
+                      <div className="text-lg font-semibold ml-10">2015</div>
+                      <div className="text-secondary text-sm flex flex-wrap ml-5">
+                        First successful Falcon 9 landing, proving rocket
+                        reusability
+                      </div>
                     </div>
                   </div>
-                  <div className='flex items-start relative h-[76px] mt-[-12px]'>
-                    <div className='relative'>
-                      <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <circle cx="5" cy="5" r="5" transform="rotate(90 5 5)" fill="black" fillOpacity="0.1"/>
+                  <div className="flex items-start relative h-[76px] mt-[-12px]">
+                    <div className="relative">
+                      <svg
+                        width="10"
+                        height="10"
+                        viewBox="0 0 10 10"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <circle
+                          cx="5"
+                          cy="5"
+                          r="5"
+                          transform="rotate(90 5 5)"
+                          fill="black"
+                          fillOpacity="0.1"
+                        />
                       </svg>
-                      <div className='bg-[#0000001A] flex-1 w-[1px] min-h-14 ml-1 relative top-[-5px] h-full'></div>
+                      <div className="bg-[#0000001A] flex-1 w-[1px] min-h-14 ml-1 relative top-[-5px] h-full"></div>
                     </div>
-                    <div className='flex items-start'>
-                      <div className='text-lg font-semibold ml-10'>2012</div>
-                      <div className='text-secondary text-sm flex flex-wrap ml-5'>Dragon becomes first commercial spacecraft to deliver cargo to the ISS</div>
+                    <div className="flex items-start">
+                      <div className="text-lg font-semibold ml-10">2012</div>
+                      <div className="text-secondary text-sm flex flex-wrap ml-5">
+                        Dragon becomes first commercial spacecraft to deliver
+                        cargo to the ISS
+                      </div>
                     </div>
                   </div>
-                  <div className='flex items-start relative h-[76px] mt-[-12px] mb-5'>
-                    <div className='relative'>
-                      <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <circle cx="5" cy="5" r="5" transform="rotate(90 5 5)" fill="black" fillOpacity="0.1"/>
+                  <div className="flex items-start relative h-[76px] mt-[-12px] mb-5">
+                    <div className="relative">
+                      <svg
+                        width="10"
+                        height="10"
+                        viewBox="0 0 10 10"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <circle
+                          cx="5"
+                          cy="5"
+                          r="5"
+                          transform="rotate(90 5 5)"
+                          fill="black"
+                          fillOpacity="0.1"
+                        />
                       </svg>
                     </div>
-                    <div className='flex items-start'>
-                      <div className='text-lg font-semibold ml-10'>2008</div>
-                      <div className='text-secondary text-sm flex flex-wrap ml-5'>Falcon 1 becomes first privately developed liquid-fuel rocket to reach orbit</div>
+                    <div className="flex items-start">
+                      <div className="text-lg font-semibold ml-10">2008</div>
+                      <div className="text-secondary text-sm flex flex-wrap ml-5">
+                        Falcon 1 becomes first privately developed liquid-fuel
+                        rocket to reach orbit
+                      </div>
                     </div>
                   </div>
                 </>
-              }
-              {isFoldMilstones && <div className='w-full h-14 absolute bottom-0' style={{ background: 'linear-gradient(180deg, rgba(240, 240, 240, 0) 0%, #F0F0F0 100%)' }}></div>}
+              )}
+              {isFoldMilstones && (
+                <div
+                  className="w-full h-14 absolute bottom-0"
+                  style={{
+                    background:
+                      'linear-gradient(180deg, rgba(240, 240, 240, 0) 0%, #F0F0F0 100%)',
+                  }}
+                ></div>
+              )}
             </div>
-          </div>  
+          </div>
         </div>
       </div>
       <div className="px-4 py-10 md:p-10 flex items-stretch flex-col md:flex-row bg-white">
-        <div className='px-[68px] py-10 border basis-1/2 border-r-0'>
-          <div className='mb-10 max-h-[60px]'>
-            <div className='text-xl font-semibold'>Estimated Revenue</div>
-            <div className='text-sm text-secondary flex items-center'>
-              <div className='mr-1'>Capital Raised: ~$9.74B across multiple rounds</div>
-              <Tooltip
-                title={EstimatedRevenueTooltip}
-                arrow
-                maxWidth={240}
-              >
+        <div className="py-5 px-7 border md:border-r-0 basis-1/3 md:min-w-[436px] flex flex-col gap-10">
+          <div className="min-h-[60px]">
+            <div className="text-xl leading-[22px] font-semibold">
+              Estimated Revenue
+            </div>
+            <div className="mt-2 text-sm leading-[15px] text-secondary flex items-center">
+              <div className="mr-1">
+                Capital Raised: ~$9.74B across multiple rounds
+              </div>
+              <Tooltip title={EstimatedRevenueTooltip} arrow maxWidth={240}>
                 <div className="flex items-start cursor-pointer">
-                  <svg width="15" height="16" viewBox="0 0 15 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path fillRule="evenodd" clipRule="evenodd" d="M7.5 0.75C3.36 0.75 0 4.11 0 8.25C0 12.39 3.36 15.75 7.5 15.75C11.64 15.75 15 12.39 15 8.25C15 4.11 11.64 0.75 7.5 0.75ZM6.75 4.5V6H8.25V4.5H6.75ZM6.75 7.5V12H8.25V7.5H6.75ZM1.5 8.25C1.5 11.5575 4.1925 14.25 7.5 14.25C10.8075 14.25 13.5 11.5575 13.5 8.25C13.5 4.9425 10.8075 2.25 7.5 2.25C4.1925 2.25 1.5 4.9425 1.5 8.25Z" fill="black" fillOpacity="0.5"/>
+                  <svg
+                    width="15"
+                    height="16"
+                    viewBox="0 0 15 16"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      clipRule="evenodd"
+                      d="M7.5 0.75C3.36 0.75 0 4.11 0 8.25C0 12.39 3.36 15.75 7.5 15.75C11.64 15.75 15 12.39 15 8.25C15 4.11 11.64 0.75 7.5 0.75ZM6.75 4.5V6H8.25V4.5H6.75ZM6.75 7.5V12H8.25V7.5H6.75ZM1.5 8.25C1.5 11.5575 4.1925 14.25 7.5 14.25C10.8075 14.25 13.5 11.5575 13.5 8.25C13.5 4.9425 10.8075 2.25 7.5 2.25C4.1925 2.25 1.5 4.9425 1.5 8.25Z"
+                      fill="black"
+                      fillOpacity="0.5"
+                    />
                   </svg>
                 </div>
               </Tooltip>
             </div>
           </div>
           <div>
-            <SpcxSingleBarChart/>
+            <SpcxSingleBarChart />
           </div>
         </div>
-        <div className='px-[68px] py-10 border basis-1/2'>
-          <div className='mb-10 max-h-[60px]'>
-            <div className='text-xl font-semibold'>Our discount</div>
-            <div className='text-sm text-secondary'>Our average price is 10% lower than the average price of competing products.</div>
+
+        <div className="py-5 px-7 border md:border-r-0 basis-1/3 md:min-w-[436px] flex flex-col gap-10">
+          <div className="min-h-[60px]">
+            <div className="text-xl leading-[22px] font-semibold">
+              Our discount
+            </div>
+            <div className="mt-2 text-sm leading-[15px] text-secondary">
+              Our average price is 10% lower than the average price of competing
+              products.
+            </div>
           </div>
           <div>
-            <SpcxBarChart/>
+            <SpcxBarChart />
           </div>
-          <div className='mt-10 text-secondary flex items-center text-xs'><div className='border-t border-dashed h-[1px] w-5 border-[#2059FF] mr-2'></div>The average price of competing products</div>
+          <div className="text-secondary flex items-center text-xs">
+            <div className="border-t border-dashed h-[1px] w-5 border-[#2059FF] mr-2"></div>
+            The average price of competing products
+          </div>
         </div>
-        {/* <div className='px-[68px] py-10 border basis-1/3'>
-          <div className='mb-10'>
-            <div className='text-xl font-semibold'>Market Valuation</div>
-            <div className='text-sm text-secondary'>SpaceX's valuation milestones based on private funding rounds and secondary market transactions</div>
+
+        <div className="py-5 px-7 border basis-1/3 md:min-w-[436px] flex flex-col gap-10">
+          <div className="min-h-[60px]">
+            <div className="text-xl leading-[22px] font-semibold">
+              Market Valuation
+            </div>
+            <div className="mt-2 text-sm leading-[15px] text-secondary">
+              SpaceX's valuation milestones based on private funding rounds and
+              secondary market transactions
+            </div>
           </div>
           <div>
-            <svg width="381" height="376" viewBox="0 0 381 376" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M3.88012 4.136V2.324H4.48012V4.136H3.88012ZM3.88012 11.588V9.68H4.48012V11.588H3.88012ZM4.13212 10.184C3.69212 10.184 3.30412 10.14 2.96812 10.052C2.63212 9.956 2.35212 9.824 2.12812 9.656C1.90412 9.48 1.73212 9.276 1.61212 9.044C1.50012 8.804 1.44412 8.54 1.44412 8.252C1.44412 8.212 1.44412 8.176 1.44412 8.144C1.45212 8.112 1.45612 8.084 1.45612 8.06H2.69212C2.69212 8.084 2.69212 8.108 2.69212 8.132C2.69212 8.148 2.69212 8.168 2.69212 8.192C2.69212 8.44 2.76012 8.64 2.89612 8.792C3.03212 8.936 3.21212 9.04 3.43612 9.104C3.66812 9.16 3.92012 9.188 4.19212 9.188C4.43212 9.188 4.65212 9.16 4.85212 9.104C5.06012 9.048 5.22812 8.96 5.35612 8.84C5.49212 8.712 5.56012 8.556 5.56012 8.372C5.56012 8.132 5.47612 7.948 5.30812 7.82C5.14012 7.692 4.92012 7.592 4.64812 7.52C4.37612 7.44 4.09212 7.36 3.79612 7.28C3.53212 7.208 3.26812 7.128 3.00412 7.04C2.74812 6.952 2.51612 6.844 2.30812 6.716C2.10012 6.58 1.93212 6.408 1.80412 6.2C1.67612 5.984 1.61212 5.72 1.61212 5.408C1.61212 5.112 1.67612 4.852 1.80412 4.628C1.93212 4.404 2.10812 4.216 2.33212 4.064C2.56412 3.912 2.83612 3.796 3.14812 3.716C3.46812 3.636 3.81612 3.596 4.19212 3.596C4.58412 3.596 4.93212 3.64 5.23612 3.728C5.54012 3.808 5.79612 3.928 6.00412 4.088C6.22012 4.24 6.38412 4.42 6.49612 4.628C6.60812 4.836 6.66412 5.06 6.66412 5.3C6.66412 5.356 6.66012 5.408 6.65212 5.456C6.65212 5.504 6.65212 5.536 6.65212 5.552H5.42812V5.444C5.42812 5.284 5.38412 5.14 5.29612 5.012C5.20812 4.884 5.06812 4.78 4.87612 4.7C4.69212 4.62 4.44412 4.58 4.13212 4.58C3.92412 4.58 3.74012 4.6 3.58012 4.64C3.42012 4.672 3.28812 4.724 3.18412 4.796C3.08012 4.86 3.00012 4.936 2.94412 5.024C2.89612 5.104 2.87212 5.2 2.87212 5.312C2.87212 5.496 2.93612 5.64 3.06412 5.744C3.20012 5.84 3.37612 5.924 3.59212 5.996C3.80812 6.06 4.04012 6.132 4.28812 6.212C4.57612 6.292 4.86812 6.376 5.16412 6.464C5.46012 6.544 5.73212 6.648 5.98012 6.776C6.23612 6.904 6.44012 7.084 6.59212 7.316C6.75212 7.54 6.83212 7.836 6.83212 8.204C6.83212 8.556 6.76412 8.86 6.62812 9.116C6.49212 9.364 6.30012 9.568 6.05212 9.728C5.81212 9.888 5.52812 10.004 5.20012 10.076C4.87212 10.148 4.51612 10.184 4.13212 10.184ZM8.26509 11V9.956H10.3051V4.496H8.26509V3.716C8.52909 3.7 8.82109 3.652 9.14109 3.572C9.46109 3.492 9.78109 3.384 10.1011 3.248C10.4211 3.112 10.7131 2.948 10.9771 2.756H11.5651V9.956H13.4491V11H8.26509ZM17.3236 11.144C16.7476 11.144 16.2396 11.036 15.7996 10.82C15.3676 10.604 15.0316 10.296 14.7916 9.896C14.5516 9.488 14.4316 9.004 14.4316 8.444H15.7156C15.7156 8.788 15.7836 9.088 15.9196 9.344C16.0556 9.592 16.2436 9.784 16.4836 9.92C16.7316 10.048 17.0116 10.112 17.3236 10.112C17.6276 10.112 17.8956 10.048 18.1276 9.92C18.3676 9.784 18.5516 9.584 18.6796 9.32C18.8156 9.048 18.8836 8.712 18.8836 8.312C18.8836 7.944 18.8196 7.64 18.6916 7.4C18.5716 7.152 18.3956 6.972 18.1636 6.86C17.9396 6.74 17.6796 6.68 17.3836 6.68C17.1676 6.68 16.9636 6.716 16.7716 6.788C16.5796 6.852 16.4116 6.944 16.2676 7.064C16.1236 7.184 15.9996 7.328 15.8956 7.496L14.7196 7.328L15.0556 2.768H19.7476V3.92H16.1476L15.9796 6.224C16.1076 6.128 16.2476 6.036 16.3996 5.948C16.5596 5.86 16.7436 5.788 16.9516 5.732C17.1676 5.676 17.4116 5.648 17.6836 5.648C18.1476 5.648 18.5676 5.744 18.9436 5.936C19.3196 6.128 19.6196 6.42 19.8436 6.812C20.0676 7.196 20.1796 7.692 20.1796 8.3C20.1796 8.9 20.0636 9.412 19.8316 9.836C19.5996 10.26 19.2716 10.584 18.8476 10.808C18.4236 11.032 17.9156 11.144 17.3236 11.144ZM21.7065 11V2.768H26.0745C26.5305 2.768 26.9305 2.852 27.2745 3.02C27.6185 3.18 27.8865 3.412 28.0785 3.716C28.2785 4.02 28.3785 4.376 28.3785 4.784C28.3785 5.096 28.3185 5.38 28.1985 5.636C28.0865 5.892 27.9265 6.108 27.7185 6.284C27.5185 6.46 27.2905 6.592 27.0345 6.68V6.728C27.3305 6.792 27.5945 6.912 27.8265 7.088C28.0665 7.256 28.2545 7.48 28.3905 7.76C28.5345 8.032 28.6065 8.36 28.6065 8.744C28.6065 9.264 28.4905 9.692 28.2585 10.028C28.0345 10.364 27.7345 10.612 27.3585 10.772C26.9825 10.924 26.5545 11 26.0745 11H21.7065ZM23.0505 9.848H25.9665C26.3345 9.848 26.6345 9.752 26.8665 9.56C27.1065 9.36 27.2265 9.04 27.2265 8.6C27.2265 8.336 27.1745 8.112 27.0705 7.928C26.9745 7.736 26.8265 7.592 26.6265 7.496C26.4265 7.392 26.1745 7.34 25.8705 7.34H23.0505V9.848ZM23.0505 6.212H25.7625C26.0185 6.212 26.2385 6.164 26.4225 6.068C26.6065 5.972 26.7465 5.836 26.8425 5.66C26.9465 5.484 26.9985 5.288 26.9985 5.072C26.9985 4.68 26.8905 4.392 26.6745 4.208C26.4665 4.016 26.1905 3.92 25.8465 3.92H23.0505V6.212Z" fill="black" fillOpacity="0.5"/>
-              <rect x="50.0001" y="6" width="319" height="1" fill="black" fillOpacity="0.1"/>
-              <path d="M3.88012 61.136V59.324H4.48012V61.136H3.88012ZM3.88012 68.588V66.68H4.48012V68.588H3.88012ZM4.13212 67.184C3.69212 67.184 3.30412 67.14 2.96812 67.052C2.63212 66.956 2.35212 66.824 2.12812 66.656C1.90412 66.48 1.73212 66.276 1.61212 66.044C1.50012 65.804 1.44412 65.54 1.44412 65.252C1.44412 65.212 1.44412 65.176 1.44412 65.144C1.45212 65.112 1.45612 65.084 1.45612 65.06H2.69212C2.69212 65.084 2.69212 65.108 2.69212 65.132C2.69212 65.148 2.69212 65.168 2.69212 65.192C2.69212 65.44 2.76012 65.64 2.89612 65.792C3.03212 65.936 3.21212 66.04 3.43612 66.104C3.66812 66.16 3.92012 66.188 4.19212 66.188C4.43212 66.188 4.65212 66.16 4.85212 66.104C5.06012 66.048 5.22812 65.96 5.35612 65.84C5.49212 65.712 5.56012 65.556 5.56012 65.372C5.56012 65.132 5.47612 64.948 5.30812 64.82C5.14012 64.692 4.92012 64.592 4.64812 64.52C4.37612 64.44 4.09212 64.36 3.79612 64.28C3.53212 64.208 3.26812 64.128 3.00412 64.04C2.74812 63.952 2.51612 63.844 2.30812 63.716C2.10012 63.58 1.93212 63.408 1.80412 63.2C1.67612 62.984 1.61212 62.72 1.61212 62.408C1.61212 62.112 1.67612 61.852 1.80412 61.628C1.93212 61.404 2.10812 61.216 2.33212 61.064C2.56412 60.912 2.83612 60.796 3.14812 60.716C3.46812 60.636 3.81612 60.596 4.19212 60.596C4.58412 60.596 4.93212 60.64 5.23612 60.728C5.54012 60.808 5.79612 60.928 6.00412 61.088C6.22012 61.24 6.38412 61.42 6.49612 61.628C6.60812 61.836 6.66412 62.06 6.66412 62.3C6.66412 62.356 6.66012 62.408 6.65212 62.456C6.65212 62.504 6.65212 62.536 6.65212 62.552H5.42812V62.444C5.42812 62.284 5.38412 62.14 5.29612 62.012C5.20812 61.884 5.06812 61.78 4.87612 61.7C4.69212 61.62 4.44412 61.58 4.13212 61.58C3.92412 61.58 3.74012 61.6 3.58012 61.64C3.42012 61.672 3.28812 61.724 3.18412 61.796C3.08012 61.86 3.00012 61.936 2.94412 62.024C2.89612 62.104 2.87212 62.2 2.87212 62.312C2.87212 62.496 2.93612 62.64 3.06412 62.744C3.20012 62.84 3.37612 62.924 3.59212 62.996C3.80812 63.06 4.04012 63.132 4.28812 63.212C4.57612 63.292 4.86812 63.376 5.16412 63.464C5.46012 63.544 5.73212 63.648 5.98012 63.776C6.23612 63.904 6.44012 64.084 6.59212 64.316C6.75212 64.54 6.83212 64.836 6.83212 65.204C6.83212 65.556 6.76412 65.86 6.62812 66.116C6.49212 66.364 6.30012 66.568 6.05212 66.728C5.81212 66.888 5.52812 67.004 5.20012 67.076C4.87212 67.148 4.51612 67.184 4.13212 67.184ZM8.26509 68V66.956H10.3051V61.496H8.26509V60.716C8.52909 60.7 8.82109 60.652 9.14109 60.572C9.46109 60.492 9.78109 60.384 10.1011 60.248C10.4211 60.112 10.7131 59.948 10.9771 59.756H11.5651V66.956H13.4491V68H8.26509ZM17.9476 68V66.068H14.2156V65.036C14.5436 64.476 14.8436 63.912 15.1156 63.344C15.3876 62.776 15.6356 62.184 15.8596 61.568C16.0836 60.944 16.2716 60.296 16.4236 59.624H17.7316C17.6276 60.056 17.4956 60.5 17.3356 60.956C17.1836 61.404 17.0116 61.844 16.8196 62.276C16.6356 62.708 16.4516 63.108 16.2676 63.476C16.0836 63.844 15.9116 64.164 15.7516 64.436C15.5916 64.708 15.4636 64.908 15.3676 65.036H17.9476V62.672C18.0036 62.536 18.0596 62.392 18.1156 62.24C18.1796 62.08 18.2396 61.92 18.2956 61.76C18.3516 61.592 18.4036 61.432 18.4516 61.28C18.4996 61.128 18.5436 60.984 18.5836 60.848H19.1956V65.036H20.2516V66.068H19.1956V68H17.9476ZM21.6245 68V59.768H25.9925C26.4485 59.768 26.8485 59.852 27.1925 60.02C27.5365 60.18 27.8045 60.412 27.9965 60.716C28.1965 61.02 28.2965 61.376 28.2965 61.784C28.2965 62.096 28.2365 62.38 28.1165 62.636C28.0045 62.892 27.8445 63.108 27.6365 63.284C27.4365 63.46 27.2085 63.592 26.9525 63.68V63.728C27.2485 63.792 27.5125 63.912 27.7445 64.088C27.9845 64.256 28.1725 64.48 28.3085 64.76C28.4525 65.032 28.5245 65.36 28.5245 65.744C28.5245 66.264 28.4085 66.692 28.1765 67.028C27.9525 67.364 27.6525 67.612 27.2765 67.772C26.9005 67.924 26.4725 68 25.9925 68H21.6245ZM22.9685 66.848H25.8845C26.2525 66.848 26.5525 66.752 26.7845 66.56C27.0245 66.36 27.1445 66.04 27.1445 65.6C27.1445 65.336 27.0925 65.112 26.9885 64.928C26.8925 64.736 26.7445 64.592 26.5445 64.496C26.3445 64.392 26.0925 64.34 25.7885 64.34H22.9685V66.848ZM22.9685 63.212H25.6805C25.9365 63.212 26.1565 63.164 26.3405 63.068C26.5245 62.972 26.6645 62.836 26.7605 62.66C26.8645 62.484 26.9165 62.288 26.9165 62.072C26.9165 61.68 26.8085 61.392 26.5925 61.208C26.3845 61.016 26.1085 60.92 25.7645 60.92H22.9685V63.212Z" fill="black" fillOpacity="0.5"/>
-              <rect x="50.0001" y="63" width="319" height="1" fill="black" fillOpacity="0.1"/>
-              <path d="M3.88012 118.136V116.324H4.48012V118.136H3.88012ZM3.88012 125.588V123.68H4.48012V125.588H3.88012ZM4.13212 124.184C3.69212 124.184 3.30412 124.14 2.96812 124.052C2.63212 123.956 2.35212 123.824 2.12812 123.656C1.90412 123.48 1.73212 123.276 1.61212 123.044C1.50012 122.804 1.44412 122.54 1.44412 122.252C1.44412 122.212 1.44412 122.176 1.44412 122.144C1.45212 122.112 1.45612 122.084 1.45612 122.06H2.69212C2.69212 122.084 2.69212 122.108 2.69212 122.132C2.69212 122.148 2.69212 122.168 2.69212 122.192C2.69212 122.44 2.76012 122.64 2.89612 122.792C3.03212 122.936 3.21212 123.04 3.43612 123.104C3.66812 123.16 3.92012 123.188 4.19212 123.188C4.43212 123.188 4.65212 123.16 4.85212 123.104C5.06012 123.048 5.22812 122.96 5.35612 122.84C5.49212 122.712 5.56012 122.556 5.56012 122.372C5.56012 122.132 5.47612 121.948 5.30812 121.82C5.14012 121.692 4.92012 121.592 4.64812 121.52C4.37612 121.44 4.09212 121.36 3.79612 121.28C3.53212 121.208 3.26812 121.128 3.00412 121.04C2.74812 120.952 2.51612 120.844 2.30812 120.716C2.10012 120.58 1.93212 120.408 1.80412 120.2C1.67612 119.984 1.61212 119.72 1.61212 119.408C1.61212 119.112 1.67612 118.852 1.80412 118.628C1.93212 118.404 2.10812 118.216 2.33212 118.064C2.56412 117.912 2.83612 117.796 3.14812 117.716C3.46812 117.636 3.81612 117.596 4.19212 117.596C4.58412 117.596 4.93212 117.64 5.23612 117.728C5.54012 117.808 5.79612 117.928 6.00412 118.088C6.22012 118.24 6.38412 118.42 6.49612 118.628C6.60812 118.836 6.66412 119.06 6.66412 119.3C6.66412 119.356 6.66012 119.408 6.65212 119.456C6.65212 119.504 6.65212 119.536 6.65212 119.552H5.42812V119.444C5.42812 119.284 5.38412 119.14 5.29612 119.012C5.20812 118.884 5.06812 118.78 4.87612 118.7C4.69212 118.62 4.44412 118.58 4.13212 118.58C3.92412 118.58 3.74012 118.6 3.58012 118.64C3.42012 118.672 3.28812 118.724 3.18412 118.796C3.08012 118.86 3.00012 118.936 2.94412 119.024C2.89612 119.104 2.87212 119.2 2.87212 119.312C2.87212 119.496 2.93612 119.64 3.06412 119.744C3.20012 119.84 3.37612 119.924 3.59212 119.996C3.80812 120.06 4.04012 120.132 4.28812 120.212C4.57612 120.292 4.86812 120.376 5.16412 120.464C5.46012 120.544 5.73212 120.648 5.98012 120.776C6.23612 120.904 6.44012 121.084 6.59212 121.316C6.75212 121.54 6.83212 121.836 6.83212 122.204C6.83212 122.556 6.76412 122.86 6.62812 123.116C6.49212 123.364 6.30012 123.568 6.05212 123.728C5.81212 123.888 5.52812 124.004 5.20012 124.076C4.87212 124.148 4.51612 124.184 4.13212 124.184ZM8.26509 125V123.956H10.3051V118.496H8.26509V117.716C8.52909 117.7 8.82109 117.652 9.14109 117.572C9.46109 117.492 9.78109 117.384 10.1011 117.248C10.4211 117.112 10.7131 116.948 10.9771 116.756H11.5651V123.956H13.4491V125H8.26509ZM17.3236 125.144C16.6836 125.144 16.1436 125.044 15.7036 124.844C15.2716 124.644 14.9396 124.36 14.7076 123.992C14.4836 123.624 14.3716 123.192 14.3716 122.696V122.54H15.6316V122.72C15.6316 123.168 15.7716 123.512 16.0516 123.752C16.3396 123.992 16.7396 124.112 17.2516 124.112C17.7476 124.112 18.1436 124 18.4396 123.776C18.7436 123.552 18.8956 123.192 18.8956 122.696C18.8956 122.336 18.8156 122.06 18.6556 121.868C18.4956 121.668 18.2836 121.528 18.0196 121.448C17.7556 121.368 17.4756 121.328 17.1796 121.328H16.3996V120.296H17.2156C17.4876 120.296 17.7356 120.252 17.9596 120.164C18.1916 120.068 18.3756 119.92 18.5116 119.72C18.6556 119.512 18.7276 119.248 18.7276 118.928C18.7276 118.632 18.6636 118.392 18.5356 118.208C18.4156 118.024 18.2476 117.888 18.0316 117.8C17.8156 117.704 17.5756 117.656 17.3116 117.656C17.0316 117.656 16.7756 117.708 16.5436 117.812C16.3196 117.908 16.1436 118.052 16.0156 118.244C15.8876 118.436 15.8236 118.68 15.8236 118.976V119.156H14.5516V118.904C14.5516 118.448 14.6676 118.048 14.8996 117.704C15.1396 117.36 15.4636 117.096 15.8716 116.912C16.2876 116.72 16.7596 116.624 17.2876 116.624C17.8236 116.624 18.2956 116.712 18.7036 116.888C19.1196 117.056 19.4396 117.308 19.6636 117.644C19.8956 117.972 20.0116 118.376 20.0116 118.856C20.0116 119.192 19.9516 119.48 19.8316 119.72C19.7116 119.96 19.5476 120.16 19.3396 120.32C19.1396 120.48 18.9156 120.616 18.6676 120.728V120.776C19.0996 120.904 19.4596 121.136 19.7476 121.472C20.0436 121.808 20.1916 122.248 20.1916 122.792C20.1916 123.28 20.0676 123.7 19.8196 124.052C19.5796 124.404 19.2436 124.676 18.8116 124.868C18.3796 125.052 17.8836 125.144 17.3236 125.144ZM21.7299 125V116.768H26.0979C26.5539 116.768 26.9539 116.852 27.2979 117.02C27.6419 117.18 27.9099 117.412 28.1019 117.716C28.3019 118.02 28.4019 118.376 28.4019 118.784C28.4019 119.096 28.3419 119.38 28.2219 119.636C28.1099 119.892 27.9499 120.108 27.7419 120.284C27.5419 120.46 27.3139 120.592 27.0579 120.68V120.728C27.3539 120.792 27.6179 120.912 27.8499 121.088C28.0899 121.256 28.2779 121.48 28.4139 121.76C28.5579 122.032 28.6299 122.36 28.6299 122.744C28.6299 123.264 28.5139 123.692 28.2819 124.028C28.0579 124.364 27.7579 124.612 27.3819 124.772C27.0059 124.924 26.5779 125 26.0979 125H21.7299ZM23.0739 123.848H25.9899C26.3579 123.848 26.6579 123.752 26.8899 123.56C27.1299 123.36 27.2499 123.04 27.2499 122.6C27.2499 122.336 27.1979 122.112 27.0939 121.928C26.9979 121.736 26.8499 121.592 26.6499 121.496C26.4499 121.392 26.1979 121.34 25.8939 121.34H23.0739V123.848ZM23.0739 120.212H25.7859C26.0419 120.212 26.2619 120.164 26.4459 120.068C26.6299 119.972 26.7699 119.836 26.8659 119.66C26.9699 119.484 27.0219 119.288 27.0219 119.072C27.0219 118.68 26.9139 118.392 26.6979 118.208C26.4899 118.016 26.2139 117.92 25.8699 117.92H23.0739V120.212Z" fill="black" fillOpacity="0.5"/>
-              <rect x="50.0001" y="120" width="319" height="1" fill="black" fillOpacity="0.1"/>
-              <path d="M3.88012 175.136V173.324H4.48012V175.136H3.88012ZM3.88012 182.588V180.68H4.48012V182.588H3.88012ZM4.13212 181.184C3.69212 181.184 3.30412 181.14 2.96812 181.052C2.63212 180.956 2.35212 180.824 2.12812 180.656C1.90412 180.48 1.73212 180.276 1.61212 180.044C1.50012 179.804 1.44412 179.54 1.44412 179.252C1.44412 179.212 1.44412 179.176 1.44412 179.144C1.45212 179.112 1.45612 179.084 1.45612 179.06H2.69212C2.69212 179.084 2.69212 179.108 2.69212 179.132C2.69212 179.148 2.69212 179.168 2.69212 179.192C2.69212 179.44 2.76012 179.64 2.89612 179.792C3.03212 179.936 3.21212 180.04 3.43612 180.104C3.66812 180.16 3.92012 180.188 4.19212 180.188C4.43212 180.188 4.65212 180.16 4.85212 180.104C5.06012 180.048 5.22812 179.96 5.35612 179.84C5.49212 179.712 5.56012 179.556 5.56012 179.372C5.56012 179.132 5.47612 178.948 5.30812 178.82C5.14012 178.692 4.92012 178.592 4.64812 178.52C4.37612 178.44 4.09212 178.36 3.79612 178.28C3.53212 178.208 3.26812 178.128 3.00412 178.04C2.74812 177.952 2.51612 177.844 2.30812 177.716C2.10012 177.58 1.93212 177.408 1.80412 177.2C1.67612 176.984 1.61212 176.72 1.61212 176.408C1.61212 176.112 1.67612 175.852 1.80412 175.628C1.93212 175.404 2.10812 175.216 2.33212 175.064C2.56412 174.912 2.83612 174.796 3.14812 174.716C3.46812 174.636 3.81612 174.596 4.19212 174.596C4.58412 174.596 4.93212 174.64 5.23612 174.728C5.54012 174.808 5.79612 174.928 6.00412 175.088C6.22012 175.24 6.38412 175.42 6.49612 175.628C6.60812 175.836 6.66412 176.06 6.66412 176.3C6.66412 176.356 6.66012 176.408 6.65212 176.456C6.65212 176.504 6.65212 176.536 6.65212 176.552H5.42812V176.444C5.42812 176.284 5.38412 176.14 5.29612 176.012C5.20812 175.884 5.06812 175.78 4.87612 175.7C4.69212 175.62 4.44412 175.58 4.13212 175.58C3.92412 175.58 3.74012 175.6 3.58012 175.64C3.42012 175.672 3.28812 175.724 3.18412 175.796C3.08012 175.86 3.00012 175.936 2.94412 176.024C2.89612 176.104 2.87212 176.2 2.87212 176.312C2.87212 176.496 2.93612 176.64 3.06412 176.744C3.20012 176.84 3.37612 176.924 3.59212 176.996C3.80812 177.06 4.04012 177.132 4.28812 177.212C4.57612 177.292 4.86812 177.376 5.16412 177.464C5.46012 177.544 5.73212 177.648 5.98012 177.776C6.23612 177.904 6.44012 178.084 6.59212 178.316C6.75212 178.54 6.83212 178.836 6.83212 179.204C6.83212 179.556 6.76412 179.86 6.62812 180.116C6.49212 180.364 6.30012 180.568 6.05212 180.728C5.81212 180.888 5.52812 181.004 5.20012 181.076C4.87212 181.148 4.51612 181.184 4.13212 181.184ZM8.26509 182V180.956H10.3051V175.496H8.26509V174.716C8.52909 174.7 8.82109 174.652 9.14109 174.572C9.46109 174.492 9.78109 174.384 10.1011 174.248C10.4211 174.112 10.7131 173.948 10.9771 173.756H11.5651V180.956H13.4491V182H8.26509ZM14.4556 182V181.628C14.4556 181.284 14.5196 180.968 14.6476 180.68C14.7836 180.384 14.9596 180.116 15.1756 179.876C15.3996 179.636 15.6476 179.408 15.9196 179.192C16.1916 178.976 16.4676 178.768 16.7476 178.568C17.1156 178.304 17.4556 178.04 17.7676 177.776C18.0796 177.512 18.3316 177.228 18.5236 176.924C18.7236 176.62 18.8236 176.28 18.8236 175.904C18.8236 175.688 18.7716 175.488 18.6676 175.304C18.5716 175.12 18.4196 174.972 18.2116 174.86C18.0036 174.74 17.7316 174.68 17.3956 174.68C17.0276 174.68 16.7276 174.744 16.4956 174.872C16.2716 174.992 16.1036 175.16 15.9916 175.376C15.8876 175.584 15.8356 175.828 15.8356 176.108V176.6H14.5876C14.5796 176.56 14.5716 176.5 14.5636 176.42C14.5556 176.34 14.5516 176.24 14.5516 176.12C14.5516 175.528 14.6836 175.052 14.9476 174.692C15.2196 174.324 15.5756 174.056 16.0156 173.888C16.4636 173.712 16.9436 173.624 17.4556 173.624C17.9516 173.624 18.3676 173.696 18.7036 173.84C19.0476 173.976 19.3196 174.16 19.5196 174.392C19.7276 174.624 19.8756 174.88 19.9636 175.16C20.0596 175.44 20.1076 175.712 20.1076 175.976C20.1076 176.36 20.0396 176.708 19.9036 177.02C19.7756 177.332 19.5916 177.624 19.3516 177.896C19.1196 178.168 18.8436 178.432 18.5236 178.688C18.2116 178.936 17.8756 179.184 17.5156 179.432C17.2916 179.584 17.0716 179.74 16.8556 179.9C16.6476 180.06 16.4636 180.224 16.3036 180.392C16.1436 180.552 16.0356 180.708 15.9796 180.86H20.1556V182H14.4556ZM21.6831 182V173.768H26.0511C26.5071 173.768 26.9071 173.852 27.2511 174.02C27.5951 174.18 27.8631 174.412 28.0551 174.716C28.2551 175.02 28.3551 175.376 28.3551 175.784C28.3551 176.096 28.2951 176.38 28.1751 176.636C28.0631 176.892 27.9031 177.108 27.6951 177.284C27.4951 177.46 27.2671 177.592 27.0111 177.68V177.728C27.3071 177.792 27.5711 177.912 27.8031 178.088C28.0431 178.256 28.2311 178.48 28.3671 178.76C28.5111 179.032 28.5831 179.36 28.5831 179.744C28.5831 180.264 28.4671 180.692 28.2351 181.028C28.0111 181.364 27.7111 181.612 27.3351 181.772C26.9591 181.924 26.5311 182 26.0511 182H21.6831ZM23.0271 180.848H25.9431C26.3111 180.848 26.6111 180.752 26.8431 180.56C27.0831 180.36 27.2031 180.04 27.2031 179.6C27.2031 179.336 27.1511 179.112 27.0471 178.928C26.9511 178.736 26.8031 178.592 26.6031 178.496C26.4031 178.392 26.1511 178.34 25.8471 178.34H23.0271V180.848ZM23.0271 177.212H25.7391C25.9951 177.212 26.2151 177.164 26.3991 177.068C26.5831 176.972 26.7231 176.836 26.8191 176.66C26.9231 176.484 26.9751 176.288 26.9751 176.072C26.9751 175.68 26.8671 175.392 26.6511 175.208C26.4431 175.016 26.1671 174.92 25.8231 174.92H23.0271V177.212Z" fill="black" fillOpacity="0.5"/>
-              <rect x="50.0001" y="177" width="319" height="1" fill="black" fillOpacity="0.1"/>
-              <path d="M3.88012 232.136V230.324H4.48012V232.136H3.88012ZM3.88012 239.588V237.68H4.48012V239.588H3.88012ZM4.13212 238.184C3.69212 238.184 3.30412 238.14 2.96812 238.052C2.63212 237.956 2.35212 237.824 2.12812 237.656C1.90412 237.48 1.73212 237.276 1.61212 237.044C1.50012 236.804 1.44412 236.54 1.44412 236.252C1.44412 236.212 1.44412 236.176 1.44412 236.144C1.45212 236.112 1.45612 236.084 1.45612 236.06H2.69212C2.69212 236.084 2.69212 236.108 2.69212 236.132C2.69212 236.148 2.69212 236.168 2.69212 236.192C2.69212 236.44 2.76012 236.64 2.89612 236.792C3.03212 236.936 3.21212 237.04 3.43612 237.104C3.66812 237.16 3.92012 237.188 4.19212 237.188C4.43212 237.188 4.65212 237.16 4.85212 237.104C5.06012 237.048 5.22812 236.96 5.35612 236.84C5.49212 236.712 5.56012 236.556 5.56012 236.372C5.56012 236.132 5.47612 235.948 5.30812 235.82C5.14012 235.692 4.92012 235.592 4.64812 235.52C4.37612 235.44 4.09212 235.36 3.79612 235.28C3.53212 235.208 3.26812 235.128 3.00412 235.04C2.74812 234.952 2.51612 234.844 2.30812 234.716C2.10012 234.58 1.93212 234.408 1.80412 234.2C1.67612 233.984 1.61212 233.72 1.61212 233.408C1.61212 233.112 1.67612 232.852 1.80412 232.628C1.93212 232.404 2.10812 232.216 2.33212 232.064C2.56412 231.912 2.83612 231.796 3.14812 231.716C3.46812 231.636 3.81612 231.596 4.19212 231.596C4.58412 231.596 4.93212 231.64 5.23612 231.728C5.54012 231.808 5.79612 231.928 6.00412 232.088C6.22012 232.24 6.38412 232.42 6.49612 232.628C6.60812 232.836 6.66412 233.06 6.66412 233.3C6.66412 233.356 6.66012 233.408 6.65212 233.456C6.65212 233.504 6.65212 233.536 6.65212 233.552H5.42812V233.444C5.42812 233.284 5.38412 233.14 5.29612 233.012C5.20812 232.884 5.06812 232.78 4.87612 232.7C4.69212 232.62 4.44412 232.58 4.13212 232.58C3.92412 232.58 3.74012 232.6 3.58012 232.64C3.42012 232.672 3.28812 232.724 3.18412 232.796C3.08012 232.86 3.00012 232.936 2.94412 233.024C2.89612 233.104 2.87212 233.2 2.87212 233.312C2.87212 233.496 2.93612 233.64 3.06412 233.744C3.20012 233.84 3.37612 233.924 3.59212 233.996C3.80812 234.06 4.04012 234.132 4.28812 234.212C4.57612 234.292 4.86812 234.376 5.16412 234.464C5.46012 234.544 5.73212 234.648 5.98012 234.776C6.23612 234.904 6.44012 235.084 6.59212 235.316C6.75212 235.54 6.83212 235.836 6.83212 236.204C6.83212 236.556 6.76412 236.86 6.62812 237.116C6.49212 237.364 6.30012 237.568 6.05212 237.728C5.81212 237.888 5.52812 238.004 5.20012 238.076C4.87212 238.148 4.51612 238.184 4.13212 238.184ZM8.26509 239V237.956H10.3051V232.496H8.26509V231.716C8.52909 231.7 8.82109 231.652 9.14109 231.572C9.46109 231.492 9.78109 231.384 10.1011 231.248C10.4211 231.112 10.7131 230.948 10.9771 230.756H11.5651V237.956H13.4491V239H8.26509ZM14.8276 239V237.956H16.8676V232.496H14.8276V231.716C15.0916 231.7 15.3836 231.652 15.7036 231.572C16.0236 231.492 16.3436 231.384 16.6636 231.248C16.9836 231.112 17.2756 230.948 17.5396 230.756H18.1276V237.956H20.0116V239H14.8276ZM21.3901 239V230.768H25.7581C26.2141 230.768 26.6141 230.852 26.9581 231.02C27.3021 231.18 27.5701 231.412 27.7621 231.716C27.9621 232.02 28.0621 232.376 28.0621 232.784C28.0621 233.096 28.0021 233.38 27.8821 233.636C27.7701 233.892 27.6101 234.108 27.4021 234.284C27.2021 234.46 26.9741 234.592 26.7181 234.68V234.728C27.0141 234.792 27.2781 234.912 27.5101 235.088C27.7501 235.256 27.9381 235.48 28.0741 235.76C28.2181 236.032 28.2901 236.36 28.2901 236.744C28.2901 237.264 28.1741 237.692 27.9421 238.028C27.7181 238.364 27.4181 238.612 27.0421 238.772C26.6661 238.924 26.2381 239 25.7581 239H21.3901ZM22.7341 237.848H25.6501C26.0181 237.848 26.3181 237.752 26.5501 237.56C26.7901 237.36 26.9101 237.04 26.9101 236.6C26.9101 236.336 26.8581 236.112 26.7541 235.928C26.6581 235.736 26.5101 235.592 26.3101 235.496C26.1101 235.392 25.8581 235.34 25.5541 235.34H22.7341V237.848ZM22.7341 234.212H25.4461C25.7021 234.212 25.9221 234.164 26.1061 234.068C26.2901 233.972 26.4301 233.836 26.5261 233.66C26.6301 233.484 26.6821 233.288 26.6821 233.072C26.6821 232.68 26.5741 232.392 26.3581 232.208C26.1501 232.016 25.8741 231.92 25.5301 231.92H22.7341V234.212Z" fill="black" fillOpacity="0.5"/>
-              <rect x="49.0001" y="234" width="320" height="1" fill="black" fillOpacity="0.1"/>
-              <path d="M3.88012 289.136V287.324H4.48012V289.136H3.88012ZM3.88012 296.588V294.68H4.48012V296.588H3.88012ZM4.13212 295.184C3.69212 295.184 3.30412 295.14 2.96812 295.052C2.63212 294.956 2.35212 294.824 2.12812 294.656C1.90412 294.48 1.73212 294.276 1.61212 294.044C1.50012 293.804 1.44412 293.54 1.44412 293.252C1.44412 293.212 1.44412 293.176 1.44412 293.144C1.45212 293.112 1.45612 293.084 1.45612 293.06H2.69212C2.69212 293.084 2.69212 293.108 2.69212 293.132C2.69212 293.148 2.69212 293.168 2.69212 293.192C2.69212 293.44 2.76012 293.64 2.89612 293.792C3.03212 293.936 3.21212 294.04 3.43612 294.104C3.66812 294.16 3.92012 294.188 4.19212 294.188C4.43212 294.188 4.65212 294.16 4.85212 294.104C5.06012 294.048 5.22812 293.96 5.35612 293.84C5.49212 293.712 5.56012 293.556 5.56012 293.372C5.56012 293.132 5.47612 292.948 5.30812 292.82C5.14012 292.692 4.92012 292.592 4.64812 292.52C4.37612 292.44 4.09212 292.36 3.79612 292.28C3.53212 292.208 3.26812 292.128 3.00412 292.04C2.74812 291.952 2.51612 291.844 2.30812 291.716C2.10012 291.58 1.93212 291.408 1.80412 291.2C1.67612 290.984 1.61212 290.72 1.61212 290.408C1.61212 290.112 1.67612 289.852 1.80412 289.628C1.93212 289.404 2.10812 289.216 2.33212 289.064C2.56412 288.912 2.83612 288.796 3.14812 288.716C3.46812 288.636 3.81612 288.596 4.19212 288.596C4.58412 288.596 4.93212 288.64 5.23612 288.728C5.54012 288.808 5.79612 288.928 6.00412 289.088C6.22012 289.24 6.38412 289.42 6.49612 289.628C6.60812 289.836 6.66412 290.06 6.66412 290.3C6.66412 290.356 6.66012 290.408 6.65212 290.456C6.65212 290.504 6.65212 290.536 6.65212 290.552H5.42812V290.444C5.42812 290.284 5.38412 290.14 5.29612 290.012C5.20812 289.884 5.06812 289.78 4.87612 289.7C4.69212 289.62 4.44412 289.58 4.13212 289.58C3.92412 289.58 3.74012 289.6 3.58012 289.64C3.42012 289.672 3.28812 289.724 3.18412 289.796C3.08012 289.86 3.00012 289.936 2.94412 290.024C2.89612 290.104 2.87212 290.2 2.87212 290.312C2.87212 290.496 2.93612 290.64 3.06412 290.744C3.20012 290.84 3.37612 290.924 3.59212 290.996C3.80812 291.06 4.04012 291.132 4.28812 291.212C4.57612 291.292 4.86812 291.376 5.16412 291.464C5.46012 291.544 5.73212 291.648 5.98012 291.776C6.23612 291.904 6.44012 292.084 6.59212 292.316C6.75212 292.54 6.83212 292.836 6.83212 293.204C6.83212 293.556 6.76412 293.86 6.62812 294.116C6.49212 294.364 6.30012 294.568 6.05212 294.728C5.81212 294.888 5.52812 295.004 5.20012 295.076C4.87212 295.148 4.51612 295.184 4.13212 295.184ZM10.7371 296.144C10.2971 296.144 9.89709 296.08 9.53709 295.952C9.18509 295.816 8.88509 295.588 8.63709 295.268C8.39709 294.948 8.20909 294.516 8.07309 293.972C7.94509 293.42 7.88109 292.724 7.88109 291.884C7.88109 291.044 7.94509 290.352 8.07309 289.808C8.20909 289.256 8.39709 288.82 8.63709 288.5C8.88509 288.18 9.18509 287.956 9.53709 287.828C9.89709 287.692 10.2971 287.624 10.7371 287.624C11.1851 287.624 11.5851 287.692 11.9371 287.828C12.2891 287.956 12.5851 288.18 12.8251 288.5C13.0731 288.82 13.2611 289.256 13.3891 289.808C13.5251 290.352 13.5931 291.044 13.5931 291.884C13.5931 292.724 13.5251 293.42 13.3891 293.972C13.2611 294.516 13.0731 294.948 12.8251 295.268C12.5851 295.588 12.2891 295.816 11.9371 295.952C11.5851 296.08 11.1851 296.144 10.7371 296.144ZM10.7371 295.112C11.1611 295.112 11.4811 295.004 11.6971 294.788C11.9211 294.564 12.0771 294.236 12.1651 293.804C12.2531 293.372 12.2971 292.836 12.2971 292.196V291.608C12.2971 290.952 12.2531 290.408 12.1651 289.976C12.0771 289.536 11.9211 289.208 11.6971 288.992C11.4811 288.768 11.1611 288.656 10.7371 288.656C10.3211 288.656 10.0011 288.768 9.77709 288.992C9.55309 289.208 9.39709 289.532 9.30909 289.964C9.22109 290.396 9.17709 290.936 9.17709 291.584V292.172C9.17709 292.812 9.22109 293.352 9.30909 293.792C9.39709 294.232 9.55309 294.564 9.77709 294.788C10.0011 295.004 10.3211 295.112 10.7371 295.112ZM17.4957 296.144C16.9037 296.144 16.4237 296.032 16.0557 295.808C15.6877 295.584 15.4157 295.28 15.2397 294.896C15.0637 294.504 14.9757 294.068 14.9757 293.588H16.2477C16.2477 293.916 16.2957 294.196 16.3917 294.428C16.4877 294.652 16.6317 294.824 16.8237 294.944C17.0157 295.056 17.2597 295.112 17.5557 295.112C18.0037 295.112 18.3397 294.996 18.5637 294.764C18.7957 294.524 18.9557 294.184 19.0437 293.744C19.1317 293.304 19.1797 292.784 19.1877 292.184C19.1157 292.304 18.9877 292.436 18.8037 292.58C18.6197 292.716 18.3957 292.832 18.1317 292.928C17.8677 293.016 17.5757 293.06 17.2557 293.06C16.6717 293.06 16.1917 292.944 15.8157 292.712C15.4397 292.472 15.1597 292.148 14.9757 291.74C14.7917 291.324 14.6997 290.864 14.6997 290.36C14.6997 289.8 14.8197 289.316 15.0597 288.908C15.2997 288.5 15.6277 288.184 16.0437 287.96C16.4597 287.736 16.9277 287.624 17.4477 287.624C17.9197 287.624 18.3437 287.692 18.7197 287.828C19.0957 287.964 19.4157 288.188 19.6797 288.5C19.9437 288.804 20.1437 289.216 20.2797 289.736C20.4157 290.248 20.4837 290.884 20.4837 291.644C20.4837 292.484 20.4157 293.196 20.2797 293.78C20.1437 294.356 19.9477 294.82 19.6917 295.172C19.4437 295.516 19.1357 295.764 18.7677 295.916C18.3997 296.068 17.9757 296.144 17.4957 296.144ZM17.5197 292.04C17.8717 292.04 18.1637 291.968 18.3957 291.824C18.6277 291.672 18.7997 291.468 18.9117 291.212C19.0317 290.948 19.0917 290.656 19.0917 290.336C19.0917 290.024 19.0357 289.74 18.9237 289.484C18.8117 289.228 18.6397 289.028 18.4077 288.884C18.1757 288.732 17.8837 288.656 17.5317 288.656C17.1797 288.656 16.8877 288.736 16.6557 288.896C16.4317 289.048 16.2637 289.252 16.1517 289.508C16.0397 289.764 15.9837 290.052 15.9837 290.372C15.9837 290.684 16.0397 290.968 16.1517 291.224C16.2637 291.472 16.4317 291.672 16.6557 291.824C16.8797 291.968 17.1677 292.04 17.5197 292.04ZM22.0463 296V287.768H26.4143C26.8703 287.768 27.2703 287.852 27.6143 288.02C27.9583 288.18 28.2263 288.412 28.4183 288.716C28.6183 289.02 28.7183 289.376 28.7183 289.784C28.7183 290.096 28.6583 290.38 28.5383 290.636C28.4263 290.892 28.2663 291.108 28.0583 291.284C27.8583 291.46 27.6303 291.592 27.3743 291.68V291.728C27.6703 291.792 27.9343 291.912 28.1663 292.088C28.4063 292.256 28.5943 292.48 28.7303 292.76C28.8743 293.032 28.9463 293.36 28.9463 293.744C28.9463 294.264 28.8303 294.692 28.5983 295.028C28.3743 295.364 28.0743 295.612 27.6983 295.772C27.3223 295.924 26.8943 296 26.4143 296H22.0463ZM23.3903 294.848H26.3063C26.6743 294.848 26.9743 294.752 27.2063 294.56C27.4463 294.36 27.5663 294.04 27.5663 293.6C27.5663 293.336 27.5143 293.112 27.4103 292.928C27.3143 292.736 27.1663 292.592 26.9663 292.496C26.7663 292.392 26.5143 292.34 26.2103 292.34H23.3903V294.848ZM23.3903 291.212H26.1023C26.3583 291.212 26.5783 291.164 26.7623 291.068C26.9463 290.972 27.0863 290.836 27.1823 290.66C27.2863 290.484 27.3383 290.288 27.3383 290.072C27.3383 289.68 27.2303 289.392 27.0143 289.208C26.8063 289.016 26.5303 288.92 26.1863 288.92H23.3903V291.212Z" fill="black" fillOpacity="0.5"/>
-              <rect x="50.0001" y="291" width="319" height="1" fill="black" fillOpacity="0.1"/>
-              <path d="M3.88012 346.136V344.324H4.48012V346.136H3.88012ZM3.88012 353.588V351.68H4.48012V353.588H3.88012ZM4.13212 352.184C3.69212 352.184 3.30412 352.14 2.96812 352.052C2.63212 351.956 2.35212 351.824 2.12812 351.656C1.90412 351.48 1.73212 351.276 1.61212 351.044C1.50012 350.804 1.44412 350.54 1.44412 350.252C1.44412 350.212 1.44412 350.176 1.44412 350.144C1.45212 350.112 1.45612 350.084 1.45612 350.06H2.69212C2.69212 350.084 2.69212 350.108 2.69212 350.132C2.69212 350.148 2.69212 350.168 2.69212 350.192C2.69212 350.44 2.76012 350.64 2.89612 350.792C3.03212 350.936 3.21212 351.04 3.43612 351.104C3.66812 351.16 3.92012 351.188 4.19212 351.188C4.43212 351.188 4.65212 351.16 4.85212 351.104C5.06012 351.048 5.22812 350.96 5.35612 350.84C5.49212 350.712 5.56012 350.556 5.56012 350.372C5.56012 350.132 5.47612 349.948 5.30812 349.82C5.14012 349.692 4.92012 349.592 4.64812 349.52C4.37612 349.44 4.09212 349.36 3.79612 349.28C3.53212 349.208 3.26812 349.128 3.00412 349.04C2.74812 348.952 2.51612 348.844 2.30812 348.716C2.10012 348.58 1.93212 348.408 1.80412 348.2C1.67612 347.984 1.61212 347.72 1.61212 347.408C1.61212 347.112 1.67612 346.852 1.80412 346.628C1.93212 346.404 2.10812 346.216 2.33212 346.064C2.56412 345.912 2.83612 345.796 3.14812 345.716C3.46812 345.636 3.81612 345.596 4.19212 345.596C4.58412 345.596 4.93212 345.64 5.23612 345.728C5.54012 345.808 5.79612 345.928 6.00412 346.088C6.22012 346.24 6.38412 346.42 6.49612 346.628C6.60812 346.836 6.66412 347.06 6.66412 347.3C6.66412 347.356 6.66012 347.408 6.65212 347.456C6.65212 347.504 6.65212 347.536 6.65212 347.552H5.42812V347.444C5.42812 347.284 5.38412 347.14 5.29612 347.012C5.20812 346.884 5.06812 346.78 4.87612 346.7C4.69212 346.62 4.44412 346.58 4.13212 346.58C3.92412 346.58 3.74012 346.6 3.58012 346.64C3.42012 346.672 3.28812 346.724 3.18412 346.796C3.08012 346.86 3.00012 346.936 2.94412 347.024C2.89612 347.104 2.87212 347.2 2.87212 347.312C2.87212 347.496 2.93612 347.64 3.06412 347.744C3.20012 347.84 3.37612 347.924 3.59212 347.996C3.80812 348.06 4.04012 348.132 4.28812 348.212C4.57612 348.292 4.86812 348.376 5.16412 348.464C5.46012 348.544 5.73212 348.648 5.98012 348.776C6.23612 348.904 6.44012 349.084 6.59212 349.316C6.75212 349.54 6.83212 349.836 6.83212 350.204C6.83212 350.556 6.76412 350.86 6.62812 351.116C6.49212 351.364 6.30012 351.568 6.05212 351.728C5.81212 351.888 5.52812 352.004 5.20012 352.076C4.87212 352.148 4.51612 352.184 4.13212 352.184ZM10.7371 353.144C10.2971 353.144 9.89709 353.08 9.53709 352.952C9.18509 352.816 8.88509 352.588 8.63709 352.268C8.39709 351.948 8.20909 351.516 8.07309 350.972C7.94509 350.42 7.88109 349.724 7.88109 348.884C7.88109 348.044 7.94509 347.352 8.07309 346.808C8.20909 346.256 8.39709 345.82 8.63709 345.5C8.88509 345.18 9.18509 344.956 9.53709 344.828C9.89709 344.692 10.2971 344.624 10.7371 344.624C11.1851 344.624 11.5851 344.692 11.9371 344.828C12.2891 344.956 12.5851 345.18 12.8251 345.5C13.0731 345.82 13.2611 346.256 13.3891 346.808C13.5251 347.352 13.5931 348.044 13.5931 348.884C13.5931 349.724 13.5251 350.42 13.3891 350.972C13.2611 351.516 13.0731 351.948 12.8251 352.268C12.5851 352.588 12.2891 352.816 11.9371 352.952C11.5851 353.08 11.1851 353.144 10.7371 353.144ZM10.7371 352.112C11.1611 352.112 11.4811 352.004 11.6971 351.788C11.9211 351.564 12.0771 351.236 12.1651 350.804C12.2531 350.372 12.2971 349.836 12.2971 349.196V348.608C12.2971 347.952 12.2531 347.408 12.1651 346.976C12.0771 346.536 11.9211 346.208 11.6971 345.992C11.4811 345.768 11.1611 345.656 10.7371 345.656C10.3211 345.656 10.0011 345.768 9.77709 345.992C9.55309 346.208 9.39709 346.532 9.30909 346.964C9.22109 347.396 9.17709 347.936 9.17709 348.584V349.172C9.17709 349.812 9.22109 350.352 9.30909 350.792C9.39709 351.232 9.55309 351.564 9.77709 351.788C10.0011 352.004 10.3211 352.112 10.7371 352.112ZM17.6397 353.144C16.9517 353.144 16.3917 353.036 15.9597 352.82C15.5357 352.604 15.2237 352.316 15.0237 351.956C14.8317 351.588 14.7357 351.184 14.7357 350.744C14.7357 350.296 14.8437 349.904 15.0597 349.568C15.2757 349.224 15.6197 348.96 16.0917 348.776C15.7157 348.576 15.4317 348.312 15.2397 347.984C15.0477 347.656 14.9517 347.296 14.9517 346.904C14.9517 346.48 15.0517 346.096 15.2517 345.752C15.4517 345.408 15.7517 345.136 16.1517 344.936C16.5517 344.728 17.0477 344.624 17.6397 344.624C18.2317 344.624 18.7237 344.728 19.1157 344.936C19.5077 345.136 19.8037 345.408 20.0037 345.752C20.2117 346.096 20.3157 346.48 20.3157 346.904C20.3157 347.296 20.2157 347.656 20.0157 347.984C19.8237 348.312 19.5397 348.576 19.1637 348.776C19.6437 348.96 19.9877 349.224 20.1957 349.568C20.4117 349.904 20.5197 350.296 20.5197 350.744C20.5197 351.184 20.4197 351.588 20.2197 351.956C20.0277 352.316 19.7197 352.604 19.2957 352.82C18.8717 353.036 18.3197 353.144 17.6397 353.144ZM17.6397 352.124C18.1597 352.124 18.5557 352 18.8277 351.752C19.0997 351.496 19.2357 351.148 19.2357 350.708C19.2357 350.268 19.0997 349.924 18.8277 349.676C18.5557 349.428 18.1597 349.304 17.6397 349.304C17.1117 349.304 16.7077 349.428 16.4277 349.676C16.1557 349.924 16.0197 350.268 16.0197 350.708C16.0197 351.148 16.1557 351.496 16.4277 351.752C16.7077 352 17.1117 352.124 17.6397 352.124ZM17.6397 348.284C18.0717 348.284 18.4117 348.172 18.6597 347.948C18.9157 347.716 19.0437 347.388 19.0437 346.964C19.0437 346.548 18.9197 346.224 18.6717 345.992C18.4237 345.76 18.0797 345.644 17.6397 345.644C17.1917 345.644 16.8397 345.76 16.5837 345.992C16.3357 346.224 16.2117 346.548 16.2117 346.964C16.2117 347.388 16.3357 347.716 16.5837 347.948C16.8397 348.172 17.1917 348.284 17.6397 348.284ZM22.0581 353V344.768H26.4261C26.8821 344.768 27.2821 344.852 27.6261 345.02C27.9701 345.18 28.2381 345.412 28.4301 345.716C28.6301 346.02 28.7301 346.376 28.7301 346.784C28.7301 347.096 28.6701 347.38 28.5501 347.636C28.4381 347.892 28.2781 348.108 28.0701 348.284C27.8701 348.46 27.6421 348.592 27.3861 348.68V348.728C27.6821 348.792 27.9461 348.912 28.1781 349.088C28.4181 349.256 28.6061 349.48 28.7421 349.76C28.8861 350.032 28.9581 350.36 28.9581 350.744C28.9581 351.264 28.8421 351.692 28.6101 352.028C28.3861 352.364 28.0861 352.612 27.7101 352.772C27.3341 352.924 26.9061 353 26.4261 353H22.0581ZM23.4021 351.848H26.3181C26.6861 351.848 26.9861 351.752 27.2181 351.56C27.4581 351.36 27.5781 351.04 27.5781 350.6C27.5781 350.336 27.5261 350.112 27.4221 349.928C27.3261 349.736 27.1781 349.592 26.9781 349.496C26.7781 349.392 26.5261 349.34 26.2221 349.34H23.4021V351.848ZM23.4021 348.212H26.1141C26.3701 348.212 26.5901 348.164 26.7741 348.068C26.9581 347.972 27.0981 347.836 27.1941 347.66C27.2981 347.484 27.3501 347.288 27.3501 347.072C27.3501 346.68 27.2421 346.392 27.0261 346.208C26.8181 346.016 26.5421 345.92 26.1981 345.92H23.4021V348.212Z" fill="black" fillOpacity="0.5"/>
-              <rect x="50.0001" y="348" width="319" height="1" fill="black" fillOpacity="0.1"/>
-              <path d="M88.0415 341L49.0001 348H365.166L369 121L332.747 160.5L303.815 179.5L287.431 211.5L246.647 247L209.349 326.285L176.93 332.836L138.935 336.323L88.0415 341Z" fill="url(#paint0_linear_2727_1741)"/>
-              <path d="M46.9947 374V373.628C46.9947 373.284 47.0587 372.968 47.1867 372.68C47.3227 372.384 47.4987 372.116 47.7147 371.876C47.9387 371.636 48.1867 371.408 48.4587 371.192C48.7307 370.976 49.0067 370.768 49.2867 370.568C49.6547 370.304 49.9947 370.04 50.3067 369.776C50.6187 369.512 50.8707 369.228 51.0627 368.924C51.2627 368.62 51.3627 368.28 51.3627 367.904C51.3627 367.688 51.3107 367.488 51.2067 367.304C51.1107 367.12 50.9587 366.972 50.7507 366.86C50.5427 366.74 50.2707 366.68 49.9347 366.68C49.5667 366.68 49.2667 366.744 49.0347 366.872C48.8107 366.992 48.6427 367.16 48.5307 367.376C48.4267 367.584 48.3747 367.828 48.3747 368.108V368.6H47.1267C47.1187 368.56 47.1107 368.5 47.1027 368.42C47.0947 368.34 47.0907 368.24 47.0907 368.12C47.0907 367.528 47.2227 367.052 47.4867 366.692C47.7587 366.324 48.1147 366.056 48.5547 365.888C49.0027 365.712 49.4827 365.624 49.9947 365.624C50.4907 365.624 50.9067 365.696 51.2427 365.84C51.5867 365.976 51.8587 366.16 52.0587 366.392C52.2667 366.624 52.4147 366.88 52.5027 367.16C52.5987 367.44 52.6467 367.712 52.6467 367.976C52.6467 368.36 52.5787 368.708 52.4427 369.02C52.3147 369.332 52.1307 369.624 51.8907 369.896C51.6587 370.168 51.3827 370.432 51.0627 370.688C50.7507 370.936 50.4147 371.184 50.0547 371.432C49.8307 371.584 49.6107 371.74 49.3947 371.9C49.1867 372.06 49.0027 372.224 48.8427 372.392C48.6827 372.552 48.5747 372.708 48.5187 372.86H52.6947V374H46.9947ZM56.6941 374.144C56.2541 374.144 55.8541 374.08 55.4941 373.952C55.1421 373.816 54.8421 373.588 54.5941 373.268C54.3541 372.948 54.1661 372.516 54.0301 371.972C53.9021 371.42 53.8381 370.724 53.8381 369.884C53.8381 369.044 53.9021 368.352 54.0301 367.808C54.1661 367.256 54.3541 366.82 54.5941 366.5C54.8421 366.18 55.1421 365.956 55.4941 365.828C55.8541 365.692 56.2541 365.624 56.6941 365.624C57.1421 365.624 57.5421 365.692 57.8941 365.828C58.2461 365.956 58.5421 366.18 58.7821 366.5C59.0301 366.82 59.2181 367.256 59.3461 367.808C59.4821 368.352 59.5501 369.044 59.5501 369.884C59.5501 370.724 59.4821 371.42 59.3461 371.972C59.2181 372.516 59.0301 372.948 58.7821 373.268C58.5421 373.588 58.2461 373.816 57.8941 373.952C57.5421 374.08 57.1421 374.144 56.6941 374.144ZM56.6941 373.112C57.1181 373.112 57.4381 373.004 57.6541 372.788C57.8781 372.564 58.0341 372.236 58.1221 371.804C58.2101 371.372 58.2541 370.836 58.2541 370.196V369.608C58.2541 368.952 58.2101 368.408 58.1221 367.976C58.0341 367.536 57.8781 367.208 57.6541 366.992C57.4381 366.768 57.1181 366.656 56.6941 366.656C56.2781 366.656 55.9581 366.768 55.7341 366.992C55.5101 367.208 55.3541 367.532 55.2661 367.964C55.1781 368.396 55.1341 368.936 55.1341 369.584V370.172C55.1341 370.812 55.1781 371.352 55.2661 371.792C55.3541 372.232 55.5101 372.564 55.7341 372.788C55.9581 373.004 56.2781 373.112 56.6941 373.112ZM61.1127 374V372.956H63.1527V367.496H61.1127V366.716C61.3767 366.7 61.6687 366.652 61.9887 366.572C62.3087 366.492 62.6287 366.384 62.9487 366.248C63.2687 366.112 63.5607 365.948 63.8247 365.756H64.4127V372.956H66.2967V374H61.1127ZM70.1592 374.144C69.4712 374.144 68.9112 374.036 68.4792 373.82C68.0552 373.604 67.7432 373.316 67.5432 372.956C67.3512 372.588 67.2552 372.184 67.2552 371.744C67.2552 371.296 67.3632 370.904 67.5792 370.568C67.7952 370.224 68.1392 369.96 68.6112 369.776C68.2352 369.576 67.9512 369.312 67.7592 368.984C67.5672 368.656 67.4712 368.296 67.4712 367.904C67.4712 367.48 67.5712 367.096 67.7712 366.752C67.9712 366.408 68.2712 366.136 68.6712 365.936C69.0712 365.728 69.5672 365.624 70.1592 365.624C70.7512 365.624 71.2432 365.728 71.6352 365.936C72.0272 366.136 72.3232 366.408 72.5232 366.752C72.7312 367.096 72.8352 367.48 72.8352 367.904C72.8352 368.296 72.7352 368.656 72.5352 368.984C72.3432 369.312 72.0592 369.576 71.6832 369.776C72.1632 369.96 72.5072 370.224 72.7152 370.568C72.9312 370.904 73.0392 371.296 73.0392 371.744C73.0392 372.184 72.9392 372.588 72.7392 372.956C72.5472 373.316 72.2392 373.604 71.8152 373.82C71.3912 374.036 70.8392 374.144 70.1592 374.144ZM70.1592 373.124C70.6792 373.124 71.0752 373 71.3472 372.752C71.6192 372.496 71.7552 372.148 71.7552 371.708C71.7552 371.268 71.6192 370.924 71.3472 370.676C71.0752 370.428 70.6792 370.304 70.1592 370.304C69.6312 370.304 69.2272 370.428 68.9472 370.676C68.6752 370.924 68.5392 371.268 68.5392 371.708C68.5392 372.148 68.6752 372.496 68.9472 372.752C69.2272 373 69.6312 373.124 70.1592 373.124ZM70.1592 369.284C70.5912 369.284 70.9312 369.172 71.1792 368.948C71.4352 368.716 71.5632 368.388 71.5632 367.964C71.5632 367.548 71.4392 367.224 71.1912 366.992C70.9432 366.76 70.5992 366.644 70.1592 366.644C69.7112 366.644 69.3592 366.76 69.1032 366.992C68.8552 367.224 68.7312 367.548 68.7312 367.964C68.7312 368.388 68.8552 368.716 69.1032 368.948C69.3592 369.172 69.7112 369.284 70.1592 369.284Z" fill="black" fillOpacity="0.5"/>
-              <path d="M91.0005 374V373.628C91.0005 373.284 91.0645 372.968 91.1925 372.68C91.3285 372.384 91.5045 372.116 91.7205 371.876C91.9445 371.636 92.1925 371.408 92.4645 371.192C92.7365 370.976 93.0125 370.768 93.2925 370.568C93.6605 370.304 94.0005 370.04 94.3125 369.776C94.6245 369.512 94.8765 369.228 95.0685 368.924C95.2685 368.62 95.3685 368.28 95.3685 367.904C95.3685 367.688 95.3165 367.488 95.2125 367.304C95.1165 367.12 94.9645 366.972 94.7565 366.86C94.5485 366.74 94.2765 366.68 93.9405 366.68C93.5725 366.68 93.2725 366.744 93.0405 366.872C92.8165 366.992 92.6485 367.16 92.5365 367.376C92.4325 367.584 92.3805 367.828 92.3805 368.108V368.6H91.1325C91.1245 368.56 91.1165 368.5 91.1085 368.42C91.1005 368.34 91.0965 368.24 91.0965 368.12C91.0965 367.528 91.2285 367.052 91.4925 366.692C91.7645 366.324 92.1205 366.056 92.5605 365.888C93.0085 365.712 93.4885 365.624 94.0005 365.624C94.4965 365.624 94.9125 365.696 95.2485 365.84C95.5925 365.976 95.8645 366.16 96.0645 366.392C96.2725 366.624 96.4205 366.88 96.5085 367.16C96.6045 367.44 96.6525 367.712 96.6525 367.976C96.6525 368.36 96.5845 368.708 96.4485 369.02C96.3205 369.332 96.1365 369.624 95.8965 369.896C95.6645 370.168 95.3885 370.432 95.0685 370.688C94.7565 370.936 94.4205 371.184 94.0605 371.432C93.8365 371.584 93.6165 371.74 93.4005 371.9C93.1925 372.06 93.0085 372.224 92.8485 372.392C92.6885 372.552 92.5805 372.708 92.5245 372.86H96.7005V374H91.0005ZM100.7 374.144C100.26 374.144 99.86 374.08 99.5 373.952C99.148 373.816 98.848 373.588 98.6 373.268C98.36 372.948 98.172 372.516 98.036 371.972C97.908 371.42 97.844 370.724 97.844 369.884C97.844 369.044 97.908 368.352 98.036 367.808C98.172 367.256 98.36 366.82 98.6 366.5C98.848 366.18 99.148 365.956 99.5 365.828C99.86 365.692 100.26 365.624 100.7 365.624C101.148 365.624 101.548 365.692 101.9 365.828C102.252 365.956 102.548 366.18 102.788 366.5C103.036 366.82 103.224 367.256 103.352 367.808C103.488 368.352 103.556 369.044 103.556 369.884C103.556 370.724 103.488 371.42 103.352 371.972C103.224 372.516 103.036 372.948 102.788 373.268C102.548 373.588 102.252 373.816 101.9 373.952C101.548 374.08 101.148 374.144 100.7 374.144ZM100.7 373.112C101.124 373.112 101.444 373.004 101.66 372.788C101.884 372.564 102.04 372.236 102.128 371.804C102.216 371.372 102.26 370.836 102.26 370.196V369.608C102.26 368.952 102.216 368.408 102.128 367.976C102.04 367.536 101.884 367.208 101.66 366.992C101.444 366.768 101.124 366.656 100.7 366.656C100.284 366.656 99.964 366.768 99.74 366.992C99.516 367.208 99.36 367.532 99.272 367.964C99.184 368.396 99.14 368.936 99.14 369.584V370.172C99.14 370.812 99.184 371.352 99.272 371.792C99.36 372.232 99.516 372.564 99.74 372.788C99.964 373.004 100.284 373.112 100.7 373.112ZM105.119 374V372.956H107.159V367.496H105.119V366.716C105.383 366.7 105.675 366.652 105.995 366.572C106.315 366.492 106.635 366.384 106.955 366.248C107.275 366.112 107.567 365.948 107.831 365.756H108.419V372.956H110.303V374H105.119ZM114.021 374.144C113.429 374.144 112.949 374.032 112.581 373.808C112.213 373.584 111.941 373.28 111.765 372.896C111.589 372.504 111.501 372.068 111.501 371.588H112.773C112.773 371.916 112.821 372.196 112.917 372.428C113.013 372.652 113.157 372.824 113.349 372.944C113.541 373.056 113.785 373.112 114.081 373.112C114.529 373.112 114.865 372.996 115.089 372.764C115.321 372.524 115.481 372.184 115.569 371.744C115.657 371.304 115.705 370.784 115.713 370.184C115.641 370.304 115.513 370.436 115.329 370.58C115.145 370.716 114.921 370.832 114.657 370.928C114.393 371.016 114.101 371.06 113.781 371.06C113.197 371.06 112.717 370.944 112.341 370.712C111.965 370.472 111.685 370.148 111.501 369.74C111.317 369.324 111.225 368.864 111.225 368.36C111.225 367.8 111.345 367.316 111.585 366.908C111.825 366.5 112.153 366.184 112.569 365.96C112.985 365.736 113.453 365.624 113.973 365.624C114.445 365.624 114.869 365.692 115.245 365.828C115.621 365.964 115.941 366.188 116.205 366.5C116.469 366.804 116.669 367.216 116.805 367.736C116.941 368.248 117.009 368.884 117.009 369.644C117.009 370.484 116.941 371.196 116.805 371.78C116.669 372.356 116.473 372.82 116.217 373.172C115.969 373.516 115.661 373.764 115.293 373.916C114.925 374.068 114.501 374.144 114.021 374.144ZM114.045 370.04C114.397 370.04 114.689 369.968 114.921 369.824C115.153 369.672 115.325 369.468 115.437 369.212C115.557 368.948 115.617 368.656 115.617 368.336C115.617 368.024 115.561 367.74 115.449 367.484C115.337 367.228 115.165 367.028 114.933 366.884C114.701 366.732 114.409 366.656 114.057 366.656C113.705 366.656 113.413 366.736 113.181 366.896C112.957 367.048 112.789 367.252 112.677 367.508C112.565 367.764 112.509 368.052 112.509 368.372C112.509 368.684 112.565 368.968 112.677 369.224C112.789 369.472 112.957 369.672 113.181 369.824C113.405 369.968 113.693 370.04 114.045 370.04Z" fill="black" fillOpacity="0.5"/>
-              <path d="M134.854 374V373.628C134.854 373.284 134.918 372.968 135.046 372.68C135.182 372.384 135.358 372.116 135.574 371.876C135.798 371.636 136.046 371.408 136.318 371.192C136.59 370.976 136.866 370.768 137.146 370.568C137.514 370.304 137.854 370.04 138.166 369.776C138.478 369.512 138.73 369.228 138.922 368.924C139.122 368.62 139.222 368.28 139.222 367.904C139.222 367.688 139.17 367.488 139.066 367.304C138.97 367.12 138.818 366.972 138.61 366.86C138.402 366.74 138.13 366.68 137.794 366.68C137.426 366.68 137.126 366.744 136.894 366.872C136.67 366.992 136.502 367.16 136.39 367.376C136.286 367.584 136.234 367.828 136.234 368.108V368.6H134.986C134.978 368.56 134.97 368.5 134.962 368.42C134.954 368.34 134.95 368.24 134.95 368.12C134.95 367.528 135.082 367.052 135.346 366.692C135.618 366.324 135.974 366.056 136.414 365.888C136.862 365.712 137.342 365.624 137.854 365.624C138.35 365.624 138.766 365.696 139.102 365.84C139.446 365.976 139.718 366.16 139.918 366.392C140.126 366.624 140.274 366.88 140.362 367.16C140.458 367.44 140.506 367.712 140.506 367.976C140.506 368.36 140.438 368.708 140.302 369.02C140.174 369.332 139.99 369.624 139.75 369.896C139.518 370.168 139.242 370.432 138.922 370.688C138.61 370.936 138.274 371.184 137.914 371.432C137.69 371.584 137.47 371.74 137.254 371.9C137.046 372.06 136.862 372.224 136.702 372.392C136.542 372.552 136.434 372.708 136.378 372.86H140.554V374H134.854ZM144.553 374.144C144.113 374.144 143.713 374.08 143.353 373.952C143.001 373.816 142.701 373.588 142.453 373.268C142.213 372.948 142.025 372.516 141.889 371.972C141.761 371.42 141.697 370.724 141.697 369.884C141.697 369.044 141.761 368.352 141.889 367.808C142.025 367.256 142.213 366.82 142.453 366.5C142.701 366.18 143.001 365.956 143.353 365.828C143.713 365.692 144.113 365.624 144.553 365.624C145.001 365.624 145.401 365.692 145.753 365.828C146.105 365.956 146.401 366.18 146.641 366.5C146.889 366.82 147.077 367.256 147.205 367.808C147.341 368.352 147.409 369.044 147.409 369.884C147.409 370.724 147.341 371.42 147.205 371.972C147.077 372.516 146.889 372.948 146.641 373.268C146.401 373.588 146.105 373.816 145.753 373.952C145.401 374.08 145.001 374.144 144.553 374.144ZM144.553 373.112C144.977 373.112 145.297 373.004 145.513 372.788C145.737 372.564 145.893 372.236 145.981 371.804C146.069 371.372 146.113 370.836 146.113 370.196V369.608C146.113 368.952 146.069 368.408 145.981 367.976C145.893 367.536 145.737 367.208 145.513 366.992C145.297 366.768 144.977 366.656 144.553 366.656C144.137 366.656 143.817 366.768 143.593 366.992C143.369 367.208 143.213 367.532 143.125 367.964C143.037 368.396 142.993 368.936 142.993 369.584V370.172C142.993 370.812 143.037 371.352 143.125 371.792C143.213 372.232 143.369 372.564 143.593 372.788C143.817 373.004 144.137 373.112 144.553 373.112ZM148.6 374V373.628C148.6 373.284 148.664 372.968 148.792 372.68C148.928 372.384 149.104 372.116 149.32 371.876C149.544 371.636 149.792 371.408 150.064 371.192C150.336 370.976 150.612 370.768 150.892 370.568C151.26 370.304 151.6 370.04 151.912 369.776C152.224 369.512 152.476 369.228 152.668 368.924C152.868 368.62 152.968 368.28 152.968 367.904C152.968 367.688 152.916 367.488 152.812 367.304C152.716 367.12 152.564 366.972 152.356 366.86C152.148 366.74 151.876 366.68 151.54 366.68C151.172 366.68 150.872 366.744 150.64 366.872C150.416 366.992 150.248 367.16 150.136 367.376C150.032 367.584 149.98 367.828 149.98 368.108V368.6H148.732C148.724 368.56 148.716 368.5 148.708 368.42C148.7 368.34 148.696 368.24 148.696 368.12C148.696 367.528 148.828 367.052 149.092 366.692C149.364 366.324 149.72 366.056 150.16 365.888C150.608 365.712 151.088 365.624 151.6 365.624C152.096 365.624 152.512 365.696 152.848 365.84C153.192 365.976 153.464 366.16 153.664 366.392C153.872 366.624 154.02 366.88 154.108 367.16C154.204 367.44 154.252 367.712 154.252 367.976C154.252 368.36 154.184 368.708 154.048 369.02C153.92 369.332 153.736 369.624 153.496 369.896C153.264 370.168 152.988 370.432 152.668 370.688C152.356 370.936 152.02 371.184 151.66 371.432C151.436 371.584 151.216 371.74 151 371.9C150.792 372.06 150.608 372.224 150.448 372.392C150.288 372.552 150.18 372.708 150.124 372.86H154.3V374H148.6ZM158.3 374.144C157.86 374.144 157.46 374.08 157.1 373.952C156.748 373.816 156.448 373.588 156.2 373.268C155.96 372.948 155.772 372.516 155.636 371.972C155.508 371.42 155.444 370.724 155.444 369.884C155.444 369.044 155.508 368.352 155.636 367.808C155.772 367.256 155.96 366.82 156.2 366.5C156.448 366.18 156.748 365.956 157.1 365.828C157.46 365.692 157.86 365.624 158.3 365.624C158.748 365.624 159.148 365.692 159.5 365.828C159.852 365.956 160.148 366.18 160.388 366.5C160.636 366.82 160.824 367.256 160.952 367.808C161.088 368.352 161.156 369.044 161.156 369.884C161.156 370.724 161.088 371.42 160.952 371.972C160.824 372.516 160.636 372.948 160.388 373.268C160.148 373.588 159.852 373.816 159.5 373.952C159.148 374.08 158.748 374.144 158.3 374.144ZM158.3 373.112C158.724 373.112 159.044 373.004 159.26 372.788C159.484 372.564 159.64 372.236 159.728 371.804C159.816 371.372 159.86 370.836 159.86 370.196V369.608C159.86 368.952 159.816 368.408 159.728 367.976C159.64 367.536 159.484 367.208 159.26 366.992C159.044 366.768 158.724 366.656 158.3 366.656C157.884 366.656 157.564 366.768 157.34 366.992C157.116 367.208 156.96 367.532 156.872 367.964C156.784 368.396 156.74 368.936 156.74 369.584V370.172C156.74 370.812 156.784 371.352 156.872 371.792C156.96 372.232 157.116 372.564 157.34 372.788C157.564 373.004 157.884 373.112 158.3 373.112Z" fill="black" fillOpacity="0.5"/>
-              <path d="M179.018 374V373.628C179.018 373.284 179.082 372.968 179.21 372.68C179.346 372.384 179.522 372.116 179.738 371.876C179.962 371.636 180.21 371.408 180.482 371.192C180.754 370.976 181.03 370.768 181.31 370.568C181.678 370.304 182.018 370.04 182.33 369.776C182.642 369.512 182.894 369.228 183.086 368.924C183.286 368.62 183.386 368.28 183.386 367.904C183.386 367.688 183.334 367.488 183.23 367.304C183.134 367.12 182.982 366.972 182.774 366.86C182.566 366.74 182.294 366.68 181.958 366.68C181.59 366.68 181.29 366.744 181.058 366.872C180.834 366.992 180.666 367.16 180.554 367.376C180.45 367.584 180.398 367.828 180.398 368.108V368.6H179.15C179.142 368.56 179.134 368.5 179.126 368.42C179.118 368.34 179.114 368.24 179.114 368.12C179.114 367.528 179.246 367.052 179.51 366.692C179.782 366.324 180.138 366.056 180.578 365.888C181.026 365.712 181.506 365.624 182.018 365.624C182.514 365.624 182.93 365.696 183.266 365.84C183.61 365.976 183.882 366.16 184.082 366.392C184.29 366.624 184.438 366.88 184.526 367.16C184.622 367.44 184.67 367.712 184.67 367.976C184.67 368.36 184.602 368.708 184.466 369.02C184.338 369.332 184.154 369.624 183.914 369.896C183.682 370.168 183.406 370.432 183.086 370.688C182.774 370.936 182.438 371.184 182.078 371.432C181.854 371.584 181.634 371.74 181.418 371.9C181.21 372.06 181.026 372.224 180.866 372.392C180.706 372.552 180.598 372.708 180.542 372.86H184.718V374H179.018ZM188.718 374.144C188.278 374.144 187.878 374.08 187.518 373.952C187.166 373.816 186.866 373.588 186.618 373.268C186.378 372.948 186.19 372.516 186.054 371.972C185.926 371.42 185.862 370.724 185.862 369.884C185.862 369.044 185.926 368.352 186.054 367.808C186.19 367.256 186.378 366.82 186.618 366.5C186.866 366.18 187.166 365.956 187.518 365.828C187.878 365.692 188.278 365.624 188.718 365.624C189.166 365.624 189.566 365.692 189.918 365.828C190.27 365.956 190.566 366.18 190.806 366.5C191.054 366.82 191.242 367.256 191.37 367.808C191.506 368.352 191.574 369.044 191.574 369.884C191.574 370.724 191.506 371.42 191.37 371.972C191.242 372.516 191.054 372.948 190.806 373.268C190.566 373.588 190.27 373.816 189.918 373.952C189.566 374.08 189.166 374.144 188.718 374.144ZM188.718 373.112C189.142 373.112 189.462 373.004 189.678 372.788C189.902 372.564 190.058 372.236 190.146 371.804C190.234 371.372 190.278 370.836 190.278 370.196V369.608C190.278 368.952 190.234 368.408 190.146 367.976C190.058 367.536 189.902 367.208 189.678 366.992C189.462 366.768 189.142 366.656 188.718 366.656C188.302 366.656 187.982 366.768 187.758 366.992C187.534 367.208 187.378 367.532 187.29 367.964C187.202 368.396 187.158 368.936 187.158 369.584V370.172C187.158 370.812 187.202 371.352 187.29 371.792C187.378 372.232 187.534 372.564 187.758 372.788C187.982 373.004 188.302 373.112 188.718 373.112ZM192.764 374V373.628C192.764 373.284 192.828 372.968 192.956 372.68C193.092 372.384 193.268 372.116 193.484 371.876C193.708 371.636 193.956 371.408 194.228 371.192C194.5 370.976 194.776 370.768 195.056 370.568C195.424 370.304 195.764 370.04 196.076 369.776C196.388 369.512 196.64 369.228 196.832 368.924C197.032 368.62 197.132 368.28 197.132 367.904C197.132 367.688 197.08 367.488 196.976 367.304C196.88 367.12 196.728 366.972 196.52 366.86C196.312 366.74 196.04 366.68 195.704 366.68C195.336 366.68 195.036 366.744 194.804 366.872C194.58 366.992 194.412 367.16 194.3 367.376C194.196 367.584 194.144 367.828 194.144 368.108V368.6H192.896C192.888 368.56 192.88 368.5 192.872 368.42C192.864 368.34 192.86 368.24 192.86 368.12C192.86 367.528 192.992 367.052 193.256 366.692C193.528 366.324 193.884 366.056 194.324 365.888C194.772 365.712 195.252 365.624 195.764 365.624C196.26 365.624 196.676 365.696 197.012 365.84C197.356 365.976 197.628 366.16 197.828 366.392C198.036 366.624 198.184 366.88 198.272 367.16C198.368 367.44 198.416 367.712 198.416 367.976C198.416 368.36 198.348 368.708 198.212 369.02C198.084 369.332 197.9 369.624 197.66 369.896C197.428 370.168 197.152 370.432 196.832 370.688C196.52 370.936 196.184 371.184 195.824 371.432C195.6 371.584 195.38 371.74 195.164 371.9C194.956 372.06 194.772 372.224 194.612 372.392C194.452 372.552 194.344 372.708 194.288 372.86H198.464V374H192.764ZM199.992 374V372.956H202.032V367.496H199.992V366.716C200.256 366.7 200.548 366.652 200.868 366.572C201.188 366.492 201.508 366.384 201.828 366.248C202.148 366.112 202.44 365.948 202.704 365.756H203.292V372.956H205.176V374H199.992Z" fill="black" fillOpacity="0.5"/>
-              <path d="M222.872 374V373.628C222.872 373.284 222.936 372.968 223.064 372.68C223.2 372.384 223.376 372.116 223.592 371.876C223.816 371.636 224.064 371.408 224.336 371.192C224.608 370.976 224.884 370.768 225.164 370.568C225.532 370.304 225.872 370.04 226.184 369.776C226.496 369.512 226.748 369.228 226.94 368.924C227.14 368.62 227.24 368.28 227.24 367.904C227.24 367.688 227.188 367.488 227.084 367.304C226.988 367.12 226.836 366.972 226.628 366.86C226.42 366.74 226.148 366.68 225.812 366.68C225.444 366.68 225.144 366.744 224.912 366.872C224.688 366.992 224.52 367.16 224.408 367.376C224.304 367.584 224.252 367.828 224.252 368.108V368.6H223.004C222.996 368.56 222.988 368.5 222.98 368.42C222.972 368.34 222.968 368.24 222.968 368.12C222.968 367.528 223.1 367.052 223.364 366.692C223.636 366.324 223.992 366.056 224.432 365.888C224.88 365.712 225.36 365.624 225.872 365.624C226.368 365.624 226.784 365.696 227.12 365.84C227.464 365.976 227.736 366.16 227.936 366.392C228.144 366.624 228.292 366.88 228.38 367.16C228.476 367.44 228.524 367.712 228.524 367.976C228.524 368.36 228.456 368.708 228.32 369.02C228.192 369.332 228.008 369.624 227.768 369.896C227.536 370.168 227.26 370.432 226.94 370.688C226.628 370.936 226.292 371.184 225.932 371.432C225.708 371.584 225.488 371.74 225.272 371.9C225.064 372.06 224.88 372.224 224.72 372.392C224.56 372.552 224.452 372.708 224.396 372.86H228.572V374H222.872ZM232.571 374.144C232.131 374.144 231.731 374.08 231.371 373.952C231.019 373.816 230.719 373.588 230.471 373.268C230.231 372.948 230.043 372.516 229.907 371.972C229.779 371.42 229.715 370.724 229.715 369.884C229.715 369.044 229.779 368.352 229.907 367.808C230.043 367.256 230.231 366.82 230.471 366.5C230.719 366.18 231.019 365.956 231.371 365.828C231.731 365.692 232.131 365.624 232.571 365.624C233.019 365.624 233.419 365.692 233.771 365.828C234.123 365.956 234.419 366.18 234.659 366.5C234.907 366.82 235.095 367.256 235.223 367.808C235.359 368.352 235.427 369.044 235.427 369.884C235.427 370.724 235.359 371.42 235.223 371.972C235.095 372.516 234.907 372.948 234.659 373.268C234.419 373.588 234.123 373.816 233.771 373.952C233.419 374.08 233.019 374.144 232.571 374.144ZM232.571 373.112C232.995 373.112 233.315 373.004 233.531 372.788C233.755 372.564 233.911 372.236 233.999 371.804C234.087 371.372 234.131 370.836 234.131 370.196V369.608C234.131 368.952 234.087 368.408 233.999 367.976C233.911 367.536 233.755 367.208 233.531 366.992C233.315 366.768 232.995 366.656 232.571 366.656C232.155 366.656 231.835 366.768 231.611 366.992C231.387 367.208 231.231 367.532 231.143 367.964C231.055 368.396 231.011 368.936 231.011 369.584V370.172C231.011 370.812 231.055 371.352 231.143 371.792C231.231 372.232 231.387 372.564 231.611 372.788C231.835 373.004 232.155 373.112 232.571 373.112ZM236.618 374V373.628C236.618 373.284 236.682 372.968 236.81 372.68C236.946 372.384 237.122 372.116 237.338 371.876C237.562 371.636 237.81 371.408 238.082 371.192C238.354 370.976 238.63 370.768 238.91 370.568C239.278 370.304 239.618 370.04 239.93 369.776C240.242 369.512 240.494 369.228 240.686 368.924C240.886 368.62 240.986 368.28 240.986 367.904C240.986 367.688 240.934 367.488 240.83 367.304C240.734 367.12 240.582 366.972 240.374 366.86C240.166 366.74 239.894 366.68 239.558 366.68C239.19 366.68 238.89 366.744 238.658 366.872C238.434 366.992 238.266 367.16 238.154 367.376C238.05 367.584 237.998 367.828 237.998 368.108V368.6H236.75C236.742 368.56 236.734 368.5 236.726 368.42C236.718 368.34 236.714 368.24 236.714 368.12C236.714 367.528 236.846 367.052 237.11 366.692C237.382 366.324 237.738 366.056 238.178 365.888C238.626 365.712 239.106 365.624 239.618 365.624C240.114 365.624 240.53 365.696 240.866 365.84C241.21 365.976 241.482 366.16 241.682 366.392C241.89 366.624 242.038 366.88 242.126 367.16C242.222 367.44 242.27 367.712 242.27 367.976C242.27 368.36 242.202 368.708 242.066 369.02C241.938 369.332 241.754 369.624 241.514 369.896C241.282 370.168 241.006 370.432 240.686 370.688C240.374 370.936 240.038 371.184 239.678 371.432C239.454 371.584 239.234 371.74 239.018 371.9C238.81 372.06 238.626 372.224 238.466 372.392C238.306 372.552 238.198 372.708 238.142 372.86H242.318V374H236.618ZM243.473 374V373.628C243.473 373.284 243.537 372.968 243.665 372.68C243.801 372.384 243.977 372.116 244.193 371.876C244.417 371.636 244.665 371.408 244.937 371.192C245.209 370.976 245.485 370.768 245.765 370.568C246.133 370.304 246.473 370.04 246.785 369.776C247.097 369.512 247.349 369.228 247.541 368.924C247.741 368.62 247.841 368.28 247.841 367.904C247.841 367.688 247.789 367.488 247.685 367.304C247.589 367.12 247.437 366.972 247.229 366.86C247.021 366.74 246.749 366.68 246.413 366.68C246.045 366.68 245.745 366.744 245.513 366.872C245.289 366.992 245.121 367.16 245.009 367.376C244.905 367.584 244.853 367.828 244.853 368.108V368.6H243.605C243.597 368.56 243.589 368.5 243.581 368.42C243.573 368.34 243.569 368.24 243.569 368.12C243.569 367.528 243.701 367.052 243.965 366.692C244.237 366.324 244.593 366.056 245.033 365.888C245.481 365.712 245.961 365.624 246.473 365.624C246.969 365.624 247.385 365.696 247.721 365.84C248.065 365.976 248.337 366.16 248.537 366.392C248.745 366.624 248.893 366.88 248.981 367.16C249.077 367.44 249.125 367.712 249.125 367.976C249.125 368.36 249.057 368.708 248.921 369.02C248.793 369.332 248.609 369.624 248.369 369.896C248.137 370.168 247.861 370.432 247.541 370.688C247.229 370.936 246.893 371.184 246.533 371.432C246.309 371.584 246.089 371.74 245.873 371.9C245.665 372.06 245.481 372.224 245.321 372.392C245.161 372.552 245.053 372.708 244.997 372.86H249.173V374H243.473Z" fill="black" fillOpacity="0.5"/>
-              <path d="M266.848 374V373.628C266.848 373.284 266.912 372.968 267.04 372.68C267.176 372.384 267.352 372.116 267.568 371.876C267.792 371.636 268.04 371.408 268.312 371.192C268.584 370.976 268.86 370.768 269.14 370.568C269.508 370.304 269.848 370.04 270.16 369.776C270.472 369.512 270.724 369.228 270.916 368.924C271.116 368.62 271.216 368.28 271.216 367.904C271.216 367.688 271.164 367.488 271.06 367.304C270.964 367.12 270.812 366.972 270.604 366.86C270.396 366.74 270.124 366.68 269.788 366.68C269.42 366.68 269.12 366.744 268.888 366.872C268.664 366.992 268.496 367.16 268.384 367.376C268.28 367.584 268.228 367.828 268.228 368.108V368.6H266.98C266.972 368.56 266.964 368.5 266.956 368.42C266.948 368.34 266.944 368.24 266.944 368.12C266.944 367.528 267.076 367.052 267.34 366.692C267.612 366.324 267.968 366.056 268.408 365.888C268.856 365.712 269.336 365.624 269.848 365.624C270.344 365.624 270.76 365.696 271.096 365.84C271.44 365.976 271.712 366.16 271.912 366.392C272.12 366.624 272.268 366.88 272.356 367.16C272.452 367.44 272.5 367.712 272.5 367.976C272.5 368.36 272.432 368.708 272.296 369.02C272.168 369.332 271.984 369.624 271.744 369.896C271.512 370.168 271.236 370.432 270.916 370.688C270.604 370.936 270.268 371.184 269.908 371.432C269.684 371.584 269.464 371.74 269.248 371.9C269.04 372.06 268.856 372.224 268.696 372.392C268.536 372.552 268.428 372.708 268.372 372.86H272.548V374H266.848ZM276.548 374.144C276.108 374.144 275.708 374.08 275.348 373.952C274.996 373.816 274.696 373.588 274.448 373.268C274.208 372.948 274.02 372.516 273.884 371.972C273.756 371.42 273.692 370.724 273.692 369.884C273.692 369.044 273.756 368.352 273.884 367.808C274.02 367.256 274.208 366.82 274.448 366.5C274.696 366.18 274.996 365.956 275.348 365.828C275.708 365.692 276.108 365.624 276.548 365.624C276.996 365.624 277.396 365.692 277.748 365.828C278.1 365.956 278.396 366.18 278.636 366.5C278.884 366.82 279.072 367.256 279.2 367.808C279.336 368.352 279.404 369.044 279.404 369.884C279.404 370.724 279.336 371.42 279.2 371.972C279.072 372.516 278.884 372.948 278.636 373.268C278.396 373.588 278.1 373.816 277.748 373.952C277.396 374.08 276.996 374.144 276.548 374.144ZM276.548 373.112C276.972 373.112 277.292 373.004 277.508 372.788C277.732 372.564 277.888 372.236 277.976 371.804C278.064 371.372 278.108 370.836 278.108 370.196V369.608C278.108 368.952 278.064 368.408 277.976 367.976C277.888 367.536 277.732 367.208 277.508 366.992C277.292 366.768 276.972 366.656 276.548 366.656C276.132 366.656 275.812 366.768 275.588 366.992C275.364 367.208 275.208 367.532 275.12 367.964C275.032 368.396 274.988 368.936 274.988 369.584V370.172C274.988 370.812 275.032 371.352 275.12 371.792C275.208 372.232 275.364 372.564 275.588 372.788C275.812 373.004 276.132 373.112 276.548 373.112ZM280.594 374V373.628C280.594 373.284 280.658 372.968 280.786 372.68C280.922 372.384 281.098 372.116 281.314 371.876C281.538 371.636 281.786 371.408 282.058 371.192C282.33 370.976 282.606 370.768 282.886 370.568C283.254 370.304 283.594 370.04 283.906 369.776C284.218 369.512 284.47 369.228 284.662 368.924C284.862 368.62 284.962 368.28 284.962 367.904C284.962 367.688 284.91 367.488 284.806 367.304C284.71 367.12 284.558 366.972 284.35 366.86C284.142 366.74 283.87 366.68 283.534 366.68C283.166 366.68 282.866 366.744 282.634 366.872C282.41 366.992 282.242 367.16 282.13 367.376C282.026 367.584 281.974 367.828 281.974 368.108V368.6H280.726C280.718 368.56 280.71 368.5 280.702 368.42C280.694 368.34 280.69 368.24 280.69 368.12C280.69 367.528 280.822 367.052 281.086 366.692C281.358 366.324 281.714 366.056 282.154 365.888C282.602 365.712 283.082 365.624 283.594 365.624C284.09 365.624 284.506 365.696 284.842 365.84C285.186 365.976 285.458 366.16 285.658 366.392C285.866 366.624 286.014 366.88 286.102 367.16C286.198 367.44 286.246 367.712 286.246 367.976C286.246 368.36 286.178 368.708 286.042 369.02C285.914 369.332 285.73 369.624 285.49 369.896C285.258 370.168 284.982 370.432 284.662 370.688C284.35 370.936 284.014 371.184 283.654 371.432C283.43 371.584 283.21 371.74 282.994 371.9C282.786 372.06 282.602 372.224 282.442 372.392C282.282 372.552 282.174 372.708 282.118 372.86H286.294V374H280.594ZM290.318 374.144C289.678 374.144 289.138 374.044 288.698 373.844C288.266 373.644 287.934 373.36 287.702 372.992C287.478 372.624 287.366 372.192 287.366 371.696V371.54H288.626V371.72C288.626 372.168 288.766 372.512 289.046 372.752C289.334 372.992 289.734 373.112 290.246 373.112C290.742 373.112 291.138 373 291.434 372.776C291.738 372.552 291.89 372.192 291.89 371.696C291.89 371.336 291.81 371.06 291.65 370.868C291.49 370.668 291.278 370.528 291.014 370.448C290.75 370.368 290.47 370.328 290.174 370.328H289.394V369.296H290.21C290.482 369.296 290.73 369.252 290.954 369.164C291.186 369.068 291.37 368.92 291.506 368.72C291.65 368.512 291.722 368.248 291.722 367.928C291.722 367.632 291.658 367.392 291.53 367.208C291.41 367.024 291.242 366.888 291.026 366.8C290.81 366.704 290.57 366.656 290.306 366.656C290.026 366.656 289.77 366.708 289.538 366.812C289.314 366.908 289.138 367.052 289.01 367.244C288.882 367.436 288.818 367.68 288.818 367.976V368.156H287.546V367.904C287.546 367.448 287.662 367.048 287.894 366.704C288.134 366.36 288.458 366.096 288.866 365.912C289.282 365.72 289.754 365.624 290.282 365.624C290.818 365.624 291.29 365.712 291.698 365.888C292.114 366.056 292.434 366.308 292.658 366.644C292.89 366.972 293.006 367.376 293.006 367.856C293.006 368.192 292.946 368.48 292.826 368.72C292.706 368.96 292.542 369.16 292.334 369.32C292.134 369.48 291.91 369.616 291.662 369.728V369.776C292.094 369.904 292.454 370.136 292.742 370.472C293.038 370.808 293.186 371.248 293.186 371.792C293.186 372.28 293.062 372.7 292.814 373.052C292.574 373.404 292.238 373.676 291.806 373.868C291.374 374.052 290.878 374.144 290.318 374.144Z" fill="black" fillOpacity="0.5"/>
-              <path d="M310.901 374V373.628C310.901 373.284 310.965 372.968 311.093 372.68C311.229 372.384 311.405 372.116 311.621 371.876C311.845 371.636 312.093 371.408 312.365 371.192C312.637 370.976 312.913 370.768 313.193 370.568C313.561 370.304 313.901 370.04 314.213 369.776C314.525 369.512 314.777 369.228 314.969 368.924C315.169 368.62 315.269 368.28 315.269 367.904C315.269 367.688 315.217 367.488 315.113 367.304C315.017 367.12 314.865 366.972 314.657 366.86C314.449 366.74 314.177 366.68 313.841 366.68C313.473 366.68 313.173 366.744 312.941 366.872C312.717 366.992 312.549 367.16 312.437 367.376C312.333 367.584 312.281 367.828 312.281 368.108V368.6H311.033C311.025 368.56 311.017 368.5 311.009 368.42C311.001 368.34 310.997 368.24 310.997 368.12C310.997 367.528 311.129 367.052 311.393 366.692C311.665 366.324 312.021 366.056 312.461 365.888C312.909 365.712 313.389 365.624 313.901 365.624C314.397 365.624 314.813 365.696 315.149 365.84C315.493 365.976 315.765 366.16 315.965 366.392C316.173 366.624 316.321 366.88 316.409 367.16C316.505 367.44 316.553 367.712 316.553 367.976C316.553 368.36 316.485 368.708 316.349 369.02C316.221 369.332 316.037 369.624 315.797 369.896C315.565 370.168 315.289 370.432 314.969 370.688C314.657 370.936 314.321 371.184 313.961 371.432C313.737 371.584 313.517 371.74 313.301 371.9C313.093 372.06 312.909 372.224 312.749 372.392C312.589 372.552 312.481 372.708 312.425 372.86H316.601V374H310.901ZM320.6 374.144C320.16 374.144 319.76 374.08 319.4 373.952C319.048 373.816 318.748 373.588 318.5 373.268C318.26 372.948 318.072 372.516 317.936 371.972C317.808 371.42 317.744 370.724 317.744 369.884C317.744 369.044 317.808 368.352 317.936 367.808C318.072 367.256 318.26 366.82 318.5 366.5C318.748 366.18 319.048 365.956 319.4 365.828C319.76 365.692 320.16 365.624 320.6 365.624C321.048 365.624 321.448 365.692 321.8 365.828C322.152 365.956 322.448 366.18 322.688 366.5C322.936 366.82 323.124 367.256 323.252 367.808C323.388 368.352 323.456 369.044 323.456 369.884C323.456 370.724 323.388 371.42 323.252 371.972C323.124 372.516 322.936 372.948 322.688 373.268C322.448 373.588 322.152 373.816 321.8 373.952C321.448 374.08 321.048 374.144 320.6 374.144ZM320.6 373.112C321.024 373.112 321.344 373.004 321.56 372.788C321.784 372.564 321.94 372.236 322.028 371.804C322.116 371.372 322.16 370.836 322.16 370.196V369.608C322.16 368.952 322.116 368.408 322.028 367.976C321.94 367.536 321.784 367.208 321.56 366.992C321.344 366.768 321.024 366.656 320.6 366.656C320.184 366.656 319.864 366.768 319.64 366.992C319.416 367.208 319.26 367.532 319.172 367.964C319.084 368.396 319.04 368.936 319.04 369.584V370.172C319.04 370.812 319.084 371.352 319.172 371.792C319.26 372.232 319.416 372.564 319.64 372.788C319.864 373.004 320.184 373.112 320.6 373.112ZM324.647 374V373.628C324.647 373.284 324.711 372.968 324.839 372.68C324.975 372.384 325.151 372.116 325.367 371.876C325.591 371.636 325.839 371.408 326.111 371.192C326.383 370.976 326.659 370.768 326.939 370.568C327.307 370.304 327.647 370.04 327.959 369.776C328.271 369.512 328.523 369.228 328.715 368.924C328.915 368.62 329.015 368.28 329.015 367.904C329.015 367.688 328.963 367.488 328.859 367.304C328.763 367.12 328.611 366.972 328.403 366.86C328.195 366.74 327.923 366.68 327.587 366.68C327.219 366.68 326.919 366.744 326.687 366.872C326.463 366.992 326.295 367.16 326.183 367.376C326.079 367.584 326.027 367.828 326.027 368.108V368.6H324.779C324.771 368.56 324.763 368.5 324.755 368.42C324.747 368.34 324.743 368.24 324.743 368.12C324.743 367.528 324.875 367.052 325.139 366.692C325.411 366.324 325.767 366.056 326.207 365.888C326.655 365.712 327.135 365.624 327.647 365.624C328.143 365.624 328.559 365.696 328.895 365.84C329.239 365.976 329.511 366.16 329.711 366.392C329.919 366.624 330.067 366.88 330.155 367.16C330.251 367.44 330.299 367.712 330.299 367.976C330.299 368.36 330.231 368.708 330.095 369.02C329.967 369.332 329.783 369.624 329.543 369.896C329.311 370.168 329.035 370.432 328.715 370.688C328.403 370.936 328.067 371.184 327.707 371.432C327.483 371.584 327.263 371.74 327.047 371.9C326.839 372.06 326.655 372.224 326.495 372.392C326.335 372.552 326.227 372.708 326.171 372.86H330.347V374H324.647ZM334.994 374V372.068H331.262V371.036C331.59 370.476 331.89 369.912 332.162 369.344C332.434 368.776 332.682 368.184 332.906 367.568C333.13 366.944 333.318 366.296 333.47 365.624H334.778C334.674 366.056 334.542 366.5 334.382 366.956C334.23 367.404 334.058 367.844 333.866 368.276C333.682 368.708 333.498 369.108 333.314 369.476C333.13 369.844 332.958 370.164 332.798 370.436C332.638 370.708 332.51 370.908 332.414 371.036H334.994V368.672C335.05 368.536 335.106 368.392 335.162 368.24C335.226 368.08 335.286 367.92 335.342 367.76C335.398 367.592 335.45 367.432 335.498 367.28C335.546 367.128 335.59 366.984 335.63 366.848H336.242V371.036H337.298V372.068H336.242V374H334.994Z" fill="black" fillOpacity="0.5"/>
-              <path d="M49.0001 348L88.0415 341L138.935 336.323L176.93 332.836L209.349 326.285L246.647 247L287.431 211.5L303.815 179.5L332.747 160.5L369 121" stroke="#2059FF" strokeWidth="2" strokeLinecap="round"/>
-              <rect x="54.0001" y="310" width="25" height="21" rx="4" fill="white"/>
-              <rect x="54.5001" y="310.5" width="24" height="20" rx="3.5" stroke="black" strokeOpacity="0.1"/>
-              <path d="M62.4002 325L65.6282 316.768H67.3442L70.5842 325H69.1442L68.4122 323.092H64.5122L63.7802 325H62.4002ZM64.9442 321.952H67.9682L67.0442 319.54C67.0202 319.468 66.9842 319.368 66.9362 319.24C66.8882 319.112 66.8362 318.972 66.7802 318.82C66.7322 318.668 66.6802 318.516 66.6242 318.364C66.5762 318.204 66.5322 318.06 66.4922 317.932H66.4202C66.3722 318.084 66.3122 318.264 66.2402 318.472C66.1682 318.68 66.0962 318.88 66.0242 319.072C65.9602 319.264 65.9042 319.42 65.8562 319.54L64.9442 321.952Z" fill="black" fillOpacity="0.5"/>
-              <path d="M66.5001 331V340.5" stroke="black" strokeOpacity="0.5" stroke-dasharray="1 1"/>
-              <circle cx="66.5001" cy="343.5" r="2.5" fill="white" stroke="#2059FF"/>
-              <rect x="133.167" y="302" width="25" height="21" rx="4" fill="white"/>
-              <rect x="133.667" y="302.5" width="24" height="20" rx="3.5" stroke="black" strokeOpacity="0.1"/>
-              <path d="M145.855 317.144C145.015 317.144 144.299 316.996 143.707 316.7C143.123 316.396 142.675 315.928 142.363 315.296C142.051 314.664 141.895 313.86 141.895 312.884C141.895 311.444 142.243 310.376 142.939 309.68C143.643 308.976 144.619 308.624 145.867 308.624C146.555 308.624 147.171 308.74 147.715 308.972C148.267 309.204 148.699 309.552 149.011 310.016C149.331 310.472 149.491 311.056 149.491 311.768H148.123C148.123 311.328 148.031 310.96 147.847 310.664C147.663 310.368 147.399 310.144 147.055 309.992C146.719 309.84 146.327 309.764 145.879 309.764C145.319 309.764 144.843 309.876 144.451 310.1C144.067 310.316 143.775 310.644 143.575 311.084C143.383 311.524 143.287 312.084 143.287 312.764V313.028C143.287 313.708 143.383 314.268 143.575 314.708C143.775 315.148 144.067 315.476 144.451 315.692C144.835 315.9 145.311 316.004 145.879 316.004C146.343 316.004 146.747 315.932 147.091 315.788C147.435 315.636 147.699 315.412 147.883 315.116C148.075 314.82 148.171 314.452 148.171 314.012H149.491C149.491 314.724 149.331 315.312 149.011 315.776C148.699 316.24 148.267 316.584 147.715 316.808C147.171 317.032 146.551 317.144 145.855 317.144Z" fill="black" fillOpacity="0.5"/>
-              <path d="M145.667 323V332.5" stroke="black" strokeOpacity="0.5" stroke-dasharray="1 1"/>
-              <circle cx="145.667" cy="335.5" r="2.5" fill="white" stroke="#2059FF"/>
-              <rect x="213.167" y="260" width="25" height="21" rx="4" fill="white"/>
-              <rect x="213.667" y="260.5" width="24" height="20" rx="3.5" stroke="black" strokeOpacity="0.1"/>
-              <path d="M222.25 275V266.768H225.43C226.278 266.768 227.002 266.916 227.602 267.212C228.202 267.5 228.662 267.948 228.982 268.556C229.31 269.156 229.474 269.932 229.474 270.884C229.474 271.828 229.31 272.604 228.982 273.212C228.662 273.82 228.202 274.272 227.602 274.568C227.002 274.856 226.278 275 225.43 275H222.25ZM223.594 273.848H225.418C225.842 273.848 226.218 273.792 226.546 273.68C226.882 273.568 227.162 273.396 227.386 273.164C227.618 272.932 227.79 272.64 227.902 272.288C228.022 271.928 228.082 271.504 228.082 271.016V270.764C228.082 270.268 228.022 269.844 227.902 269.492C227.79 269.132 227.618 268.836 227.386 268.604C227.162 268.372 226.882 268.2 226.546 268.088C226.218 267.976 225.842 267.92 225.418 267.92H223.594V273.848Z" fill="black" fillOpacity="0.5"/>
-              <path d="M225.667 281V290.5" stroke="black" strokeOpacity="0.5" stroke-dasharray="1 1"/>
-              <circle cx="225.667" cy="293.5" r="2.5" fill="white" stroke="#2059FF"/>
-              <rect x="269.167" y="182" width="25" height="21" rx="4" fill="white"/>
-              <rect x="269.667" y="182.5" width="24" height="20" rx="3.5" stroke="black" strokeOpacity="0.1"/>
-              <path d="M278.596 197V188.768H284.98V189.92H279.94V192.212H284.452V193.364H279.94V195.848H285.052V197H278.596Z" fill="black" fillOpacity="0.5"/>
-              <path d="M281.667 203V212.5" stroke="black" strokeOpacity="0.5" stroke-dasharray="1 1"/>
-              <circle cx="281.667" cy="215.5" r="2.5" fill="white" stroke="#2059FF"/>
-              <rect x="296.167" y="144" width="25" height="21" rx="4" fill="white"/>
-              <rect x="296.667" y="144.5" width="24" height="20" rx="3.5" stroke="black" strokeOpacity="0.1"/>
-              <path d="M305.971 159V150.768H311.851V151.92H307.315V154.356H311.419V155.496H307.315V159H305.971Z" fill="black" fillOpacity="0.5"/>
-              <path d="M308.667 165V174.5" stroke="black" strokeOpacity="0.5" stroke-dasharray="1 1"/>
-              <circle cx="308.667" cy="177.5" r="2.5" fill="white" stroke="#2059FF"/>
-              <rect x="326.167" y="120" width="25" height="21" rx="4" fill="white"/>
-              <rect x="326.667" y="120.5" width="24" height="20" rx="3.5" stroke="black" strokeOpacity="0.1"/>
-              <path d="M338.601 135.144C337.297 135.144 336.293 134.8 335.589 134.112C334.893 133.424 334.545 132.348 334.545 130.884C334.545 129.924 334.709 129.132 335.037 128.508C335.365 127.876 335.841 127.404 336.465 127.092C337.089 126.78 337.849 126.624 338.745 126.624C339.281 126.624 339.777 126.684 340.233 126.804C340.697 126.924 341.101 127.108 341.445 127.356C341.797 127.596 342.065 127.9 342.249 128.268C342.441 128.636 342.537 129.072 342.537 129.576H341.169C341.169 129.264 341.105 128.996 340.977 128.772C340.857 128.54 340.685 128.348 340.461 128.196C340.245 128.044 339.989 127.936 339.693 127.872C339.405 127.8 339.097 127.764 338.769 127.764C338.313 127.764 337.905 127.824 337.545 127.944C337.193 128.064 336.897 128.248 336.657 128.496C336.417 128.744 336.237 129.056 336.117 129.432C335.997 129.808 335.937 130.252 335.937 130.764V131.016C335.937 131.72 336.037 132.292 336.237 132.732C336.445 133.172 336.749 133.496 337.149 133.704C337.557 133.904 338.053 134.004 338.637 134.004C339.189 134.004 339.653 133.924 340.029 133.764C340.405 133.604 340.693 133.368 340.893 133.056C341.093 132.736 341.193 132.34 341.193 131.868V131.748H338.421V130.632H342.537V135H341.565L341.433 134.016C341.209 134.28 340.953 134.496 340.665 134.664C340.377 134.824 340.061 134.944 339.717 135.024C339.381 135.104 339.009 135.144 338.601 135.144Z" fill="black" fillOpacity="0.5"/>
-              <path d="M338.667 141V150.5" stroke="black" strokeOpacity="0.5" stroke-dasharray="1 1"/>
-              <circle cx="338.667" cy="153.5" r="2.5" fill="white" stroke="#2059FF"/>
-              <rect x="355.667" y="88.5" width="24" height="20" rx="3.5" fill="white"/>
-              <rect x="355.667" y="88.5" width="24" height="20" rx="3.5" fill="#2059FF" fillOpacity="0.1"/>
-              <rect x="355.667" y="88.5" width="24" height="20" rx="3.5" stroke="#2059FF"/>
-              <path d="M364.232 103V94.768H365.576V98.212H369.752V94.768H371.096V103H369.752V99.364H365.576V103H364.232Z" fill="#2059FF"/>
-              <path d="M367.667 109V118.5" stroke="black" strokeOpacity="0.5" stroke-dasharray="1 1"/>
-              <circle cx="367.667" cy="121.5" r="2.5" fill="white" stroke="#2059FF"/>
-              <rect x="87.1666" y="307" width="25" height="21" rx="4" fill="white"/>
-              <rect x="87.6666" y="307.5" width="24" height="20" rx="3.5" stroke="black" strokeOpacity="0.1"/>
-              <path d="M96.4257 322V313.768H100.794C101.25 313.768 101.65 313.852 101.994 314.02C102.338 314.18 102.606 314.412 102.798 314.716C102.998 315.02 103.098 315.376 103.098 315.784C103.098 316.096 103.038 316.38 102.918 316.636C102.806 316.892 102.646 317.108 102.438 317.284C102.238 317.46 102.01 317.592 101.754 317.68V317.728C102.05 317.792 102.314 317.912 102.546 318.088C102.786 318.256 102.974 318.48 103.11 318.76C103.254 319.032 103.326 319.36 103.326 319.744C103.326 320.264 103.21 320.692 102.978 321.028C102.754 321.364 102.454 321.612 102.078 321.772C101.702 321.924 101.274 322 100.794 322H96.4257ZM97.7697 320.848H100.686C101.054 320.848 101.354 320.752 101.586 320.56C101.826 320.36 101.946 320.04 101.946 319.6C101.946 319.336 101.894 319.112 101.79 318.928C101.694 318.736 101.546 318.592 101.346 318.496C101.146 318.392 100.894 318.34 100.59 318.34H97.7697V320.848ZM97.7697 317.212H100.482C100.738 317.212 100.958 317.164 101.142 317.068C101.326 316.972 101.466 316.836 101.562 316.66C101.666 316.484 101.718 316.288 101.718 316.072C101.718 315.68 101.61 315.392 101.394 315.208C101.186 315.016 100.91 314.92 100.566 314.92H97.7697V317.212Z" fill="black" fillOpacity="0.5"/>
-              <path d="M99.6666 328V337.5" stroke="black" strokeOpacity="0.5" stroke-dasharray="1 1"/>
-              <circle cx="99.6666" cy="340.5" r="2.5" fill="white" stroke="#2059FF"/>
-              <defs>
-              <linearGradient id="paint0_linear_2727_1741" x1="209" y1="121" x2="209" y2="348" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#2059FF" stopOpacity="0.1"/>
-              <stop offset="1" stopColor="#2059FF" stopOpacity="0"/>
-              </linearGradient>
-              </defs>
-            </svg>
+            <SpcxMarketValuationChart />
           </div>
-          <div className='mt-5 text-secondary flex items-center text-xs'>※ Data Sources: Public Information</div>
-        </div> */}
+          <div className="text-secondary flex items-center text-xs">
+            ※ Data Sources: Public Information
+          </div>
+        </div>
       </div>
-      <div className='flex px-4 py-10 md:px-[68px] md:py-20 gap-5'>
-        <div className='flex py-3 px-5 border flex-1'>
+      <div className="flex px-4 py-10 md:px-[68px] md:py-20 gap-5">
+        <div className="flex py-3 px-5 border flex-1">
           <div className="flex-1 flex flex-col">
             <div className="flex-1 flex flex-col md:flex-row border-b pb-3">
               <NumCard
-                className='md:border-r basis-1/2 border-b md:border-b-0'
+                className="md:border-r basis-1/2 border-b md:border-b-0"
                 title={
                   <div className="flex flex-col items-center gap-2">
                     <div>per Share Price</div>
                   </div>
                 }
               >
-                <div className='flex items-start'>
-                  <div className='mr-1'>$215</div>
-                   <Tooltip
-                    title='SPCX Current Price: 1 SPCX = $ 215'
+                <div className="flex items-start">
+                  <div className="mr-1">$215</div>
+                  <Tooltip
+                    title="SPCX Current Price: 1 SPCX = $ 215"
                     arrow
                     maxWidth={240}
                   >
                     <div className="flex items-start cursor-pointer">
-                      <svg width="15" height="16" viewBox="0 0 15 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path fillRule="evenodd" clipRule="evenodd" d="M7.5 0.75C3.36 0.75 0 4.11 0 8.25C0 12.39 3.36 15.75 7.5 15.75C11.64 15.75 15 12.39 15 8.25C15 4.11 11.64 0.75 7.5 0.75ZM6.75 4.5V6H8.25V4.5H6.75ZM6.75 7.5V12H8.25V7.5H6.75ZM1.5 8.25C1.5 11.5575 4.1925 14.25 7.5 14.25C10.8075 14.25 13.5 11.5575 13.5 8.25C13.5 4.9425 10.8075 2.25 7.5 2.25C4.1925 2.25 1.5 4.9425 1.5 8.25Z" fill="black" fillOpacity="0.5"/>
+                      <svg
+                        width="15"
+                        height="16"
+                        viewBox="0 0 15 16"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          clipRule="evenodd"
+                          d="M7.5 0.75C3.36 0.75 0 4.11 0 8.25C0 12.39 3.36 15.75 7.5 15.75C11.64 15.75 15 12.39 15 8.25C15 4.11 11.64 0.75 7.5 0.75ZM6.75 4.5V6H8.25V4.5H6.75ZM6.75 7.5V12H8.25V7.5H6.75ZM1.5 8.25C1.5 11.5575 4.1925 14.25 7.5 14.25C10.8075 14.25 13.5 11.5575 13.5 8.25C13.5 4.9425 10.8075 2.25 7.5 2.25C4.1925 2.25 1.5 4.9425 1.5 8.25Z"
+                          fill="black"
+                          fillOpacity="0.5"
+                        />
                       </svg>
                     </div>
                   </Tooltip>
                 </div>
-               
               </NumCard>
-              <NumCard className='basis-1/2' title="Support chains">
+              <NumCard className="basis-1/2" title="Support chains">
                 <div className="flex gap-2 items-end mb-[3px]">
                   {sortedChains?.map((chain) => {
-                    if(!chain) return null;
+                    if (!chain) return null;
                     const isSoon = chain.status === 1;
                     return (
                       <Tooltip
@@ -524,14 +603,20 @@ export default function Page() {
               </NumCard>
             </div>
             <div className="flex-1 flex flex-col md:flex-row py-3">
-              <NumCard title="Implied Valuation" className='md:border-r basis-1/2 border-b md:border-b-0'>
-                <div>
-                  $415B
-                </div>
+              <NumCard
+                title="Implied Valuation"
+                className="md:border-r basis-1/2 border-b md:border-b-0"
+              >
+                <div>$415B</div>
               </NumCard>
-              <NumCard title="Discount to Recent Transaction" className='basis-1/2'>
+              <NumCard
+                title="Discount to Recent Transaction"
+                className="basis-1/2"
+              >
                 <div>
-                  <div className="text-center text-[28px] md:text-4xl leading-[37px]">~15%</div>
+                  <div className="text-center text-[28px] md:text-4xl leading-[37px]">
+                    ~15%
+                  </div>
                 </div>
               </NumCard>
             </div>
@@ -564,7 +649,7 @@ export default function Page() {
             </ul>
           </div>
         </div>
-        <div className='hidden md:flex flex-col'>
+        <div className="hidden md:flex flex-col">
           <DepositOrWithdrawForm
             subscription={subscription?.[0]}
             redemption={redemption?.[0]}
@@ -574,34 +659,82 @@ export default function Page() {
             chains={chains}
             redirectTradeButton={
               <>
-                <button className='bg-[#0000001A] h-[36px] text-xs text-secondary flex items-center justify-center mt-2 w-full' onClick={() => setIsOpenTradeModal(true)}>
-                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M9.49078 0C10.0983 0 10.6035 0.238491 10.939 0.683594C11.2566 1.10515 11.3746 1.64828 11.3746 2.18848C11.3745 2.6447 11.235 3.26722 11.0923 3.79785C10.9857 4.19444 10.8657 4.57873 10.7701 4.87207C11.1928 5.06749 11.8001 5.40801 12.3502 5.93848C13.0521 6.61534 13.6724 7.61634 13.6724 9.00488C13.6724 10.4462 13.0506 11.7206 11.8785 12.6182C10.7204 13.5048 9.06287 13.9984 7.00543 14H6.99469C4.93724 13.9984 3.27975 13.5049 2.12164 12.6182C0.949573 11.7206 0.327698 10.4462 0.327698 9.00488C0.327751 7.61639 0.948093 6.61534 1.64996 5.93848C2.20011 5.40801 2.80731 5.06749 3.23004 4.87207C3.13446 4.57873 3.01543 4.19442 2.90875 3.79785C2.76603 3.26718 2.6256 2.64476 2.62555 2.18848C2.62555 1.64828 2.74354 1.10515 3.0611 0.683594C3.39661 0.238439 3.90186 0 4.50934 0C4.98414 5.65893e-05 5.3871 0.176626 5.7027 0.480469C6.00434 0.770931 6.20567 1.15652 6.3443 1.55859C6.58788 2.26518 6.68293 3.15323 6.70953 4.03906H7.29156C7.31821 3.15325 7.41221 2.26517 7.65582 1.55859C7.79444 1.15656 7.99578 0.770921 8.29742 0.480469C8.613 0.176652 9.01605 8.71229e-05 9.49078 0ZM4.67926 7.26855C4.28399 7.26855 3.9635 7.62564 3.96344 8.31055C3.96344 8.99558 4.28395 9.35254 4.67926 9.35254C5.07442 9.35236 5.39508 8.9954 5.39508 8.31055C5.39502 7.62582 5.07438 7.26874 4.67926 7.26855ZM9.3316 7.26855C8.93633 7.26855 8.61584 7.62564 8.61578 8.31055C8.61578 8.99558 8.9363 9.35254 9.3316 9.35254C9.72674 9.35232 10.0474 8.99536 10.0474 8.31055C10.0474 7.62585 9.7267 7.26878 9.3316 7.26855Z" fill="black" fillOpacity="0.3"/>
+                <button
+                  className="bg-[#0000001A] h-[36px] text-xs text-secondary flex items-center justify-center mt-2 w-full"
+                  onClick={() => setIsOpenTradeModal(true)}
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 14 14"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M9.49078 0C10.0983 0 10.6035 0.238491 10.939 0.683594C11.2566 1.10515 11.3746 1.64828 11.3746 2.18848C11.3745 2.6447 11.235 3.26722 11.0923 3.79785C10.9857 4.19444 10.8657 4.57873 10.7701 4.87207C11.1928 5.06749 11.8001 5.40801 12.3502 5.93848C13.0521 6.61534 13.6724 7.61634 13.6724 9.00488C13.6724 10.4462 13.0506 11.7206 11.8785 12.6182C10.7204 13.5048 9.06287 13.9984 7.00543 14H6.99469C4.93724 13.9984 3.27975 13.5049 2.12164 12.6182C0.949573 11.7206 0.327698 10.4462 0.327698 9.00488C0.327751 7.61639 0.948093 6.61534 1.64996 5.93848C2.20011 5.40801 2.80731 5.06749 3.23004 4.87207C3.13446 4.57873 3.01543 4.19442 2.90875 3.79785C2.76603 3.26718 2.6256 2.64476 2.62555 2.18848C2.62555 1.64828 2.74354 1.10515 3.0611 0.683594C3.39661 0.238439 3.90186 0 4.50934 0C4.98414 5.65893e-05 5.3871 0.176626 5.7027 0.480469C6.00434 0.770931 6.20567 1.15652 6.3443 1.55859C6.58788 2.26518 6.68293 3.15323 6.70953 4.03906H7.29156C7.31821 3.15325 7.41221 2.26517 7.65582 1.55859C7.79444 1.15656 7.99578 0.770921 8.29742 0.480469C8.613 0.176652 9.01605 8.71229e-05 9.49078 0ZM4.67926 7.26855C4.28399 7.26855 3.9635 7.62564 3.96344 8.31055C3.96344 8.99558 4.28395 9.35254 4.67926 9.35254C5.07442 9.35236 5.39508 8.9954 5.39508 8.31055C5.39502 7.62582 5.07438 7.26874 4.67926 7.26855ZM9.3316 7.26855C8.93633 7.26855 8.61584 7.62564 8.61578 8.31055C8.61578 8.99558 8.9363 9.35254 9.3316 9.35254C9.72674 9.35232 10.0474 8.99536 10.0474 8.31055C10.0474 7.62585 9.7267 7.26878 9.3316 7.26855Z"
+                      fill="black"
+                      fillOpacity="0.3"
+                    />
                   </svg>
-                  <div className='mx-2'>No min investment limit on the Pancake AMM Pool</div>
-                  <svg width="15" height="14" viewBox="0 0 15 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path fillRule="evenodd" clipRule="evenodd" d="M3.58897 2.91667V11.0833H11.7556V7H12.9223V11.0833C12.9223 11.725 12.3973 12.25 11.7556 12.25H3.58897C2.94147 12.25 2.4223 11.725 2.4223 11.0833V2.91667C2.4223 2.275 2.94147 1.75 3.58897 1.75H7.6723V2.91667H3.58897ZM8.83897 2.91667V1.75H12.9223V5.83333H11.7556V3.73917L6.02147 9.47333L5.19897 8.65083L10.9331 2.91667H8.83897Z" fill="black" fillOpacity="0.3"/>
+                  <div className="mx-2">
+                    No min investment limit on the Pancake AMM Pool
+                  </div>
+                  <svg
+                    width="15"
+                    height="14"
+                    viewBox="0 0 15 14"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      clipRule="evenodd"
+                      d="M3.58897 2.91667V11.0833H11.7556V7H12.9223V11.0833C12.9223 11.725 12.3973 12.25 11.7556 12.25H3.58897C2.94147 12.25 2.4223 11.725 2.4223 11.0833V2.91667C2.4223 2.275 2.94147 1.75 3.58897 1.75H7.6723V2.91667H3.58897ZM8.83897 2.91667V1.75H12.9223V5.83333H11.7556V3.73917L6.02147 9.47333L5.19897 8.65083L10.9331 2.91667H8.83897Z"
+                      fill="black"
+                      fillOpacity="0.3"
+                    />
                   </svg>
                 </button>
-                <TradeRedirectModal open={isOpenTradeModal} onClose={() => setIsOpenTradeModal(false)}/>
+                <TradeRedirectModal
+                  open={isOpenTradeModal}
+                  onClose={() => setIsOpenTradeModal(false)}
+                />
               </>
             }
           />
         </div>
-        <div className='fixed flex md:hidden bottom-2 left-4 right-4 z-10 bg-black text-white items-center justify-center py-4 rounded-[40px] text-lg cursor-pointer' onClick={() => setDepositDialogOpen(true)}>
-          <svg width="25" height="24" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M21.5 12C21.5 13.25 21.2625 14.4208 20.7875 15.5125C20.3125 16.6042 19.6708 17.5542 18.8625 18.3625C18.0542 19.1708 17.1042 19.8125 16.0125 20.2875C14.9208 20.7625 13.75 21 12.5 21C11.25 21 10.0792 20.7625 8.9875 20.2875C7.89583 19.8125 6.94583 19.1708 6.1375 18.3625C5.32917 17.5542 4.6875 16.6042 4.2125 15.5125C3.7375 14.4208 3.5 13.25 3.5 12L5.5 12C5.5 13.95 6.17917 15.6042 7.5375 16.9625C8.89583 18.3208 10.55 19 12.5 19C14.45 19 16.1042 18.3208 17.4625 16.9625C18.8208 15.6042 19.5 13.95 19.5 12L21.5 12Z" fill="white"/>
-            <path d="M8.92891 8.6L7.50391 10L12.5039 15L17.5039 10L16.1039 8.6L13.5039 11.175L13.5039 3L11.5039 3L11.5039 11.175L8.92891 8.6Z" fill="white"/>
+        <div
+          className="fixed flex md:hidden bottom-2 left-4 right-4 z-10 bg-black text-white items-center justify-center py-4 rounded-[40px] text-lg cursor-pointer"
+          onClick={() => setDepositDialogOpen(true)}
+        >
+          <svg
+            width="25"
+            height="24"
+            viewBox="0 0 25 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M21.5 12C21.5 13.25 21.2625 14.4208 20.7875 15.5125C20.3125 16.6042 19.6708 17.5542 18.8625 18.3625C18.0542 19.1708 17.1042 19.8125 16.0125 20.2875C14.9208 20.7625 13.75 21 12.5 21C11.25 21 10.0792 20.7625 8.9875 20.2875C7.89583 19.8125 6.94583 19.1708 6.1375 18.3625C5.32917 17.5542 4.6875 16.6042 4.2125 15.5125C3.7375 14.4208 3.5 13.25 3.5 12L5.5 12C5.5 13.95 6.17917 15.6042 7.5375 16.9625C8.89583 18.3208 10.55 19 12.5 19C14.45 19 16.1042 18.3208 17.4625 16.9625C18.8208 15.6042 19.5 13.95 19.5 12L21.5 12Z"
+              fill="white"
+            />
+            <path
+              d="M8.92891 8.6L7.50391 10L12.5039 15L17.5039 10L16.1039 8.6L13.5039 11.175L13.5039 3L11.5039 3L11.5039 11.175L8.92891 8.6Z"
+              fill="white"
+            />
           </svg>
-          <div className='ml-2'>Deposit</div>
+          <div className="ml-2">Deposit</div>
         </div>
       </div>
       <div className="bg-[#FFF] pt-5 px-4 pb-4 md:pt-12 md:px-16 md:pb-16">
         <div className="text-xl md:text-3xl text-primary font-semibold text-center">
           Frequently Asked Questions
         </div>
-        <SpcxQAGroup/>
-        <div className='text-secondary text-xs md:text-base'>※ For any additional questions not covered in this FAQ, please contact Paimon's investor relations team at support@paimon.finance.</div>
+        <SpcxQAGroup />
+        <div className="text-secondary text-xs md:text-base">
+          ※ For any additional questions not covered in this FAQ, please contact
+          Paimon's investor relations team at support@paimon.finance.
+        </div>
       </div>
       <HowToJoinModal
         open={depositDialogOpen}
@@ -617,16 +750,46 @@ export default function Page() {
           chains={chains}
           redirectTradeButton={
             <>
-              <button className='bg-[#0000001A] h-[36px] text-xs text-secondary flex items-center justify-center mt-2 w-full' onClick={() => setIsOpenTradeModal(true)}>
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M9.49078 0C10.0983 0 10.6035 0.238491 10.939 0.683594C11.2566 1.10515 11.3746 1.64828 11.3746 2.18848C11.3745 2.6447 11.235 3.26722 11.0923 3.79785C10.9857 4.19444 10.8657 4.57873 10.7701 4.87207C11.1928 5.06749 11.8001 5.40801 12.3502 5.93848C13.0521 6.61534 13.6724 7.61634 13.6724 9.00488C13.6724 10.4462 13.0506 11.7206 11.8785 12.6182C10.7204 13.5048 9.06287 13.9984 7.00543 14H6.99469C4.93724 13.9984 3.27975 13.5049 2.12164 12.6182C0.949573 11.7206 0.327698 10.4462 0.327698 9.00488C0.327751 7.61639 0.948093 6.61534 1.64996 5.93848C2.20011 5.40801 2.80731 5.06749 3.23004 4.87207C3.13446 4.57873 3.01543 4.19442 2.90875 3.79785C2.76603 3.26718 2.6256 2.64476 2.62555 2.18848C2.62555 1.64828 2.74354 1.10515 3.0611 0.683594C3.39661 0.238439 3.90186 0 4.50934 0C4.98414 5.65893e-05 5.3871 0.176626 5.7027 0.480469C6.00434 0.770931 6.20567 1.15652 6.3443 1.55859C6.58788 2.26518 6.68293 3.15323 6.70953 4.03906H7.29156C7.31821 3.15325 7.41221 2.26517 7.65582 1.55859C7.79444 1.15656 7.99578 0.770921 8.29742 0.480469C8.613 0.176652 9.01605 8.71229e-05 9.49078 0ZM4.67926 7.26855C4.28399 7.26855 3.9635 7.62564 3.96344 8.31055C3.96344 8.99558 4.28395 9.35254 4.67926 9.35254C5.07442 9.35236 5.39508 8.9954 5.39508 8.31055C5.39502 7.62582 5.07438 7.26874 4.67926 7.26855ZM9.3316 7.26855C8.93633 7.26855 8.61584 7.62564 8.61578 8.31055C8.61578 8.99558 8.9363 9.35254 9.3316 9.35254C9.72674 9.35232 10.0474 8.99536 10.0474 8.31055C10.0474 7.62585 9.7267 7.26878 9.3316 7.26855Z" fill="black" fillOpacity="0.3"/>
+              <button
+                className="bg-[#0000001A] h-[36px] text-xs text-secondary flex items-center justify-center mt-2 w-full"
+                onClick={() => setIsOpenTradeModal(true)}
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M9.49078 0C10.0983 0 10.6035 0.238491 10.939 0.683594C11.2566 1.10515 11.3746 1.64828 11.3746 2.18848C11.3745 2.6447 11.235 3.26722 11.0923 3.79785C10.9857 4.19444 10.8657 4.57873 10.7701 4.87207C11.1928 5.06749 11.8001 5.40801 12.3502 5.93848C13.0521 6.61534 13.6724 7.61634 13.6724 9.00488C13.6724 10.4462 13.0506 11.7206 11.8785 12.6182C10.7204 13.5048 9.06287 13.9984 7.00543 14H6.99469C4.93724 13.9984 3.27975 13.5049 2.12164 12.6182C0.949573 11.7206 0.327698 10.4462 0.327698 9.00488C0.327751 7.61639 0.948093 6.61534 1.64996 5.93848C2.20011 5.40801 2.80731 5.06749 3.23004 4.87207C3.13446 4.57873 3.01543 4.19442 2.90875 3.79785C2.76603 3.26718 2.6256 2.64476 2.62555 2.18848C2.62555 1.64828 2.74354 1.10515 3.0611 0.683594C3.39661 0.238439 3.90186 0 4.50934 0C4.98414 5.65893e-05 5.3871 0.176626 5.7027 0.480469C6.00434 0.770931 6.20567 1.15652 6.3443 1.55859C6.58788 2.26518 6.68293 3.15323 6.70953 4.03906H7.29156C7.31821 3.15325 7.41221 2.26517 7.65582 1.55859C7.79444 1.15656 7.99578 0.770921 8.29742 0.480469C8.613 0.176652 9.01605 8.71229e-05 9.49078 0ZM4.67926 7.26855C4.28399 7.26855 3.9635 7.62564 3.96344 8.31055C3.96344 8.99558 4.28395 9.35254 4.67926 9.35254C5.07442 9.35236 5.39508 8.9954 5.39508 8.31055C5.39502 7.62582 5.07438 7.26874 4.67926 7.26855ZM9.3316 7.26855C8.93633 7.26855 8.61584 7.62564 8.61578 8.31055C8.61578 8.99558 8.9363 9.35254 9.3316 9.35254C9.72674 9.35232 10.0474 8.99536 10.0474 8.31055C10.0474 7.62585 9.7267 7.26878 9.3316 7.26855Z"
+                    fill="black"
+                    fillOpacity="0.3"
+                  />
                 </svg>
-                <div className='mx-2'>No min investment limit on the Pancake AMM Pool</div>
-                <svg width="15" height="14" viewBox="0 0 15 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path fillRule="evenodd" clipRule="evenodd" d="M3.58897 2.91667V11.0833H11.7556V7H12.9223V11.0833C12.9223 11.725 12.3973 12.25 11.7556 12.25H3.58897C2.94147 12.25 2.4223 11.725 2.4223 11.0833V2.91667C2.4223 2.275 2.94147 1.75 3.58897 1.75H7.6723V2.91667H3.58897ZM8.83897 2.91667V1.75H12.9223V5.83333H11.7556V3.73917L6.02147 9.47333L5.19897 8.65083L10.9331 2.91667H8.83897Z" fill="black" fillOpacity="0.3"/>
+                <div className="mx-2">
+                  No min investment limit on the Pancake AMM Pool
+                </div>
+                <svg
+                  width="15"
+                  height="14"
+                  viewBox="0 0 15 14"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    fillRule="evenodd"
+                    clipRule="evenodd"
+                    d="M3.58897 2.91667V11.0833H11.7556V7H12.9223V11.0833C12.9223 11.725 12.3973 12.25 11.7556 12.25H3.58897C2.94147 12.25 2.4223 11.725 2.4223 11.0833V2.91667C2.4223 2.275 2.94147 1.75 3.58897 1.75H7.6723V2.91667H3.58897ZM8.83897 2.91667V1.75H12.9223V5.83333H11.7556V3.73917L6.02147 9.47333L5.19897 8.65083L10.9331 2.91667H8.83897Z"
+                    fill="black"
+                    fillOpacity="0.3"
+                  />
                 </svg>
               </button>
-              <TradeRedirectModal open={isOpenTradeModal} onClose={() => setIsOpenTradeModal(false)}/>
+              <TradeRedirectModal
+                open={isOpenTradeModal}
+                onClose={() => setIsOpenTradeModal(false)}
+              />
             </>
           }
         />
@@ -635,4 +798,5 @@ export default function Page() {
   );
 }
 
-const EstimatedRevenueTooltip = "Business Drivers:\n※ Increasing Starlink global subscriber base\n※ Market dominance in commercial and government launch contracts\n※ First-mover advantage in reusability and orbital infrastructure";
+const EstimatedRevenueTooltip =
+  'Business Drivers:\n※ Increasing Starlink global subscriber base\n※ Market dominance in commercial and government launch contracts\n※ First-mover advantage in reusability and orbital infrastructure';
