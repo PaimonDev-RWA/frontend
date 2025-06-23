@@ -8,7 +8,7 @@ import { QAGroup } from '@/components/QAGroup';
 import ReturnLineChart from '@/components/ReturnLineChart';
 import Tooltip from '@/components/Tooltip';
 import { Top5BarChart } from '@/components/Top5BarChart';
-import { ProductName, TERMS_OF_USE_URL } from '@/constants/config';
+import { ProductName, ProductTermsOfUseUrl } from '@/constants/config';
 import { STATISTICS_URL } from '@/constants/url';
 import { usePenaltyRatio } from '@/hooks/usePenaltyRatio';
 import { useContractRequest } from '@/providers/ContractRequestProvider';
@@ -23,15 +23,19 @@ import { ReactNode, useMemo, useState } from 'react';
 function NumCard({
   title,
   children,
-  className
+  className,
 }: {
   title: ReactNode;
   children: ReactNode;
   className?: string;
 }) {
   return (
-    <div className={`min-h-[160px] md:min-h-[150px] bg-[#F0F0F0] p-7 flex flex-col justify-center items-center gap-2 flex-1 self-stretch ${className ?? ''}`}>
-      <div className="text-[#1539A3] font-semibold text-[28px] md:text-4xl">{children}</div>
+    <div
+      className={`min-h-[160px] md:min-h-[150px] bg-[#F0F0F0] p-7 flex flex-col justify-center items-center gap-2 flex-1 self-stretch ${className ?? ''}`}
+    >
+      <div className="text-[#1539A3] font-semibold text-[28px] md:text-4xl">
+        {children}
+      </div>
       <div className="text-center text-[#000] font-medium text-sm leading-[15px]">
         {title}
       </div>
@@ -42,16 +46,20 @@ function NumCard({
 function KeyNumCard({
   title,
   children,
-  className
+  className,
 }: {
   title: ReactNode;
   children: ReactNode;
   className?: string;
 }) {
   return (
-    <div className={`min-h-[100px] md:min-h-[100px] py-4 flex flex-col border-b ${className ?? ''}`}>
+    <div
+      className={`min-h-[100px] md:min-h-[100px] py-4 flex flex-col border-b ${className ?? ''}`}
+    >
       <div className="text-secondary">{title}</div>
-      <div className="text-[#000] font-semibold text-[28px] md:text-4xl mt-1">{children}</div>
+      <div className="text-[#000] font-semibold text-[28px] md:text-4xl mt-1">
+        {children}
+      </div>
     </div>
   );
 }
@@ -65,10 +73,13 @@ export default function Page() {
   const { data } = useQuery<StatisticsI>({
     queryKey: ['statistics'],
     queryFn: async () => {
-      const response = await fetch(`${STATISTICS_URL}?productName=${ProductName.BCRED}`, {
-        method: 'GET',
-        redirect: 'follow',
-      });
+      const response = await fetch(
+        `${STATISTICS_URL}?productName=${ProductName.BCRED}`,
+        {
+          method: 'GET',
+          redirect: 'follow',
+        },
+      );
       if (!response.ok) {
         throw new Error('Network response was not ok');
       }
@@ -159,7 +170,7 @@ export default function Page() {
         <div className="flex-1 flex flex-col border p-3">
           <div className="flex-1 flex flex-col md:flex-row border-b pb-3">
             <NumCard
-              className='md:border-r basis-1/2 border-b md:border-b-0'
+              className="md:border-r basis-1/2 border-b md:border-b-0"
               title={
                 <div className="flex flex-col items-center gap-2">
                   <div>Next Open date</div>
@@ -171,7 +182,7 @@ export default function Page() {
             >
               <div>2025.06.20</div>
             </NumCard>
-            <NumCard className='basis-1/2' title="Support chains">
+            <NumCard className="basis-1/2" title="Support chains">
               <div className="flex gap-2 items-end mb-[3px]">
                 {sortedChains?.map((chain) => {
                   if (!chain) return null;
@@ -210,7 +221,7 @@ export default function Page() {
             </NumCard>
           </div>
           <div className="flex-1 flex flex-col md:flex-row py-3">
-            <NumCard 
+            <NumCard
               title={
                 <div className="flex flex-col items-center gap-2">
                   <div>Historical APY</div>
@@ -219,7 +230,7 @@ export default function Page() {
                   </div>
                 </div>
               }
-              className='md:border-r basis-1/2 border-b md:border-b-0'
+              className="md:border-r basis-1/2 border-b md:border-b-0"
             >
               <div>
                 {apy
@@ -229,9 +240,14 @@ export default function Page() {
                   : '-'}
               </div>
             </NumCard>
-            <NumCard className='basis-1/2' title="Invest in Top Tier Private Credit Funds like BCRED">
+            <NumCard
+              className="basis-1/2"
+              title="Invest in Top Tier Private Credit Funds like BCRED"
+            >
               <div>
-                <div className="text-center text-[28px] md:text-4xl leading-[37px]">BCRED</div>
+                <div className="text-center text-[28px] md:text-4xl leading-[37px]">
+                  BCRED
+                </div>
                 <div className="text-center text-lg leading-[19px]">
                   (Blackstone Private Credit Fund)
                 </div>
@@ -270,7 +286,7 @@ export default function Page() {
                   Due to the{' '}
                   <a
                     className="underline"
-                    href={TERMS_OF_USE_URL}
+                    href={ProductTermsOfUseUrl[ProductName.BCRED]}
                     target="_blank"
                   >
                     liquidity terms
@@ -286,7 +302,7 @@ export default function Page() {
             )}
           </ul>
         </div>
-        <div className='hidden md:flex'>
+        <div className="hidden md:flex">
           <DepositOrWithdrawForm
             subscription={subscription?.[0]}
             redemption={redemption?.[0]}
@@ -294,23 +310,40 @@ export default function Page() {
             chains={chains}
           />
         </div>
-        <div className='fixed flex md:hidden bottom-2 left-4 right-4 z-10 bg-black text-white items-center justify-center py-4 rounded-[40px] text-lg cursor-pointer' onClick={() => setDepositDialogOpen(true)}>
-          <svg width="25" height="24" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M21.5 12C21.5 13.25 21.2625 14.4208 20.7875 15.5125C20.3125 16.6042 19.6708 17.5542 18.8625 18.3625C18.0542 19.1708 17.1042 19.8125 16.0125 20.2875C14.9208 20.7625 13.75 21 12.5 21C11.25 21 10.0792 20.7625 8.9875 20.2875C7.89583 19.8125 6.94583 19.1708 6.1375 18.3625C5.32917 17.5542 4.6875 16.6042 4.2125 15.5125C3.7375 14.4208 3.5 13.25 3.5 12L5.5 12C5.5 13.95 6.17917 15.6042 7.5375 16.9625C8.89583 18.3208 10.55 19 12.5 19C14.45 19 16.1042 18.3208 17.4625 16.9625C18.8208 15.6042 19.5 13.95 19.5 12L21.5 12Z" fill="white"/>
-            <path d="M8.92891 8.6L7.50391 10L12.5039 15L17.5039 10L16.1039 8.6L13.5039 11.175L13.5039 3L11.5039 3L11.5039 11.175L8.92891 8.6Z" fill="white"/>
+        <div
+          className="fixed flex md:hidden bottom-2 left-4 right-4 z-10 bg-black text-white items-center justify-center py-4 rounded-[40px] text-lg cursor-pointer"
+          onClick={() => setDepositDialogOpen(true)}
+        >
+          <svg
+            width="25"
+            height="24"
+            viewBox="0 0 25 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M21.5 12C21.5 13.25 21.2625 14.4208 20.7875 15.5125C20.3125 16.6042 19.6708 17.5542 18.8625 18.3625C18.0542 19.1708 17.1042 19.8125 16.0125 20.2875C14.9208 20.7625 13.75 21 12.5 21C11.25 21 10.0792 20.7625 8.9875 20.2875C7.89583 19.8125 6.94583 19.1708 6.1375 18.3625C5.32917 17.5542 4.6875 16.6042 4.2125 15.5125C3.7375 14.4208 3.5 13.25 3.5 12L5.5 12C5.5 13.95 6.17917 15.6042 7.5375 16.9625C8.89583 18.3208 10.55 19 12.5 19C14.45 19 16.1042 18.3208 17.4625 16.9625C18.8208 15.6042 19.5 13.95 19.5 12L21.5 12Z"
+              fill="white"
+            />
+            <path
+              d="M8.92891 8.6L7.50391 10L12.5039 15L17.5039 10L16.1039 8.6L13.5039 11.175L13.5039 3L11.5039 3L11.5039 11.175L8.92891 8.6Z"
+              fill="white"
+            />
           </svg>
-          <div className='ml-2'>Deposit</div>
+          <div className="ml-2">Deposit</div>
         </div>
       </div>
       <div className="bg-[#fff] text-black pt-10 pb-16 px-4 md:p-[68px]">
-        <div className='text-xl md:text-4xl font-semibold'>
+        <div className="text-xl md:text-4xl font-semibold">
           Why HYD Invests in BCRED?
         </div>
-        <div className='text-xl mt-3'>Strong Return Throughout Market Cycles.</div>
+        <div className="text-xl mt-3">
+          Strong Return Throughout Market Cycles.
+        </div>
       </div>
-      <div className='flex bg-[#FFF] pb-16 md:pb-[68px] flex-col md:flex-row'>
+      <div className="flex bg-[#FFF] pb-16 md:pb-[68px] flex-col md:flex-row">
         <div className="px-4 md:px-16 basis-1/2">
-          <KeyNumCard title="Blackstone AUM" className='border-t'>
+          <KeyNumCard title="Blackstone AUM" className="border-t">
             <div>${formatBigNumber(intro?.totalValue)}+</div>
           </KeyNumCard>
           <KeyNumCard title="Years Track Record">
@@ -329,11 +362,11 @@ export default function Page() {
             ※ Data updated on 12/31/2025
           </div>
         </div>
-        <div className='basis-1/2 px-4 mt-16 md:mt-0 md:pr-[68px]'>
+        <div className="basis-1/2 px-4 mt-16 md:mt-0 md:pr-[68px]">
           <ReturnLineChart />
         </div>
       </div>
-      
+
       <div className="bg-[#F0F0F0] p-4 pt-7 md:p-16 md:pt-12 mt-1 md:mt-0">
         <div className="text-xl md:text-3xl text-primary font-semibold text-center">
           Portfolio Characteristics
@@ -357,14 +390,32 @@ export default function Page() {
         <div className="text-xl md:text-3xl text-primary font-semibold text-center">
           Frequently Asked Questions
         </div>
-        <QAGroup/>
-        <div className='text-secondary text-xs md:text-base'>U.S. Securities Act of 1933, as amended (the “Act”), or the securities laws of any other jurisdiction. Interests in HYD may not be offered, sold, or otherwise transferred in the United States or to U.S. Persons (as defined in Regulation S under the Act) except pursuant to an exemption from, or in a transaction not subject to, the registration requirements of the Act and applicable state securities laws. Investment in HYD is suitable only for sophisticated investors who meet certain eligibility criteria (e.g., accredited investors, qualified purchasers) and who are able to bear the risks of an illiquid investment. Investing in HYD involves significant risks, including the potential loss of the entire investment amount. Past performance of BCRED or any other investment is not indicative of future results for HYD. Prospective investors should carefully review the private placement memorandum, subscription agreement, and other offering documents before making an investment decision and consult with their financial, legal, and tax advisors. Additional terms, conditions, and restrictions apply.</div>
+        <QAGroup />
+        <div className="text-secondary text-xs md:text-base">
+          U.S. Securities Act of 1933, as amended (the “Act”), or the securities
+          laws of any other jurisdiction. Interests in HYD may not be offered,
+          sold, or otherwise transferred in the United States or to U.S. Persons
+          (as defined in Regulation S under the Act) except pursuant to an
+          exemption from, or in a transaction not subject to, the registration
+          requirements of the Act and applicable state securities laws.
+          Investment in HYD is suitable only for sophisticated investors who
+          meet certain eligibility criteria (e.g., accredited investors,
+          qualified purchasers) and who are able to bear the risks of an
+          illiquid investment. Investing in HYD involves significant risks,
+          including the potential loss of the entire investment amount. Past
+          performance of BCRED or any other investment is not indicative of
+          future results for HYD. Prospective investors should carefully review
+          the private placement memorandum, subscription agreement, and other
+          offering documents before making an investment decision and consult
+          with their financial, legal, and tax advisors. Additional terms,
+          conditions, and restrictions apply.
+        </div>
       </div>
 
       <HowToJoinModal
         open={depositDialogOpen}
         onClose={() => setDepositDialogOpen(false)}
-        description='*Because the fund invests in less liquid real-world assets, it must
+        description="*Because the fund invests in less liquid real-world assets, it must
           align subscription and redemption dates with the timing of Net Asset
           Value (NAV) calculations. Subscriptions happen monthly, and
           redemptions quarterly. The first waiting period comes after you submit
@@ -373,7 +424,7 @@ export default function Page() {
           be settled and distributed (in the case of redemption) or to deliver
           your fund tokens (in the case of subscription). This schedule ensures
           fair and accurate transactions despite the illiquid nature of the
-          underlying assets.'
+          underlying assets."
       >
         <DepositOrWithdrawForm
           subscription={subscription?.[0]}

@@ -1,6 +1,7 @@
 import Dialog from '@/components/Dialog';
-import { TERMS_OF_USE_URL } from '@/constants/config';
+import { ProductTermsOfUseUrl } from '@/constants/config';
 import { KYC_URL } from '@/constants/url';
+import { useProductNameByPathname } from '@/hooks/useProductNameByPathname';
 import { useWalletStore } from '@dodoex/wallet-web3';
 import snsWebSdk from '@sumsub/websdk';
 import { useQuery } from '@tanstack/react-query';
@@ -125,6 +126,8 @@ export function KYCProvider({ children }: React.PropsWithChildren) {
   const { account } = useWalletStore();
   const router = useRouter();
 
+  const productName = useProductNameByPathname();
+
   const [failedDialogOpen, setFailedDialogOpen] = useState(false);
 
   const { data, refetch } = useQuery<KYCContextValue>({
@@ -226,7 +229,7 @@ export function KYCProvider({ children }: React.PropsWithChildren) {
               <br />
               <a
                 className="underline text-[#2059FF]"
-                href={TERMS_OF_USE_URL}
+                href={ProductTermsOfUseUrl[productName]}
                 target="_blank"
               >
                 Please refer to the rules{'>'}

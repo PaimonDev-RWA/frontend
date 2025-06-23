@@ -1,5 +1,10 @@
-import { ChainConfig, SINGLE_CHAIN_ID, TERMS_OF_USE_URL } from '@/constants/config';
+import {
+  ChainConfig,
+  ProductTermsOfUseUrl,
+  SINGLE_CHAIN_ID,
+} from '@/constants/config';
 import { usePenaltyRatio } from '@/hooks/usePenaltyRatio';
+import { useProductNameByPathname } from '@/hooks/useProductNameByPathname';
 import { useContractRequest } from '@/providers/ContractRequestProvider';
 import { useKYC } from '@/providers/KYCProvider';
 import { OpCode } from '@/submission/spec';
@@ -76,13 +81,18 @@ export const DepositOrWithdrawForm = ({
   disableWithdraw,
   onClose,
   chains,
-  redirectTradeButton
+  redirectTradeButton,
 }: DepositFormProps) => {
   const { account } = useWalletStore();
   const execute = useSubmissionExecute();
   const { contractRequests } = useContractRequest();
   const router = useRouter();
-  const currentChain = useMemo(() => chains?.find((chain) => Number(chain.chainId) === SINGLE_CHAIN_ID), [chains])
+  const productName = useProductNameByPathname();
+
+  const currentChain = useMemo(
+    () => chains?.find((chain) => Number(chain.chainId) === SINGLE_CHAIN_ID),
+    [chains],
+  );
 
   const [type, setType] = useState<'deposit' | 'withdraw'>('deposit');
   const [usdcAmount, setUsdcAmount] = useState('');
@@ -186,7 +196,13 @@ export const DepositOrWithdrawForm = ({
     ],
     enabled: !!account && subscriptionConfig?.address != null,
     queryFn: async () => {
-      if (!contractRequests || !account || !subscriptionConfig || !subscriptionConfig.chainId || !subscriptionConfig.address) {
+      if (
+        !contractRequests ||
+        !account ||
+        !subscriptionConfig ||
+        !subscriptionConfig.chainId ||
+        !subscriptionConfig.address
+      ) {
         return null;
       }
       const iface = new Interface([
@@ -257,7 +273,13 @@ export const DepositOrWithdrawForm = ({
     ],
     enabled: !!account && redemptionConfig?.address != null,
     queryFn: async () => {
-      if (!contractRequests || !account || !redemptionConfig || !redemptionConfig.chainId || !redemptionConfig.address) {
+      if (
+        !contractRequests ||
+        !account ||
+        !redemptionConfig ||
+        !redemptionConfig.chainId ||
+        !redemptionConfig.address
+      ) {
         return null;
       }
       const iface = new Interface([
@@ -653,11 +675,15 @@ export const DepositOrWithdrawForm = ({
         onClick: () => useGlobalStatus.setState({ openConnectWallet: true }),
       };
     }
-    if (!redemptionConfig || ! redemptionConfig.startTime || Date.now() < redemptionConfig.startTime * 1000) {
+    if (
+      !redemptionConfig ||
+      !redemptionConfig.startTime ||
+      Date.now() < redemptionConfig.startTime * 1000
+    ) {
       return {
         disabled: true,
         text: 'Request withdraw',
-        isSubscriptionConfigIsNull: true
+        isSubscriptionConfigIsNull: true,
       };
     }
     const rwaTokenAmountBN = new BigNumber(rwaTokenAmount).dp(
@@ -712,7 +738,11 @@ export const DepositOrWithdrawForm = ({
         <div className="flex-1 hidden md:flex flex-col items-stretch">
           <Step
             index={1}
-            title={type === 'deposit' ? `Deposit ${subscriptionConfig?.USDCMock.symbol}` : 'Request withdraw'}
+            title={
+              type === 'deposit'
+                ? `Deposit ${subscriptionConfig?.USDCMock.symbol}`
+                : 'Request withdraw'
+            }
             active
           >
             {type === 'deposit'
@@ -721,7 +751,11 @@ export const DepositOrWithdrawForm = ({
           </Step>
           <Step
             index={2}
-            title={type === 'deposit' ? `Claim ${subscriptionConfig?.RWAToken.symbol}` : 'Redeem open'}
+            title={
+              type === 'deposit'
+                ? `Claim ${subscriptionConfig?.RWAToken.symbol}`
+                : 'Redeem open'
+            }
             active={false}
           >
             {type === 'deposit'
@@ -730,7 +764,11 @@ export const DepositOrWithdrawForm = ({
           </Step>
           <Step
             index={3}
-            title={type === 'deposit' ? 'Enjoy the yield' : `Claim ${subscriptionConfig?.USDCMock.symbol}`}
+            title={
+              type === 'deposit'
+                ? 'Enjoy the yield'
+                : `Claim ${subscriptionConfig?.USDCMock.symbol}`
+            }
             active={false}
           >
             {type === 'deposit'
@@ -739,16 +777,16 @@ export const DepositOrWithdrawForm = ({
           </Step>
         </div>
       )}
-      <div className='flex flex-col'>
+      <div className="flex flex-col">
         <div
           className={clsx(
             'w-full flex flex-col justify-between items-stretch bg-white shadow-[0_4px_10px_0px_rgba(0,0,0,0.1)]',
             infoVisible ? 'md:max-w-[500px]' : 'md:max-w-[400px]',
-            onlyDepositInfo ? 'min-h-[402px]' : 'min-h-[496px]'
+            onlyDepositInfo ? 'min-h-[402px]' : 'min-h-[496px]',
           )}
         >
           <div className="flex justify-between items-center pt-5 px-5 border-b border-[#D9D9D9]">
-            <div className='flex gap-7'>
+            <div className="flex gap-7">
               <button
                 className={`btn px-0 pb-4 md:pb-5 relative ${
                   type === 'deposit'
@@ -775,9 +813,12 @@ export const DepositOrWithdrawForm = ({
               >
                 <div className="flex items-center text-lg leading-[20px]">
                   Withdraw
-                  {disableWithdraw && <div className='text-xs p-1 ml-1 rounded-[2px] bg-[#0000000A]'>Not Available</div>}
-                </div>
-                {' '}
+                  {disableWithdraw && (
+                    <div className="text-xs p-1 ml-1 rounded-[2px] bg-[#0000000A]">
+                      Not Available
+                    </div>
+                  )}
+                </div>{' '}
                 <div
                   className={`absolute bottom-[-1px] left-0 w-full h-px bg-[#000000] ${
                     type === 'withdraw' ? 'opacity-100' : 'opacity-0'
@@ -785,9 +826,20 @@ export const DepositOrWithdrawForm = ({
                 />
               </button>
             </div>
-            <div className='mb-4 md:hidden' onClick={onClose}>
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path fillRule="evenodd" clipRule="evenodd" d="M18.3642 16.9497L16.95 18.364L12.0002 13.4142L7.05048 18.364L5.63627 16.9497L10.586 12L5.63627 7.05025L7.05048 5.63604L12.0002 10.5858L16.95 5.63604L18.3642 7.05025L13.4144 12L18.3642 16.9497Z" fill="black"/>
+            <div className="mb-4 md:hidden" onClick={onClose}>
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  fillRule="evenodd"
+                  clipRule="evenodd"
+                  d="M18.3642 16.9497L16.95 18.364L12.0002 13.4142L7.05048 18.364L5.63627 16.9497L10.586 12L5.63627 7.05025L7.05048 5.63604L12.0002 10.5858L16.95 5.63604L18.3642 7.05025L13.4144 12L18.3642 16.9497Z"
+                  fill="black"
+                />
               </svg>
             </div>
           </div>
@@ -831,7 +883,8 @@ export const DepositOrWithdrawForm = ({
                     (
                       isWithdraw
                         ? isWithdrawExceeded
-                        : isDepositExceeded || isDepositLowerThanMinDepositAmount
+                        : isDepositExceeded ||
+                          isDepositLowerThanMinDepositAmount
                     )
                       ? 'border-[#FF4545]'
                       : undefined,
@@ -930,14 +983,15 @@ export const DepositOrWithdrawForm = ({
                   <div className="flex justify-between text-sm font-medium leading-[15px]">
                     <div>Minimum Deposit</div>
                     <div className="font-semibold text-active">
-                      ${formatTokenAmountNumber({
+                      $
+                      {formatTokenAmountNumber({
                         input: minDepositAmount,
                         decimals: subscriptionConfig?.USDCMock.decimals,
                       })}
                     </div>
                   </div>
-                  {
-                    onlyDepositInfo ? null : <>
+                  {onlyDepositInfo ? null : (
+                    <>
                       <div className="flex justify-between text-sm font-medium leading-[15px]">
                         <div>Effective Date</div>
                         <div className="font-semibold">
@@ -955,7 +1009,7 @@ export const DepositOrWithdrawForm = ({
                         </div>
                       </div>
                     </>
-                  }
+                  )}
                 </>
               )}
               {/* <div className="flex items-start gap-2 p-3 border border-[#D9D9D9] rounded-lg">
@@ -976,7 +1030,7 @@ export const DepositOrWithdrawForm = ({
                 <div className="text-sm text-secondary font-medium">
                   <a
                     className="underline"
-                    href={TERMS_OF_USE_URL}
+                    href={ProductTermsOfUseUrl[productName]}
                     target="_blank"
                   >
                     According to the fund&apos;s requirements,
@@ -1006,7 +1060,7 @@ export const DepositOrWithdrawForm = ({
                     Verify KYC failed, please try again.
                     <a
                       className="underline"
-                      href={TERMS_OF_USE_URL}
+                      href={ProductTermsOfUseUrl[productName]}
                       target="_blank"
                     >
                       Why failed?
@@ -1072,7 +1126,9 @@ export const DepositOrWithdrawForm = ({
                     ? 'flex-col gap-[2px]'
                     : '',
                 )}
-                disabled={isWithdraw ? withdrawBtn.disabled : depositBtn.disabled}
+                disabled={
+                  isWithdraw ? withdrawBtn.disabled : depositBtn.disabled
+                }
                 onClick={isWithdraw ? withdrawBtn.onClick : depositBtn.onClick}
               >
                 {isWithdraw ||
@@ -1095,7 +1151,11 @@ export const DepositOrWithdrawForm = ({
                 )}
                 {isWithdraw ? withdrawBtn.text : depositBtn.text}
 
-                {(isWithdraw ? withdrawBtn.isSubscriptionConfigIsNull : depositBtn.isSubscriptionConfigIsNull) ? (
+                {(
+                  isWithdraw
+                    ? withdrawBtn.isSubscriptionConfigIsNull
+                    : depositBtn.isSubscriptionConfigIsNull
+                ) ? (
                   <div className="text-xs text-[#0000004D] leading-[13px]">
                     (Coming soon)
                   </div>
@@ -1117,7 +1177,7 @@ export const DepositOrWithdrawForm = ({
                 >
                   Agree{' '}
                   <a
-                    href={TERMS_OF_USE_URL}
+                    href={ProductTermsOfUseUrl[productName]}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="underline"
@@ -1127,10 +1187,12 @@ export const DepositOrWithdrawForm = ({
                 </label>
               </div>
             )}
-            <div className='flex md:hidden mb-[-20px]'>{redirectTradeButton}</div>
+            <div className="flex md:hidden mb-[-20px]">
+              {redirectTradeButton}
+            </div>
           </div>
         </div>
-        <div className='hidden md:flex'>{redirectTradeButton}</div>
+        <div className="hidden md:flex">{redirectTradeButton}</div>
       </div>
     </>
   );

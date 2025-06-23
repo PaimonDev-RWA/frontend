@@ -1,5 +1,5 @@
 import Dialog from '@/components/Dialog';
-import { TERMS_OF_USE_URL } from '@/constants/config';
+import { ProductName, ProductTermsOfUseUrl } from '@/constants/config';
 import { useContractRequest } from '@/providers/ContractRequestProvider';
 import { OpCode } from '@/submission/spec';
 import { useSubmissionExecute } from '@/submission/useSubmissionExecute';
@@ -46,7 +46,11 @@ export const tips: Record<number, React.ReactNode> = {
       </svg>
       <ul className="text-sm leading-[21px] text-secondary font-medium list-disc">
         <li>
-          <a className="underline" href={TERMS_OF_USE_URL} target="_blank">
+          <a
+            className="underline"
+            href={ProductTermsOfUseUrl[ProductName.BCRED]}
+            target="_blank"
+          >
             According to the fund&apos;s requirements,
           </a>
           only 80% of the total shares can be withdrawn as USDC in this time.

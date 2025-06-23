@@ -1,8 +1,8 @@
+import BCRED from '@/assets/BCRED.svg';
+import Spacx from '@/assets/Spacx.svg';
 import { ChainConfigI } from '@/utils/types';
 import { ChainId } from '@dodoex/api';
 import type { WidgetProps } from '@dodoex/widgets';
-import BCRED from '@/assets/BCRED.svg';
-import Spacx from '@/assets/Spacx.svg';
 import BigNumber from 'bignumber.js';
 
 export const TITLE = 'Paimon';
@@ -16,13 +16,19 @@ export const COMMUNITY_URL = '';
 export const DOCUMENT_URL = '';
 export const SAFE_URL = '';
 export const SHOW_AIRDROP = false;
-export const TERMS_OF_USE_URL =
-  'https://drive.google.com/file/d/1lmGupoUdcmWz_Q0RF7kXNgWDrA_7_SR5/view';
 
 export const ProductName = {
   BCRED: 'BCRED',
-  SpaceX: 'SpaceX'
-}
+  SpaceX: 'SpaceX',
+};
+
+export const ProductTermsOfUseUrl = {
+  [ProductName.BCRED]:
+    'https://drive.google.com/file/d/1lmGupoUdcmWz_Q0RF7kXNgWDrA_7_SR5/view',
+  [ProductName.SpaceX]:
+    'https://drive.google.com/file/d/1T1LJ4KHR4M99Ve0sEOfvE-YAP-GQYl8B/view',
+};
+
 export const WIDGET_CURRENT_CONFIG = {
   supportAMMV2: false,
   supportAMMV3: false,
@@ -262,10 +268,10 @@ export const PRODUCT_LOGO_LIST: Record<
   string,
   { ICON: React.FC<React.ComponentProps<'svg'>> }
 > = {
-  'BCRED': {
+  BCRED: {
     ICON: BCRED,
   },
-  'SpaceX': {
-    ICON: Spacx
-  }
+  SpaceX: {
+    ICON: Spacx,
+  },
 };
