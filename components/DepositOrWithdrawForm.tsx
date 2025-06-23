@@ -1,5 +1,6 @@
 import {
   ChainConfig,
+  ProductName,
   ProductTermsOfUseUrl,
   SINGLE_CHAIN_ID,
 } from '@/constants/config';
@@ -766,13 +767,17 @@ export const DepositOrWithdrawForm = ({
             index={3}
             title={
               type === 'deposit'
-                ? 'Enjoy the yield'
+                ? productName === ProductName.SpaceX
+                  ? 'Enjoy the Rocket-like Growth'
+                  : 'Enjoy the yield'
                 : `Claim ${subscriptionConfig?.USDCMock.symbol}`
             }
             active={false}
           >
             {type === 'deposit'
-              ? `Keep your ${subscriptionConfig?.RWAToken.symbol} and enjoy the yield by the most famous wall street fund`
+              ? productName === ProductName.SpaceX
+                ? `Keep your ${subscriptionConfig?.RWAToken.symbol} and enjoy the explosive growth`
+                : `Keep your ${subscriptionConfig?.RWAToken.symbol} and enjoy the yield by the most famous wall street fund`
               : `Enjoy your yield and claim your ${subscriptionConfig?.USDCMock.symbol}`}
           </Step>
         </div>

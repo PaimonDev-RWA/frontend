@@ -36,7 +36,7 @@ export default function Page() {
         },
       });
     }
-  }, [account, kyc.token, kyc.type]);
+  }, [account, kyc?.token, kyc?.type]);
 
   return (
     <div className="bg-[#ffffff]">

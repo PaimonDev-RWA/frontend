@@ -733,7 +733,7 @@ export default function Page() {
         <SpcxQAGroup />
         <div className="text-secondary text-xs md:text-base">
           ※ For any additional questions not covered in this FAQ, please contact
-          Paimon's investor relations team at support@paimon.finance.
+          Paimon&apos;s investor relations team at support@paimon.finance.
         </div>
       </div>
       <HowToJoinModal

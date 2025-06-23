@@ -18,23 +18,23 @@ const data = [
     value: 220.0,
   },
   {
-    product: 'Hiive',
+    product: 'Platform 1',
     value: 380.0,
   },
   {
-    product: 'Forge Global',
+    product: 'Platform 2',
     value: 224.61,
   },
   {
-    product: 'Yahoo Finance',
+    product: 'Platform 3',
     value: 224.62,
   },
   {
-    product: 'EquityZen',
+    product: 'Platform 4',
     value: 226.43,
   },
   {
-    product: 'Augment',
+    product: 'Platform 5',
     value: 227.3,
   },
 ];
