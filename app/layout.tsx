@@ -58,10 +58,10 @@ export default async function RootLayout({
         >
           <Suspense>
             <ClientProvider>
-              <header className="fixed inset-x-0 top-0 z-10 bg-main flex justify-end items-center px-4 md:px-16 md:py-6 text-base h-[60px] md:h-auto">
+              <header className="fixed inset-x-0 top-0 z-40 bg-main flex justify-end items-center px-4 md:px-16 md:py-6 text-base h-[60px] md:h-auto">
                 <TopNav />
                 <MobileNav />
-                <DisclaimerModal/>
+                <DisclaimerModal />
                 <div className="md:flex items-center gap-2 hidden">
                   <button
                     className="btn gap-2 bg-paperDarkContrast text-sm h-10 pr-4"
@@ -78,11 +78,16 @@ export default async function RootLayout({
                   <ConnectWalletBtn />
                 </div>
               </header>
-              <main className="pt-[60px] md:pt-[88px] flex flex-col">{children}</main>
+              <main className="pt-[60px] md:pt-[88px] flex flex-col">
+                {children}
+              </main>
               <footer className="grow pt-10 md:pt-20 px-4 md:px-10 pb-20 bg-gradient-to-t from-[#F8FAFE] to-[#F8FAFE] bg-[#F9FAFB]">
                 <div className="flex justify-between items-start flex-col md:flex-row">
                   <div className="m-auto md:m-0">
-                    <LogoAndText className="hidden md:block" style={{ width: 156, height: 32 }} />
+                    <LogoAndText
+                      className="hidden md:block"
+                      style={{ width: 156, height: 32 }}
+                    />
                     <div className="mt-4 w-auto md:w-[320px] text-sm md:text-base text-secondary">
                       Democratize Wall Street investment opportunities for all
                       investors.
@@ -96,7 +101,7 @@ export default async function RootLayout({
                         <DiscordLogo />
                         Have questions? Contact us
                       </a>
-                      <div className='flex gap-3 w-full justify-between md:w-auto'>
+                      <div className="flex gap-3 w-full justify-between md:w-auto">
                         <a
                           href="https://x.com/Paimon_Finance"
                           target="_blank"
@@ -210,7 +215,7 @@ export default async function RootLayout({
                       </div>
                     </div>
                   </div>
-                </div>        
+                </div>
                 <div className="mt-12 text-left text-base text-secondary">
                   © 2025 Paimon Finance. All rights reserved.
                 </div>
