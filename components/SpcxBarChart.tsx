@@ -137,90 +137,88 @@ export default function SpcxBarChart() {
   }, []);
 
   return (
-    <ResponsiveContainer width="100%" height={376}>
-      <BarChart
-        data={data}
-        maxBarSize={28}
-        onMouseDown={onMove}
-        onMouseMove={onMove}
-        margin={{
-          top: 10,
-          right: 0,
-          left: -14,
-          bottom: 0,
-        }}
-      >
-        <defs>
-          <linearGradient
-            id={`color`}
-            x1="0"
-            y1="0"
-            x2="0"
-            y2="100%"
-            spreadMethod="reflect"
-          >
-            <stop offset="0" stopColor="#2059FF80" />
-            <stop offset="1" stopColor="#2059FF1A" />
-          </linearGradient>
-        </defs>
-        <CartesianGrid vertical={false} fillOpacity={1} />
-        <XAxis
-          width={12}
-          dataKey="product"
-          tick={<XAxisTick />}
-          tickLine={false}
-          axisLine={false}
-          interval={0}
-        />
-        <YAxis
-          tickMargin={20}
-          tickLine={false}
-          axisLine={false}
-          domain={[200, 380]}
-          ticks={[200, 220, 240, 260, 280, 300, 320, 340, 360, 380]}
-          tick={<YAxisTick />}
-        />
-        {currentPoint ? (
+    <div className="relative">
+      <ResponsiveContainer width="100%" height={376}>
+        <BarChart
+          data={data}
+          maxBarSize={28}
+          onMouseDown={onMove}
+          onMouseMove={onMove}
+          margin={{
+            top: 10,
+            right: 0,
+            left: -14,
+            bottom: 0,
+          }}
+        >
+          <defs>
+            <linearGradient
+              id={`color`}
+              x1="0"
+              y1="0"
+              x2="0"
+              y2="100%"
+              spreadMethod="reflect"
+            >
+              <stop offset="0" stopColor="#2059FF80" />
+              <stop offset="1" stopColor="#2059FF1A" />
+            </linearGradient>
+          </defs>
+          <CartesianGrid vertical={false} fillOpacity={1} />
+          <XAxis
+            width={12}
+            dataKey="product"
+            tick={<XAxisTick />}
+            tickLine={false}
+            axisLine={false}
+            interval={0}
+          />
+          <YAxis
+            tickMargin={20}
+            tickLine={false}
+            axisLine={false}
+            domain={[200, 380]}
+            ticks={[200, 220, 240, 260, 280, 300, 320, 340, 360, 380]}
+            tick={<YAxisTick />}
+          />
           <Tooltip
             position={{ y: 0 }}
             allowEscapeViewBox={{ x: true, y: true }}
             cursor={{ fill: 'transparent' }}
             content={<TooltipContent />}
           />
-        ) : (
-          <Tooltip
-            allowEscapeViewBox={{ x: true, y: true }}
-            cursor={{ fill: 'transparent' }}
-            content={<DiscountTooltip />}
-            active={true}
-            position={{ x: 42, y: 238 }}
+
+          <Bar
+            background={false}
+            barSize={28}
+            dataKey="value"
+            activeBar={false}
+            fill={`url(#color)`}
           />
-        )}
-        <Bar
-          background={false}
-          barSize={28}
-          dataKey="value"
-          activeBar={false}
-          fill={`url(#color)`}
-        />
-        <ReferenceLine y={256.59} stroke="#2059FF" strokeDasharray="3 3" />
-        {currentPoint && (
-          <ReferenceLine
-            x={currentPoint.product}
-            stroke="#0000004D"
-            strokeDasharray="3 3"
-          />
-        )}
-        {currentPoint && (
-          <ReferenceDot
-            x={currentPoint.product}
-            y={currentPoint.value}
-            fill="#2059FF"
-            r={5}
-            stroke="#2059FF"
-          />
-        )}
-      </BarChart>
-    </ResponsiveContainer>
+          <ReferenceLine y={256.59} stroke="#2059FF" strokeDasharray="3 3" />
+
+          {currentPoint && (
+            <ReferenceLine
+              x={currentPoint.product}
+              stroke="#0000004D"
+              strokeDasharray="3 3"
+            />
+          )}
+          {currentPoint && (
+            <ReferenceDot
+              x={currentPoint.product}
+              y={currentPoint.value}
+              fill="#2059FF"
+              r={5}
+              stroke="#2059FF"
+            />
+          )}
+        </BarChart>
+      </ResponsiveContainer>
+
+      <div className="absolute top-[238px] left-[35px] md:left-[44px]">
+        <DiscountTooltip />
+      </div>
+    </div>
   );
 }
