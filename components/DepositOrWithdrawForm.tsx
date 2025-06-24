@@ -782,10 +782,10 @@ export const DepositOrWithdrawForm = ({
           </Step>
         </div>
       )}
-      <div className="flex flex-col">
+      <div className="flex flex-col md:gap-2">
         <div
           className={clsx(
-            'w-full flex flex-col justify-between items-stretch bg-white shadow-[0_4px_10px_0px_rgba(0,0,0,0.1)]',
+            'w-full flex flex-col justify-between items-stretch bg-white md:shadow-[0_4px_10px_0px_rgba(0,0,0,0.1)]',
             infoVisible ? 'md:max-w-[500px]' : 'md:max-w-[400px]',
             onlyDepositInfo ? 'min-h-[402px]' : 'min-h-[496px]',
           )}
@@ -1192,12 +1192,10 @@ export const DepositOrWithdrawForm = ({
                 </label>
               </div>
             )}
-            <div className="flex md:hidden mb-[-20px]">
-              {redirectTradeButton}
-            </div>
           </div>
         </div>
-        <div className="hidden md:flex">{redirectTradeButton}</div>
+
+        <div className="flex">{redirectTradeButton}</div>
       </div>
     </>
   );
