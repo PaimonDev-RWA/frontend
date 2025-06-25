@@ -363,8 +363,6 @@ const RenderCustomizedLabel = (props: {
 }) => {
   const { x, y, value, activeIndex, index } = props;
 
-  console.log(props);
-
   const rectX = x - 12;
   const rectY = y - 30 - 3;
   const isActive = activeIndex === index;
@@ -429,8 +427,6 @@ export default function SpcxMarketValuationChart() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   const onMove = useCallback((data?: any) => {
-    console.log(data);
-
     if (data.activeTooltipIndex === null) {
       setActiveIndex(null);
       return;

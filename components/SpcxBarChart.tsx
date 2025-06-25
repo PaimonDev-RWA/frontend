@@ -184,7 +184,6 @@ export default function SpcxBarChart() {
           />
           <Tooltip
             position={{ y: 0 }}
-            allowEscapeViewBox={{ x: true, y: true }}
             cursor={{ fill: 'transparent' }}
             content={<TooltipContent />}
           />
