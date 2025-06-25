@@ -59,15 +59,14 @@ export default function ReturnLineChart() {
   return (
     <div className="bg-[#FFF]">
       <div className="flex items-start md:items-center justify-between flex-col md:flex-row">
-        <div className='mr-5'>
-          <div className="text-lg font-semibold">
-            $100 invested over time.
-          </div>
+        <div className="mr-5">
+          <div className="text-lg font-semibold">$100 invested over time.</div>
           <div className="text-sm font-medium text-secondary">
-            BCRED has delivered strong returns and low volatility since inception in January 2021
+            BCRED has delivered strong returns and low volatility since
+            inception in January 2021
           </div>
         </div>
-        
+
         <div className="flex items-center gap-2 mt-5 md:mt-0">
           <button
             className="bg-[#0000000F] btn px-2 py-[10px] text-sm font-semibold text-secondary gap-2 min-w-[127px]"
@@ -144,10 +143,12 @@ export default function ReturnLineChart() {
       </div>
       <LineChart
         sx={{
-          '& .MuiChartsAxis-tick, & .MuiChartsAxis-line, & .MuiChartsAxis-directionY':
-            {
-              display: 'none',
-            },
+          '& .MuiChartsAxis-directionY': {
+            display: 'none',
+          },
+          '& .MuiChartsAxis-tick, & .MuiChartsAxis-line': {
+            display: 'none',
+          },
           [`& .MuiAreaElement-series-${BCRED_id}`]: {
             fill: "url('#myGradient1')",
           },
@@ -182,6 +183,12 @@ export default function ReturnLineChart() {
             },
           },
         ]}
+        yAxis={[
+          {
+            id: 'Rate',
+            scaleType: 'linear',
+          },
+        ]}
         series={[
           {
             id: BCRED_id,
@@ -204,9 +211,11 @@ export default function ReturnLineChart() {
                 },
                 {
                   id: Investment_id,
-                  data: Investment_data?.slice(0, chartDataLength).map((item) => {
-                    return Number(item.rate) / 100;
-                  }),
+                  data: Investment_data?.slice(0, chartDataLength).map(
+                    (item) => {
+                      return Number(item.rate) / 100;
+                    },
+                  ),
                   showMark: false,
                   color: '#64D5D1',
                 },
@@ -220,9 +229,11 @@ export default function ReturnLineChart() {
                 },
                 {
                   id: Leveraged_id,
-                  data: Leveraged_data?.slice(0, chartDataLength).map((item) => {
-                    return Number(item.rate) / 100;
-                  }),
+                  data: Leveraged_data?.slice(0, chartDataLength).map(
+                    (item) => {
+                      return Number(item.rate) / 100;
+                    },
+                  ),
                   showMark: false,
                   color: '#000',
                 },
@@ -299,12 +310,30 @@ export default function ReturnLineChart() {
           </linearGradient>
         </defs>
       </LineChart>
-      <div className='flex border p-5 flex-wrap gap-5'>
-        <div className='flex items-center text-sm'><div className='bg-[#2059FF] w-3 h-3 rounded-sm mr-2'/><p className='text-secondary'><span className='text-black'>HYD</span>(Data source before May 2025 is from BCRED)</p></div>
-        <div className='flex items-center text-sm'><div className='bg-[#E99D65] w-3 h-3 rounded-sm mr-2'/>Investment Grade Bonds</div>
-        <div className='flex items-center text-sm'><div className='bg-[#6862CC] w-3 h-3 rounded-sm mr-2'/>Leveraged Loans</div>
-        <div className='flex items-center text-sm'><div className='bg-[#64D5D1] w-3 h-3 rounded-sm mr-2'/>US High Yield</div>
-        <div className='flex items-center text-sm'><div className='bg-[#B3E94F] w-3 h-3 rounded-sm mr-2'/>S&P500</div>
+      <div className="flex border p-5 flex-wrap gap-5">
+        <div className="flex items-center text-sm">
+          <div className="bg-[#2059FF] w-3 h-3 rounded-sm mr-2" />
+          <p className="text-secondary">
+            <span className="text-black">HYD</span>(Data source before May 2025
+            is from BCRED)
+          </p>
+        </div>
+        <div className="flex items-center text-sm">
+          <div className="bg-[#E99D65] w-3 h-3 rounded-sm mr-2" />
+          Investment Grade Bonds
+        </div>
+        <div className="flex items-center text-sm">
+          <div className="bg-[#6862CC] w-3 h-3 rounded-sm mr-2" />
+          Leveraged Loans
+        </div>
+        <div className="flex items-center text-sm">
+          <div className="bg-[#64D5D1] w-3 h-3 rounded-sm mr-2" />
+          US High Yield
+        </div>
+        <div className="flex items-center text-sm">
+          <div className="bg-[#B3E94F] w-3 h-3 rounded-sm mr-2" />
+          S&P500
+        </div>
       </div>
     </div>
   );

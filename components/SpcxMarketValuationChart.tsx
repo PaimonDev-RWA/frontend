@@ -1,13 +1,14 @@
-import React, { useCallback, useState } from 'react';
+import { useCallback, useState } from 'react';
 import {
-  LineChart,
+  Area,
+  CartesianGrid,
+  ComposedChart,
+  LabelList,
   Line,
+  ResponsiveContainer,
+  Tooltip,
   XAxis,
   YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer,
-  LabelList,
 } from 'recharts';
 
 const data = [
@@ -437,7 +438,7 @@ export default function SpcxMarketValuationChart() {
 
   return (
     <ResponsiveContainer width="100%" height={376}>
-      <LineChart
+      <ComposedChart
         data={data}
         onMouseDown={onMove}
         onMouseMove={onMove}
@@ -448,6 +449,20 @@ export default function SpcxMarketValuationChart() {
           bottom: 0,
         }}
       >
+        <defs>
+          <linearGradient
+            id={`SpcxMarketValuationChart-color1`}
+            x1="0"
+            y1="0"
+            x2="0"
+            y2="100%"
+            spreadMethod="reflect"
+          >
+            <stop offset="0" stopColor="#2059FF1A" />
+            <stop offset="1" stopColor="#2059FF01" />
+          </linearGradient>
+        </defs>
+
         <CartesianGrid vertical={false} />
         <XAxis
           tickLine={false}
@@ -487,7 +502,13 @@ export default function SpcxMarketValuationChart() {
             }
           />
         </Line>
-      </LineChart>
+        <Area
+          type="linear"
+          dataKey="postMoneyValuation"
+          fill="url(#SpcxMarketValuationChart-color1)"
+          stroke="none"
+        />
+      </ComposedChart>
     </ResponsiveContainer>
   );
 }
