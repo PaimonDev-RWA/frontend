@@ -3,6 +3,7 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
+  Cell,
   ReferenceDot,
   ReferenceLine,
   ResponsiveContainer,
@@ -194,7 +195,15 @@ export default function SpcxBarChart() {
             dataKey="value"
             activeBar={false}
             fill={`url(#color)`}
-          />
+          >
+            {data.map((entry, index) => (
+              <Cell
+                cursor="pointer"
+                fill={index === 0 ? '#2059FF' : 'url(#color)'}
+                key={`cell-${index}`}
+              />
+            ))}
+          </Bar>
           <ReferenceLine y={256.59} stroke="#2059FF" strokeDasharray="3 3" />
 
           {currentPoint && (
