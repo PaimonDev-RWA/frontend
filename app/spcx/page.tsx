@@ -539,7 +539,7 @@ export default function Page() {
           </div>
         </div>
       </div>
-      <div className="px-4 py-10 md:p-10 flex items-stretch flex-col md:flex-row bg-white">
+      <div className="px-4 py-10 md:px-[68px] md:py-20 flex items-stretch flex-col md:flex-row bg-white">
         <div className="py-5 px-7 border md:border-r-0 basis-1/3 md:min-w-[436px] flex flex-col gap-10">
           <div className="min-h-[60px]">
             <div className="text-xl leading-[22px] font-semibold">
