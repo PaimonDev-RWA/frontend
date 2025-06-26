@@ -144,7 +144,7 @@ export default function ReturnLineChart() {
       <LineChart
         sx={{
           '& .MuiChartsAxis-directionY': {
-            display: 'none',
+            // display: 'none',
           },
           '& .MuiChartsAxis-tick, & .MuiChartsAxis-line': {
             display: 'none',
@@ -187,13 +187,26 @@ export default function ReturnLineChart() {
           {
             id: 'Rate',
             scaleType: 'linear',
+            // min: 200,
+            valueFormatter: (v) => {
+              // if (v < 200) {
+              //   return '';
+              // }
+              return `$${v}`;
+            },
+            tickLabelStyle: {
+              marginLeft: 0,
+              fontSize: 12,
+              fill: '#00000080',
+              fontWeight: 500,
+            },
           },
         ]}
         series={[
           {
             id: BCRED_id,
             data: BCRED_data?.slice(0, chartDataLength).map((item) => {
-              return Number(item.rate) / 100;
+              return Number(item.rate) * 2;
             }),
             showMark: false,
             color: '#2059FF',
@@ -204,7 +217,7 @@ export default function ReturnLineChart() {
                 {
                   id: US_id,
                   data: US_data?.slice(0, chartDataLength).map((item) => {
-                    return Number(item.rate) / 100;
+                    return Number(item.rate) * 2;
                   }),
                   showMark: false,
                   color: '#E99D65',
@@ -213,7 +226,7 @@ export default function ReturnLineChart() {
                   id: Investment_id,
                   data: Investment_data?.slice(0, chartDataLength).map(
                     (item) => {
-                      return Number(item.rate) / 100;
+                      return Number(item.rate) * 2;
                     },
                   ),
                   showMark: false,
@@ -222,7 +235,7 @@ export default function ReturnLineChart() {
                 {
                   id: SP_id,
                   data: SP_data?.slice(0, chartDataLength).map((item) => {
-                    return Number(item.rate) / 100;
+                    return Number(item.rate) * 2;
                   }),
                   showMark: false,
                   color: '#B3E94F',
@@ -231,7 +244,7 @@ export default function ReturnLineChart() {
                   id: Leveraged_id,
                   data: Leveraged_data?.slice(0, chartDataLength).map(
                     (item) => {
-                      return Number(item.rate) / 100;
+                      return Number(item.rate) * 2;
                     },
                   ),
                   showMark: false,
@@ -239,7 +252,7 @@ export default function ReturnLineChart() {
                 },
               ]),
         ]}
-        margin={{ left: 40, top: 0, right: 40 }}
+        margin={{ left: 40, top: 20, right: 40 }}
         height={364}
         slots={{
           axisContent: (props) => {
