@@ -2,9 +2,54 @@ import { DEFAULT_STATISTICS_TOTAL_PORTFOLIO_DATA } from '@/constants/defaultData
 import { STATISTICS_TOTAL_PORTFOLIO_URL } from '@/constants/url';
 import { BCRED, BCRED_id, StatisticsTotalPortfolioI } from '@/utils/types';
 import { formatBigNumber } from '@/utils/utils';
-import { LineChart } from '@mui/x-charts/LineChart';
+import {
+  ChartsAxis,
+  ChartsAxisHighlight,
+  chartsAxisHighlightClasses,
+} from '@mui/x-charts';
+import { ChartDataProvider } from '@mui/x-charts/ChartDataProvider';
+import { ChartsSurface } from '@mui/x-charts/ChartsSurface';
+import {
+  ChartsTooltipContainer,
+  useAxesTooltip,
+} from '@mui/x-charts/ChartsTooltip';
+import { ChartsWrapper } from '@mui/x-charts/internals';
+import { AreaPlot, LineHighlightPlot, LinePlot } from '@mui/x-charts/LineChart';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
+
+function CustomItemTooltip() {
+  const tooltipData = useAxesTooltip();
+
+  const firstAxisData = tooltipData?.[0];
+
+  if (!firstAxisData) {
+    return null;
+  }
+
+  const { axisValue, seriesItems } = firstAxisData;
+  const time =
+    typeof axisValue === 'object'
+      ? `${axisValue.getFullYear()}-${axisValue.getMonth() + 1}-${axisValue.getDate()}`
+      : '-';
+  return (
+    <div className="min-w-[81px] bg-paper rounded-lg p-2 shadow-lg flex flex-col gap-2 items-stretch">
+      <div className="text-sm font-medium text-secondary">{time}</div>
+      <div>
+        {seriesItems.map((item) => {
+          return (
+            <div
+              key={item.seriesId}
+              className="text-base font-semibold text-primary"
+            >
+              {item.formattedValue}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 
 export const TotalPortfolioValueChart = () => {
   const {
@@ -79,15 +124,7 @@ export const TotalPortfolioValueChart = () => {
           </div>
         </div>
       </div>
-      <LineChart
-        sx={{
-          '& .MuiChartsAxis-tick, & .MuiChartsAxis-line': {
-            display: 'none',
-          },
-          [`& .MuiAreaElement-series-${BCRED_id}`]: {
-            fill: "url('#myGradient1')",
-          },
-        }}
+      <ChartDataProvider
         xAxis={[
           {
             id: 'Years',
@@ -110,11 +147,10 @@ export const TotalPortfolioValueChart = () => {
             },
           },
         ]}
-        leftAxis={{
-          disableLine: true,
-        }}
+        yAxis={[{ position: 'none' }]}
         series={[
           {
+            type: 'line',
             id: BCRED_id,
             data: chartData.slice(0, chartDataLength).map((item) => {
               return Number(item.rate) / 100 - 1;
@@ -126,50 +162,42 @@ export const TotalPortfolioValueChart = () => {
         ]}
         margin={{ left: 20, top: 0, right: 20 }}
         height={135}
-        slots={{
-          axisContent: (props) => {
-            const { axisData, dataIndex, series } = props;
-            const date = axisData.x?.value;
-            const time =
-              typeof date === 'object'
-                ? `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`
-                : '-';
-            return (
-              <div className="min-w-[81px] bg-paper rounded-lg p-2 shadow-lg flex flex-col gap-2 items-stretch">
-                <div className="text-sm font-medium text-secondary">{time}</div>
-                <div>
-                  {series.map((item) => {
-                    return (
-                      <div
-                        key={item.id}
-                        className="text-base font-semibold text-primary"
-                      >
-                        {dataIndex != null
-                          ? `${formatBigNumber(
-                              (item.data[dataIndex] as unknown as number) + 1,
-                            )}`
-                          : '-'}
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            );
-          },
-        }}
-        slotProps={{
-          legend: {
-            hidden: true,
-          },
-        }}
       >
-        <defs>
-          <linearGradient id="myGradient1" gradientTransform="rotate(90)">
-            <stop offset="0%" stopColor="rgba(32, 89, 255, 0.12)" />
-            <stop offset="100%" stopColor="rgba(32, 89, 255, 0)" />
-          </linearGradient>
-        </defs>
-      </LineChart>
+        <ChartsWrapper
+          sx={{
+            [`& .${chartsAxisHighlightClasses.root}`]: {
+              stroke: 'rgba(0, 0, 0, 0.30)',
+            },
+            [`& .MuiAreaElement-series-${BCRED_id}`]: {
+              fill: "url('#myGradient1')",
+            },
+          }}
+        >
+          <ChartsSurface>
+            <ChartsAxis
+              slots={{
+                axisTick: () => null,
+                axisLine: () => null,
+              }}
+            />
+
+            <LinePlot />
+            <ChartsAxisHighlight x="line" />
+            <LineHighlightPlot />
+            <AreaPlot />
+            <defs>
+              <linearGradient id="myGradient1" gradientTransform="rotate(90)">
+                <stop offset="0%" stopColor="rgba(32, 89, 255, 0.12)" />
+                <stop offset="100%" stopColor="rgba(32, 89, 255, 0)" />
+              </linearGradient>
+            </defs>
+          </ChartsSurface>
+
+          <ChartsTooltipContainer trigger="axis">
+            <CustomItemTooltip />
+          </ChartsTooltipContainer>
+        </ChartsWrapper>
+      </ChartDataProvider>
     </div>
   );
 };

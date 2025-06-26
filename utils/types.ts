@@ -263,6 +263,7 @@ export const SP = 'S&P500';
 export const Leveraged = 'Leveraged Loans';
 
 export const BCRED_id = BCRED.replace(/[.\s]/g, '');
+export const SpaceX_id = SpaceX.replace(/[.\s]/g, '');
 export const Investment_id = Investment.replace(/[.\s]/g, '');
 export const US_id = US.replace(/[.\s]/g, '');
 export const SP_id = SP.replace(/[.\s]/g, '');

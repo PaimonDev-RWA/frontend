@@ -1,8 +1,14 @@
 import { DEFAULT_STATISTICS_USER_TOTAL_PORTFOLIO_DATA } from '@/constants/defaultData';
 import { STATISTICS_USER_TOTAL_PORTFOLIO_URL } from '@/constants/url';
-import { BCRED, SpaceX, BCRED_id, StatisticsUserTotalPortfolioI } from '@/utils/types';
+import {
+  BCRED,
+  SpaceX,
+  BCRED_id,
+  StatisticsUserTotalPortfolioI,
+  SpaceX_id,
+} from '@/utils/types';
 import { formatBigNumber } from '@/utils/utils';
-import { LineChart } from '@mui/x-charts/LineChart';
+import { AreaPlot } from '@mui/x-charts/LineChart';
 import { PieChart } from '@mui/x-charts/PieChart';
 import { useQuery } from '@tanstack/react-query';
 import clsx from 'clsx';
@@ -11,9 +17,67 @@ import Image from 'next/image';
 import { RWAToken } from '@/constants/config';
 import { formatPercentageNumber } from '@dodoex/widgets';
 
+import {
+  ChartsAxis,
+  ChartsAxisHighlight,
+  chartsAxisHighlightClasses,
+} from '@mui/x-charts';
+import { ChartDataProvider } from '@mui/x-charts/ChartDataProvider';
+import { ChartsSurface } from '@mui/x-charts/ChartsSurface';
+import {
+  ChartsTooltipContainer,
+  useAxesTooltip,
+} from '@mui/x-charts/ChartsTooltip';
+import { ChartsWrapper } from '@mui/x-charts/internals';
+import { LineHighlightPlot, LinePlot } from '@mui/x-charts/LineChart';
+
+function CustomItemTooltip() {
+  const tooltipData = useAxesTooltip();
+
+  const firstAxisData = tooltipData?.[0];
+
+  if (!firstAxisData) {
+    return null;
+  }
+
+  const { axisValue, seriesItems } = firstAxisData;
+  const time =
+    typeof axisValue === 'object'
+      ? `${axisValue.getFullYear()}-${axisValue.getMonth() + 1}-${axisValue.getDate()}`
+      : '-';
+  return (
+    <div className="min-w-[81px] bg-paper rounded-lg p-2 shadow-lg flex flex-col gap-2 items-stretch">
+      <div className="text-sm font-medium text-secondary">{time}</div>
+      <div>
+        {seriesItems.map((item) => {
+          return (
+            <div
+              className="flex justify-between items-center gap-2"
+              key={item.seriesId}
+            >
+              <div
+                className={`w-3 h-3 rounded-[2px]`}
+                style={{
+                  backgroundColor: item.color,
+                }}
+              />
+              <div className="flex-1 text-base font-semibold text-primary">
+                {item.formattedLabel}
+              </div>
+              <div className="ml-4 text-base font-semibold text-primary">
+                {item.formattedValue}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 const pieChartColors = {
   [BCRED]: '#2059FF',
-  [SpaceX]: '#000'
+  [SpaceX]: '#000',
 };
 
 export const UserTotalPortfolioValueChart = ({
@@ -55,10 +119,31 @@ export const UserTotalPortfolioValueChart = ({
     if (!BCRED_data || !SpaceX_data) {
       return [];
     }
-    return Object.entries(BCRED_data)
-      .concat(Object.entries(SpaceX_data))
-      .map(([, value]) => value)
-      .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+
+    // Get all unique dates from both datasets
+    const allDates = new Set([
+      ...Object.keys(BCRED_data),
+      ...Object.keys(SpaceX_data),
+    ]);
+
+    // Convert to array and sort by date
+    const sortedDates = Array.from(allDates).sort(
+      (a, b) => new Date(a).getTime() - new Date(b).getTime(),
+    );
+
+    // Create merged data structure
+    const mergedData = sortedDates.map((date) => ({
+      date,
+      value: {
+        BCRED: BCRED_data[date]?.value || '0.00',
+        SpaceX: SpaceX_data[date]?.value || '0.00',
+      },
+    }));
+
+    // Log the merged data structure for debugging
+    console.log('Merged chart data:', mergedData);
+
+    return mergedData;
   }, [BCRED_data, SpaceX_data]);
 
   const chartDataLength = Math.min(chartData.length);
@@ -139,11 +224,13 @@ export const UserTotalPortfolioValueChart = ({
                   {' '}
                   +
                   {formatBigNumber(
-                    Number(chartData[chartData.length - 1].value),
+                    Number(chartData[chartData.length - 1].value.BCRED) +
+                      Number(chartData[chartData.length - 1].value.SpaceX),
                   )}
                   &nbsp;(&nbsp;
                   {formatBigNumber(
-                    Number(chartData[chartData.length - 1].value),
+                    Number(chartData[chartData.length - 1].value.BCRED) +
+                      Number(chartData[chartData.length - 1].value.SpaceX),
                   )}
                   %&nbsp;)
                 </>
@@ -187,15 +274,7 @@ export const UserTotalPortfolioValueChart = ({
         </button>
         <div className="w-full mt-2 md:mt-0 md:h-[160px] flex flex-col md:flex-row justify-end items-center gap-12">
           {chartType === 'line' && (
-            <LineChart
-              sx={{
-                '& .MuiChartsAxis-tick, & .MuiChartsAxis-line': {
-                  display: 'none',
-                },
-                [`& .MuiAreaElement-series-${BCRED_id}`]: {
-                  fill: "url('#myGradient1')",
-                },
-              }}
+            <ChartDataProvider
               xAxis={[
                 {
                   id: 'Years',
@@ -218,68 +297,86 @@ export const UserTotalPortfolioValueChart = ({
                   },
                 },
               ]}
-              leftAxis={{
-                disableLine: true,
-              }}
+              yAxis={[{ position: 'none' }]}
               series={[
                 {
+                  type: 'line',
                   id: BCRED_id,
                   data: chartData.slice(0, chartDataLength).map((item) => {
-                    return Number(item.value);
+                    return Number(item.value.BCRED);
                   }),
                   area: true,
                   showMark: false,
-                  color: '#2059FF',
+                  label: BCRED,
+                  color: pieChartColors[BCRED],
+                  connectNulls: true,
+                },
+                {
+                  type: 'line',
+                  id: SpaceX_id,
+                  data: chartData.slice(0, chartDataLength).map((item) => {
+                    return Number(item.value.SpaceX);
+                  }),
+                  area: true,
+                  showMark: false,
+                  label: SpaceX,
+                  color: pieChartColors[SpaceX],
+                  connectNulls: true,
                 },
               ]}
               margin={{ left: 20, top: 20, right: 20 }}
               height={160}
-              slots={{
-                axisContent: (props) => {
-                  const { axisData, dataIndex, series } = props;
-                  const date = axisData.x?.value;
-                  const time =
-                    typeof date === 'object'
-                      ? `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`
-                      : '-';
-                  return (
-                    <div className="min-w-[81px] bg-paper rounded-lg p-2 shadow-lg flex flex-col gap-2 items-stretch">
-                      <div className="text-sm font-medium text-secondary">
-                        {time}
-                      </div>
-                      <div>
-                        {series.map((item) => {
-                          return (
-                            <div
-                              key={item.id}
-                              className="text-base font-semibold text-primary"
-                            >
-                              {isFundVisible && dataIndex != null
-                                ? `${formatBigNumber(
-                                    item.data[dataIndex] as unknown as number,
-                                  )}`
-                                : '-'}
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  );
-                },
-              }}
-              slotProps={{
-                legend: {
-                  hidden: true,
-                },
-              }}
             >
-              <defs>
-                <linearGradient id="myGradient1" gradientTransform="rotate(90)">
-                  <stop offset="0%" stopColor="rgba(32, 89, 255, 0.12)" />
-                  <stop offset="100%" stopColor="rgba(32, 89, 255, 0)" />
-                </linearGradient>
-              </defs>
-            </LineChart>
+              <ChartsWrapper
+                sx={{
+                  [`& .${chartsAxisHighlightClasses.root}`]: {
+                    stroke: 'rgba(0, 0, 0, 0.30)',
+                  },
+                  [`& .MuiAreaElement-series-${BCRED_id}`]: {
+                    fill: "url('#myGradient1')",
+                  },
+                  [`& .MuiAreaElement-series-${SpaceX_id}`]: {
+                    fill: "url('#myGradient2')",
+                  },
+                }}
+              >
+                <ChartsSurface>
+                  <ChartsAxis
+                    slots={{
+                      axisTick: () => null,
+                      axisLine: () => null,
+                    }}
+                  />
+
+                  <LinePlot />
+                  <ChartsAxisHighlight x="line" />
+                  <LineHighlightPlot />
+                  <AreaPlot />
+                  <defs>
+                    <linearGradient
+                      id="myGradient1"
+                      gradientTransform="rotate(90)"
+                    >
+                      <stop offset="0%" stopColor="rgba(32, 89, 255, 0.12)" />
+                      <stop offset="100%" stopColor="rgba(32, 89, 255, 0)" />
+                    </linearGradient>
+                  </defs>
+                  <defs>
+                    <linearGradient
+                      id="myGradient2"
+                      gradientTransform="rotate(90)"
+                    >
+                      <stop offset="0%" stopColor="rgba(0, 0, 0, 0.5)" />
+                      <stop offset="100%" stopColor="rgba(0, 0, 0, 0)" />
+                    </linearGradient>
+                  </defs>
+                </ChartsSurface>
+
+                <ChartsTooltipContainer trigger="axis">
+                  <CustomItemTooltip />
+                </ChartsTooltipContainer>
+              </ChartsWrapper>
+            </ChartDataProvider>
           )}
           {chartType === 'bar' && (
             <>
@@ -301,9 +398,8 @@ export const UserTotalPortfolioValueChart = ({
                   }}
                   slots={{
                     legend: () => null,
-                    axisContent: () => null,
+                    tooltip: () => null,
                   }}
-                  disableAxisListener
                   margin={{ left: 0, top: 0, right: 0, bottom: 0 }}
                   width={160}
                   height={160}
@@ -332,7 +428,9 @@ export const UserTotalPortfolioValueChart = ({
                       {isUserTotalValueZero ? null : (
                         <div className="flex items-center gap-1">
                           <div className="text-base font-medium text-primary">
-                            {isFundVisible ? formatBigNumber(item.value) : '--'}
+                            {isFundVisible
+                              ? formatBigNumber(Number(item.value))
+                              : '--'}
                           </div>
                           <Image
                             src={RWAToken.logoURI}

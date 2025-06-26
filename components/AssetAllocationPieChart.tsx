@@ -40,13 +40,14 @@ export default function AssetAllocationPieChart({
           }}
           slots={{
             legend: () => null,
-            axisContent: () => null,
+            tooltip: () => null,
           }}
-          disableAxisListener
           margin={{ left: 0, top: 0, right: 0, bottom: 0 }}
         />
         <div className="absolute top-1/2 left-0 right-0 -translate-y-1/2">
-          <div className="text-[28px] md:text-4xl font-semibold text-center">{maxValue}%</div>
+          <div className="text-[28px] md:text-4xl font-semibold text-center">
+            {maxValue}%
+          </div>
           <div className="text-sm md:text-base font-semibold text-center">
             {pieData.find((item) => item.value === maxValue)?.label}
           </div>
