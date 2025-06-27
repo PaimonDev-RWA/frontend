@@ -175,7 +175,7 @@ export default function Page() {
                 <div className="flex flex-col items-center gap-2">
                   <div>Next Open date</div>
                   <div className="text-xs text-secondary leading-[13px]">
-                    ((Deadline for 2025.07 Cohort Subscription))
+                    (Deadline for 2025.07 Cohort Subscription)
                   </div>
                 </div>
               }
