@@ -11,20 +11,20 @@ import {
 } from '@dodoex/icons';
 import { StateText } from './types';
 
-export function SubmissionStatusIcon({ status }: { status: string }) {
+export function SubmissionStatusIcon({ status }: { status: number }) {
   switch (status) {
-    case StateText.Success:
+    case 1:
       return <PassedIcon className="w-full h-full" />;
-    case StateText.Failed:
+    case 0:
       return <RejectedIcon className="w-full h-full" />;
-    case StateText.Warning:
-      return <InvalidIcon className="w-full h-full" />;
-    case StateText.Running:
-      return (
-        <div className="flex items-center justify-center bg-primary rounded-full w-full h-full">
-          <RestartIcon className="w-11/12 h-11/12 text-primary-contrastText" />
-        </div>
-      );
+    // case StateText.Warning:
+    //   return <InvalidIcon className="w-full h-full" />;
+    // case StateText.Running:
+    //   return (
+    //     <div className="flex items-center justify-center bg-primary rounded-full w-full h-full">
+    //       <RestartIcon className="w-11/12 h-11/12 text-primary-contrastText" />
+    //     </div>
+    //   );
 
     default:
       break;
@@ -96,13 +96,13 @@ export function getSubmitTitleByBrief(brief: string) {
   }
 }
 
-export function getTitleText(brief: string, status: string) {
+export function getTitleText(brief: string, status: number) {
   const prefix = getSubmitTitleByBrief(brief);
   const statusLangMap: { [key: string]: string } = {
-    [StateText.Success]: 'Succeeded',
-    [StateText.Failed]: 'Failed',
-    [StateText.Running]: 'Pending',
-    [StateText.Warning]: 'Reset',
+    1: 'Succeeded',
+    0: 'Failed',
+    2: 'Pending',
+    3: 'Reset',
   };
   const suffix = statusLangMap[status];
   return suffix ? `${prefix} ${suffix}` : prefix;

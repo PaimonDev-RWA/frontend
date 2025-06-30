@@ -1,7 +1,6 @@
 'use client';
 
 import { graphQLRequests, TOKEN_LOGO_URL } from '@/constants/api';
-import { fetchTokenList } from '@/constants/apiServer';
 import {
   LOGO_URL,
   SINGLE_CHAIN_ID,
@@ -16,9 +15,9 @@ import { generateProxyUrl } from '@/utils/imgProxy';
 import { useGlobalStatus } from '@/utils/useGlobalStatus';
 import { useWalletStore } from '@dodoex/wallet-web3';
 import {
-  WidgetProps,
   MetadataFlag as MetadataFlagWidget,
   UnstyleWidget,
+  WidgetProps,
 } from '@dodoex/widgets';
 import React from 'react';
 
@@ -127,24 +126,15 @@ export function getTokenLogoUrl({
 
 export default function Widget({
   children,
-  tokenList: tokenListProps,
-  initialDataTokenList,
   ...props
-}: React.PropsWithChildren<
-  WidgetProps & {
-    initialDataTokenList?: Awaited<ReturnType<typeof fetchTokenList>>['data'];
-  }
->) {
+}: React.PropsWithChildren<WidgetProps>) {
   const { provider } = useWalletStore();
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const walletProvider = (provider as any)?.provider ?? provider;
   useWidgetRouterSubscribe();
 
-  const { tokenList: tokenListClient } = useFetchTokenList({
-    initialData: initialDataTokenList,
-  });
-  const tokenList = tokenListClient ?? tokenListProps;
+  const { tokenList } = useFetchTokenList();
 
   return (
     <React.Suspense>

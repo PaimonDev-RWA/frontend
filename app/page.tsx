@@ -11,7 +11,6 @@ import { Top5BarChart } from '@/components/Top5BarChart';
 import { ProductName, ProductTermsOfUseUrl } from '@/constants/config';
 import { STATISTICS_URL } from '@/constants/url';
 import { usePenaltyRatio } from '@/hooks/usePenaltyRatio';
-import { useContractRequest } from '@/providers/ContractRequestProvider';
 import { StatisticsI } from '@/utils/types';
 import { formatBigNumber } from '@/utils/utils';
 import { formatPercentageNumber } from '@dodoex/widgets';
@@ -65,13 +64,10 @@ function KeyNumCard({
 }
 
 export default function Page() {
-  const { contractRequests } = useContractRequest();
-
   const [depositDialogOpen, setDepositDialogOpen] = useState(false);
-  const [depositMobileShow, setDepositMobileShow] = useState(false);
 
   const { data } = useQuery<StatisticsI>({
-    queryKey: ['statistics'],
+    queryKey: ['statistics', ProductName.BCRED],
     queryFn: async () => {
       const response = await fetch(
         `${STATISTICS_URL}?productName=${ProductName.BCRED}`,

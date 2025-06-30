@@ -1,10 +1,9 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { deepCopy } from '@ethersproject/properties';
 import { StaticJsonRpcProvider } from '@ethersproject/providers';
 import { fetchJson } from '@ethersproject/web';
-import { deepCopy } from '@ethersproject/properties';
-import { getRpcUrl as getRpcUrlProps } from '@dodoex/auth-web-sdk';
-import { API_DOMAIN } from './url';
+import { RPC_PROXY_URL } from './url';
 
 function getResult(payload: {
   error?: { code?: number; data?: any; message?: string };
@@ -21,9 +20,7 @@ function getResult(payload: {
 }
 
 export function getRpcUrl(chainId: number) {
-  return getRpcUrlProps(chainId, {
-    domain: API_DOMAIN,
-  });
+  return `${RPC_PROXY_URL}/rpc/${chainId}`;
 }
 
 export class RpcProxyProvider extends StaticJsonRpcProvider {

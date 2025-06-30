@@ -46,7 +46,7 @@ export default function Page() {
   const [isFoldMilstones, setIsFoldMilstones] = useState(true);
   const [isOpenTradeModal, setIsOpenTradeModal] = useState(false);
   const { data } = useQuery<StatisticsI>({
-    queryKey: ['statistics'],
+    queryKey: ['statistics', ProductName.SpaceX],
     queryFn: async () => {
       const response = await fetch(
         `${STATISTICS_URL}?productName=${ProductName.SpaceX}`,

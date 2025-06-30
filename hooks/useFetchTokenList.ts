@@ -1,14 +1,11 @@
 import { graphQLRequests } from '@/constants/api';
-import { fetchTokenList } from '@/constants/apiServer';
-import { SINGLE_CHAIN_ID, ERC20_DOMAIN } from '@/constants/config';
+import { ERC20_DOMAIN, SINGLE_CHAIN_ID } from '@/constants/config';
 import { TokenApi } from '@dodoex/api';
 import { TokenInfo } from '@dodoex/widgets';
 import { useQuery } from '@tanstack/react-query';
 import React from 'react';
 
-export function useFetchTokenList({
-  initialData,
-}: { initialData?: Awaited<ReturnType<typeof fetchTokenList>>['data'] } = {}) {
+export function useFetchTokenList() {
   const erc20Query = useQuery({
     ...graphQLRequests.getQuery(TokenApi.graphql.fetchErc20SwapCrossList, {
       where: {
@@ -17,7 +14,6 @@ export function useFetchTokenList({
         pageSize: 1000,
       },
     }),
-    initialData,
   });
   const tokenList = React.useMemo(
     () =>

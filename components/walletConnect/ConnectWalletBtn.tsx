@@ -24,6 +24,7 @@ function WalletPendingBtn(props: React.PropsWithChildren) {
   });
   const len = fetchTransactionQuery.pendingList.length;
   if (!len) return <>{props.children}</>;
+
   return (
     <Tooltip
       placement="bottom-end"

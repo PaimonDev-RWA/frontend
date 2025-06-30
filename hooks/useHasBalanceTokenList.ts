@@ -33,6 +33,7 @@ export function useHasBalanceTokenList({
     tokenList,
     skip: !visible,
   });
+
   React.useEffect(() => {
     let time: NodeJS.Timeout;
     const commonKey = tokenApi
