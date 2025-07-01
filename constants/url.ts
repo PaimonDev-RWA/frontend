@@ -17,4 +17,4 @@ export const KYC_URL = `${API_URL}/common/kyc/sumsub`;
 export const TX_ACTIVITY_URL = `${API_URL}/common/tx/activity`;
 export const POST_TX_ACTIVITY_URL = `${API_URL}/common/tx/activity`;
 
-export const RPC_PROXY_URL = 'https://rpc.paimon-service.xyz';
+export const RPC_PROXY_URL = `https://${isDev ? 'rpc-dev' : 'rpc'}.paimon-service.xyz`;
