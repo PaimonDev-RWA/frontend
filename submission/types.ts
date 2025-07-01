@@ -65,7 +65,7 @@ export interface Showing {
 export interface ExecuteTxParams {
   brief: string;
   spec: StepSpec;
-  subtitle?: string | React.ReactNode | null;
+  subtitle?: string | null;
   early?: boolean;
   submittedBack?: (tx: string) => void;
   mixpanelProps?: Record<string, any>;

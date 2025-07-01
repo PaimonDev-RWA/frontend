@@ -121,6 +121,7 @@ export const RedeemModal = ({
         : encodeRWAManagerCancelRedeem(userRequest.period);
       const result = await execute({
         brief: isDeposit ? 'cancelSubscription' : 'cancelRedeem',
+        subtitle: isDeposit ? 'RequestSubscribeCancel' : 'RedeemCanceled',
         spec: {
           opcode: OpCode.TX,
           data,
