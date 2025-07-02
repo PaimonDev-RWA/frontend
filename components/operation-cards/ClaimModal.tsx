@@ -231,6 +231,7 @@ export const ClaimModal = ({
         : encodeRWAManagerClaimUSDC(userRequest.period);
       const result = await execute({
         brief: isDeposit ? 'claimRWAToken' : 'claimUSDC',
+        subtitle: isDeposit ? 'RWATokenClaimed' : 'USDCClaimed',
         spec: {
           opcode: OpCode.TX,
           data,

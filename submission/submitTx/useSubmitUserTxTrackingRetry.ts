@@ -1,11 +1,9 @@
 import { useCallback, useEffect } from 'react';
-import { submitUserTxTracking } from './submitUserTxTracking';
 import { useSubmitTxStore } from './state';
+import { submitUserTxTracking } from './submitUserTxTracking';
 import { SubmitTxTracking } from './types';
-import { useMessageClientStore } from '@/hooks/messageClient/useMessageClientStore';
 
 export function useSubmitUserTxTrackingRetry() {
-  const { client } = useMessageClientStore();
   const { submitTxList } = useSubmitTxStore();
 
   const batchSubmit = useCallback(
@@ -16,7 +14,7 @@ export function useSubmitUserTxTrackingRetry() {
       retryCount = 4,
     ) => {
       return new Promise((resolve, reject) => {
-        if (!client || !list.length) {
+        if (!list.length) {
           resolve(true);
           return;
         }
@@ -47,7 +45,7 @@ export function useSubmitUserTxTrackingRetry() {
         }
       });
     },
-    [client],
+    [],
   );
 
   useEffect(() => {

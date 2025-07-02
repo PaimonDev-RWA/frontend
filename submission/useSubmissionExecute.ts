@@ -163,6 +163,8 @@ function useSubmissionExecuteBase({
         ...reportInfo,
         status: StateText.Running,
       },
+      txType: subtitle ?? undefined,
+      extras: undefined,
     });
 
     if (early) {

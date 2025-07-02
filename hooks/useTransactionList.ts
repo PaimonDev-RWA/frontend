@@ -1,19 +1,35 @@
-import { graphQLRequests } from '@/constants/api';
-import { StateText } from '@/submission/types';
-import { SystemApi } from '@dodoex/api';
-import { useInfiniteQuery } from '@tanstack/react-query';
-import { useSyncOrderPendingList } from './useSyncOrderPendingList';
-import React from 'react';
+import { TX_ACTIVITY_URL } from '@/constants/url';
+import { useQuery } from '@tanstack/react-query';
 
-export type NoticeTransactionList = NonNullable<
-  NonNullable<
-    ReturnType<
-      NonNullable<
-        (typeof SystemApi.graphql.fetchNoticeCenterTransactionList)['__apiType']
-      >
-    >['notice_center_transactionList']
-  >['list']
->;
+/**
+{
+            "id": 15346,
+            "chainId": 56,
+            "user": "0xF859Fb7F8811a5016e9A5380b497957343f40476",
+            "txType": "RequestSubscribe",
+            "hash": "0x5dc91216a07bd7fe1d2c27de70e506ad4b1b289b49de6b5c377f07c9bb504137",
+            "status": 1,
+            "time": 1750150973,
+            "blockNumber": "51604552",
+            "extras": {
+                "amount": "1000000000000000000",
+                "peroid": 7
+            },
+            "createdAt": "2025-06-17T09:03:02.394Z",
+            "updatedAt": "2025-06-18T06:19:00.448Z"
+        }
+ */
+type NoticeTransaction = {
+  id: number;
+  chainId: number;
+  user: string;
+  txType: string;
+  hash: string;
+  status: number;
+  time: number;
+};
+
+export type NoticeTransactionList = Array<NoticeTransaction>;
 
 export function useTransactionList({
   account,
@@ -22,56 +38,31 @@ export function useTransactionList({
   account: string | undefined;
   chainId?: number;
 }) {
-  const fetchQuery = useInfiniteQuery({
-    ...graphQLRequests.getInfiniteQuery(
-      SystemApi.graphql.fetchNoticeCenterTransactionList,
-      'page',
-      {
-        where: {
-          limit: 10,
-          user: account,
-          chainId,
-          refreshNow: true,
+  const fetchQuery = useQuery({
+    queryKey: ['transactionList', account, chainId],
+    queryFn: async () => {
+      const response = await fetch(
+        `${TX_ACTIVITY_URL}?user=${account?.toLowerCase()}&chainId=${chainId}`,
+        {
+          method: 'GET',
+          redirect: 'follow',
         },
-      },
-    ),
-    enabled: !!account,
-    initialPageParam: 1,
-    getNextPageParam: (item) => {
-      const { page, limit, count } = item.notice_center_transactionList ?? {};
-      if (!page || !limit || !count) return null;
-      let totalPage = Math.floor(count / limit);
-      if (count % limit) {
-        totalPage += 1;
+      );
+      if (!response.ok) {
+        throw new Error('Network response was not ok');
       }
-      if (page >= totalPage) return null;
-      return page + 1;
+      const result = await response.json();
+      if (result.code != 0) {
+        throw new Error(result.message);
+      }
+      return result.data as NoticeTransactionList;
     },
-  });
-
-  const [list, pendingList] = React.useMemo(() => {
-    const list = [] as NoticeTransactionList;
-
-    fetchQuery.data?.pages?.forEach((page) => {
-      page.notice_center_transactionList?.list?.forEach((item) => {
-        if (!item?.extend?.safeTxHash) {
-          list.push(item);
-        }
-      });
-    });
-    const pendingList =
-      list.filter((item) => item?.extend.status === StateText.Running) ?? [];
-
-    return [list, pendingList];
-  }, [fetchQuery.data]);
-
-  useSyncOrderPendingList({
-    pendingList,
+    enabled: !!account,
   });
 
   return {
     ...fetchQuery,
-    list,
-    pendingList,
+    list: fetchQuery.data ?? [],
+    pendingList: [],
   };
 }

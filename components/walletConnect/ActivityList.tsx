@@ -7,7 +7,6 @@ import {
   SubmissionStatusIcon,
   SubmissionTypeIcon,
 } from '@/submission/module';
-import { StateText } from '@/submission/types';
 import { formatReadableTimeAgo } from '@/utils/time';
 import { increaseArray } from '@/utils/utils';
 import { EmptyDataIcon } from '@dodoex/components';
@@ -15,42 +14,21 @@ import { ArrowRight, Loading } from '@dodoex/icons';
 import { useWalletStore } from '@dodoex/wallet-web3';
 import { getEtherscanPage } from '@dodoex/widgets';
 import clsx from 'clsx';
-import { debounce } from 'lodash';
-import InfiniteScroll from 'react-infinite-scroller';
 
 export default function ActivityList({
-  getScrollParent,
   fetchTransactionQuery,
 }: {
-  getScrollParent: () => HTMLDivElement | null;
   fetchTransactionQuery: ReturnType<typeof useTransactionList>;
 }) {
   const { account } = useWalletStore();
 
   return (
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-ignore
-    <InfiniteScroll
-      useWindow={false}
-      hasMore={fetchTransactionQuery.hasNextPage}
-      threshold={300}
-      getScrollParent={getScrollParent}
-      loadMore={debounce(() => {
-        if (
-          fetchTransactionQuery.hasNextPage &&
-          !fetchTransactionQuery.isFetchingNextPage
-        ) {
-          fetchTransactionQuery.fetchNextPage();
-        }
-      }, 500)}
-    >
-      <TransactionList
-        account={account}
-        isLoading={fetchTransactionQuery.isLoading}
-        isFetchingNextPage={fetchTransactionQuery.isFetchingNextPage}
-        list={fetchTransactionQuery.list}
-      />
-    </InfiniteScroll>
+    <TransactionList
+      account={account}
+      isLoading={fetchTransactionQuery.isLoading}
+      isFetchingNextPage={false}
+      list={fetchTransactionQuery.list}
+    />
   );
 }
 
@@ -71,7 +49,9 @@ export function TransactionList({
         <>
           {increaseArray(3).map((i, index) => (
             <div key={i} className="relative flex w-full px-3 py-5">
-              {index < 2 && <div className="absolute bottom-0 right-6 left-20 h-[1px] bg-border" />}
+              {index < 2 && (
+                <div className="absolute bottom-0 right-6 left-20 h-[1px] bg-border" />
+              )}
               <div className="animate-pulse bg-skeleton rounded-full w-10 h-10" />
               <div className="ml-2 flex-1">
                 <div className="animate-pulse bg-skeleton rounded-[2px] h-[22px]" />
@@ -89,17 +69,14 @@ export function TransactionList({
       )}
       {!isLoading &&
         list?.map((item) => {
-          if (!item?.key || !item.chainId) return null;
-          const tx = item.extend?.tx;
-          const status = item.extend?.status;
-          let url = '';
-          if (tx) {
-            if (status === StateText.Warning && account) {
-              url = getEtherscanPage(item.chainId, account, 'address');
-            } else {
-              url = getEtherscanPage(item.chainId, tx, 'tx');
-            }
+          if (!item?.txType || !item.chainId) {
+            return null;
           }
+
+          const tx = item.hash;
+          const status = item.status;
+          const url = getEtherscanPage(item.chainId, tx, 'tx');
+
           return (
             <div
               key={item.id}
@@ -113,18 +90,18 @@ export function TransactionList({
               }}
             >
               <div className="relative flex items-center justify-center w-10 h-10 rounded-full bg-paperContrast">
-                <SubmissionTypeIcon brief={item.key} />
+                <SubmissionTypeIcon brief={item.txType} />
                 <div className="absolute -bottom-1 -right-1 flex w-4 h-4 text-primary-contrastText bg-paperContrast border rounded-full">
                   <SubmissionStatusIcon status={status} />
                 </div>
               </div>
               <div className="ml-3 flex-1">
                 <div className="flex items-center font-semibold">
-                  {getTitleText(item.key, status)}
+                  {getTitleText(item.txType, status)}
                 </div>
                 <div className="mt-3 text-xs text-secondary">
                   {formatReadableTimeAgo({
-                    time: Number(item.createTime),
+                    time: Number(item.time * 1000),
                   })}
                 </div>
               </div>

@@ -1,11 +1,9 @@
-import { useWalletStore } from '@dodoex/wallet-web3';
-import { DialogTitle } from '../Dialog';
-import { Trans } from '@lingui/macro';
-import Image from 'next/image';
-import SingleChainLogo from '@/assets/logo/single-chain.svg';
 import SingleChainBCLogo from '@/assets/logo/single-chain-bc.svg';
+import SingleChainLogo from '@/assets/logo/single-chain.svg';
+import { SINGLE_CHAIN_ID } from '@/constants/config';
+import { useTransactionList } from '@/hooks/useTransactionList';
 import { truncatePoolAddress } from '@/utils/address';
-import Tooltip from '../Tooltip';
+import { TabPanel, Tabs, TabsGroup } from '@dodoex/components';
 import {
   ArrowBack,
   ArrowTopRightBorder,
@@ -13,17 +11,21 @@ import {
   Disconnect,
   Loading,
 } from '@dodoex/icons';
-import copy from 'copy-to-clipboard';
-import React from 'react';
-import LoadingSkeleton from '../Skeleton/LoadingSkeleton';
+import { useWalletStore } from '@dodoex/wallet-web3';
+import {
+  formatReadableNumber,
+  formatShortNumber,
+  getEtherscanPage,
+} from '@dodoex/widgets';
+import { Trans } from '@lingui/macro';
 import BigNumber from 'bignumber.js';
-import { formatReadableNumber, formatShortNumber } from '@dodoex/widgets';
-import { TabPanel, Tabs, TabsGroup } from '@dodoex/components';
-import HasBalanceTokenList from './HasBalanceTokenList';
-import { useHasBalanceTokenList } from '@/hooks/useHasBalanceTokenList';
+import copy from 'copy-to-clipboard';
+import Image from 'next/image';
+import React from 'react';
+import { DialogTitle } from '../Dialog';
+import LoadingSkeleton from '../Skeleton/LoadingSkeleton';
+import Tooltip from '../Tooltip';
 import ActivityList from './ActivityList';
-import { SINGLE_CHAIN_ID } from '@/constants/config';
-import { useTransactionList } from '@/hooks/useTransactionList';
 
 enum ListTab {
   tokens = 'tokens',
@@ -45,14 +47,14 @@ export default function AccountPage({
   const chainId = SINGLE_CHAIN_ID;
   const connectedWallet = useWalletStore((state) => state.connected?.wallet);
 
-  const [listTab, setListTab] = React.useState(ListTab.tokens);
+  const [listTab, setListTab] = React.useState(ListTab.activity);
 
   const fetchTransactionQuery = useTransactionList({
     account,
     chainId,
   });
   const tabs = [
-    { key: ListTab.tokens, value: <Trans>Token</Trans> },
+    // { key: ListTab.tokens, value: <Trans>Token</Trans> },
     {
       key: ListTab.activity,
       value: (
@@ -68,13 +70,13 @@ export default function AccountPage({
     },
   ];
 
-  const balanceListData = useHasBalanceTokenList({
-    account,
-    chainId,
-    visible: listTab === ListTab.tokens,
-  });
-  const allFiatPriceBalance = balanceListData.allFiatPriceBalance;
-  const allFiatPriceBalanceLoading = balanceListData.allFiatPriceBalanceLoading;
+  // const balanceListData = useHasBalanceTokenList({
+  //   account,
+  //   chainId,
+  //   visible: listTab === ListTab.tokens,
+  // });
+  // const allFiatPriceBalance = balanceListData.allFiatPriceBalance;
+  // const allFiatPriceBalanceLoading = balanceListData.allFiatPriceBalanceLoading;
   const scrollRef = React.useRef<HTMLDivElement>(null);
 
   if (!account || !connectedWallet) return null;
@@ -110,7 +112,7 @@ export default function AccountPage({
           <a
             rel="noopener noreferrer"
             target="_blank"
-            href=""
+            href={getEtherscanPage(chainId, account, 'address')}
             className="flex leading-none text-secondary hover:text-primary"
           >
             <ArrowTopRightBorder className="w-[18px] h-[18px]" />
@@ -126,12 +128,12 @@ export default function AccountPage({
         </div>
       </DialogTitle>
       <div className="flex flex-col px-5 pb-5 overflow-y-auto" ref={scrollRef}>
-        <AccountCardInfo
+        {/* <AccountCardInfo
           setShowSendTokenPage={setShowSendTokenPage}
           setShowReceiveTokenPage={setShowReceiveTokenPage}
           allFiatPriceBalance={allFiatPriceBalance}
           allFiatPriceBalanceLoading={allFiatPriceBalanceLoading}
-        />
+        /> */}
         <Tabs
           value={listTab}
           onChange={(_, v) => setListTab(v as ListTab)}
@@ -140,14 +142,14 @@ export default function AccountPage({
           onPointerLeaveCapture={() => {}}
         >
           <TabsGroup tabs={tabs} />
-          <TabPanel
+          {/* <TabPanel
             value={ListTab.tokens}
             placeholder=""
             onPointerEnterCapture={() => {}}
             onPointerLeaveCapture={() => {}}
           >
             <HasBalanceTokenList balanceListData={balanceListData} />
-          </TabPanel>
+          </TabPanel> */}
           <TabPanel
             value={ListTab.activity}
             className="pt-2"
@@ -155,10 +157,7 @@ export default function AccountPage({
             onPointerEnterCapture={() => {}}
             onPointerLeaveCapture={() => {}}
           >
-            <ActivityList
-              fetchTransactionQuery={fetchTransactionQuery}
-              getScrollParent={() => scrollRef.current}
-            />
+            <ActivityList fetchTransactionQuery={fetchTransactionQuery} />
           </TabPanel>
         </Tabs>
       </div>

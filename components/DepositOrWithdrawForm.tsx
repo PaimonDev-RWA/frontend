@@ -385,6 +385,7 @@ export const DepositOrWithdrawForm = ({
       try {
         const result = await execute({
           brief: 'common.approve.brief',
+          subtitle: 'Approval',
           spec: {
             opcode: OpCode.Approval,
             token: subscriptionConfig.USDCMock,
@@ -496,6 +497,7 @@ export const DepositOrWithdrawForm = ({
       );
       const result = await execute({
         brief: 'subscribe',
+        subtitle: 'RequestSubscribe',
         spec: {
           opcode: OpCode.TX,
           data,
@@ -537,6 +539,7 @@ export const DepositOrWithdrawForm = ({
       );
       const result = await execute({
         brief: 'redeem',
+        subtitle: 'RedemptionRequested',
         spec: {
           opcode: OpCode.TX,
           data,

@@ -1,9 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { POST_TX_ACTIVITY_URL } from '@/constants/url';
 import { useWalletStore } from '@dodoex/wallet-web3';
-import { SubmitTxTracking } from './types';
 import { useSubmitTxStore } from './state';
-import { useMessageClientStore } from '@/hooks/messageClient/useMessageClientStore';
-import { MESSAGE_SOURCE } from '@/constants/config';
+import { SubmitTxTracking } from './types';
 
 export async function submitUserTxTracking(
   options: Omit<SubmitTxTracking, 'failedTime'>,
@@ -13,7 +12,6 @@ export async function submitUserTxTracking(
     isNotInsert?: boolean;
   } = {},
 ) {
-  const messageClient = useMessageClientStore.getState().getClient();
   if (!options) {
     throw new Error('submitUserTxTracking options is not valid.');
   }
@@ -32,63 +30,41 @@ export async function submitUserTxTracking(
       newOptions.extra.transactionHash =
         options.extra.transactionReceipt.transactionHash;
     }
-    messageClient?.submitUserTxTracking(
-      {
-        ...newOptions,
-        key: newOptions.key ?? '',
-        to: newOptions.to ?? '',
-        nonce: newOptions.nonce as number,
-        timestamp: Number(String(new Date().getTime()).substring(0, 10)),
-        extra: {
-          ...newOptions.extra,
-          source: MESSAGE_SOURCE,
-        },
-      },
-      {
-        error: (error: Error | CloseEvent) => {
-          useSubmitTxStore.getState().addSubmitTxFailed(newOptions);
-          const api = `messageClient.submitUserTxTracking error`;
-          let errorStr = '';
-          try {
-            errorStr = JSON.stringify(error, [
-              'message',
-              'arguments',
-              'type',
-              'name',
-              'code',
-              'reason',
-            ]);
-            // eslint-disable-next-line @typescript-eslint/no-unused-vars
-          } catch (e) {
-            // empty
-          }
-          const params = {
-            tx: newOptions.hash,
-            brief: newOptions.key,
-            isSafe,
-            errorStr,
-          };
-          if (error instanceof Event) {
-            console.error(
-              `[CloseEvent]: type: ${error.type}, code: ${error.code}, reason: ${error.reason}, wasClean: ${error.wasClean}`,
-            );
-          }
-          console.error('api:', api, 'params:', params, 'error:', error);
+
+    const myHeaders = new Headers();
+    myHeaders.append('Content-Type', 'application/json');
+
+    fetch(POST_TX_ACTIVITY_URL, {
+      method: 'POST',
+      headers: myHeaders,
+      body: JSON.stringify({
+        chainId: options.chainId,
+        txType: options.txType,
+        user: options.from,
+        hash: options.hash,
+        extras: JSON.stringify(options.extras),
+      }),
+    })
+      .then((response) => response.json())
+      .then((result) => {
+        if (result.code === 0) {
+          useSubmitTxStore.getState().deleteSubmitTx(newOptions);
+          resolve(true);
+        } else {
+          console.error(
+            'submitUserTxTracking error:',
+            'params:',
+            newOptions,
+            'error:',
+            result,
+          );
           resolve(false);
-        },
-        next: () => {
-          // empty
-        },
-        complete: () => {
-          // empty
-        },
-        completeStatus: async (res: any) => {
-          if (res?.data?.result) {
-            useSubmitTxStore.getState().deleteSubmitTx(newOptions);
-            resolve(true);
-          }
-        },
-      },
-    );
+        }
+      })
+      .catch((error) => {
+        useSubmitTxStore.getState().addSubmitTxFailed(newOptions);
+        console.error('submitUserTxTracking error:', error);
+        resolve(false);
+      });
   });
 }

@@ -141,7 +141,7 @@ export const UserTotalPortfolioValueChart = ({
     }));
 
     // Log the merged data structure for debugging
-    console.log('Merged chart data:', mergedData);
+    // console.log('Merged chart data:', mergedData);
 
     return mergedData;
   }, [BCRED_data, SpaceX_data]);
