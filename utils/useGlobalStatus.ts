@@ -1,8 +1,14 @@
+"use client"
+
+import { ChainConfig, ChainConfigs, SINGLE_CHAIN_ID } from '@/constants/config';
+import { ChainId } from '@dodoex/api';
+import { useMemo } from 'react';
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 
 interface GlobalStatusState {
   openConnectWallet: boolean;
+  chainId: ChainId;
   announcementReadTime: {
     [lastPublishTime: string]: string;
   };
@@ -17,6 +23,7 @@ export const useGlobalStatus = create<GlobalStatusState>()(
   persist(
     (set) => ({
       openConnectWallet: false,
+      chainId: SINGLE_CHAIN_ID,
       announcementReadTime: {},
 
       addAnnouncementReadTime: ({ lang, lastPublishTime }) => {
@@ -39,3 +46,12 @@ export const useGlobalStatus = create<GlobalStatusState>()(
     },
   ),
 );
+
+export const useChainConfig = () => {
+  const chainId = useGlobalStatus((state) => state.chainId);
+  const config = useMemo(() => {
+    return ChainConfigs[chainId]
+  }, [chainId])
+
+  return config ?? ChainConfig
+}

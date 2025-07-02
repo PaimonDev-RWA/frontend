@@ -5,10 +5,12 @@ import { Trans } from '@lingui/macro';
 import { walletWeb3 } from '@/utils/web3';
 import clsx from 'clsx';
 import Image from 'next/image';
-import { SAFE_URL, SINGLE_CHAIN_ID } from '@/constants/config';
+import { SAFE_URL } from '@/constants/config';
+import { useGlobalStatus } from '@/utils/useGlobalStatus';
 
 export default function AccountPage({ onClose }: { onClose: () => void }) {
   const { eip6963WalletList, walletType, connectingType } = useWalletStore();
+  const chainId = useGlobalStatus((state) => state.chainId);
   const walletListOrigin =
     walletWeb3?.getWalletList(undefined, {
       eip6963WalletList,
@@ -18,7 +20,7 @@ export default function AccountPage({ onClose }: { onClose: () => void }) {
       return {
         ...wallet,
         link: SAFE_URL,
-        supportChains: [...(wallet.supportChains ?? []), SINGLE_CHAIN_ID],
+        supportChains: [...(wallet.supportChains ?? []), chainId],
       };
     }
     return wallet;

@@ -1,7 +1,6 @@
 'use client';
 
 import WalletIcon from '@/assets/icons/wallet.svg';
-import { SINGLE_CHAIN_ID } from '@/constants/config';
 import { useTransactionList } from '@/hooks/useTransactionList';
 import { useKYC } from '@/providers/KYCProvider';
 import { truncatePoolAddress } from '@/utils/address';
@@ -17,7 +16,7 @@ import WalletDialog from './WalletDialog';
 
 function WalletPendingBtn(props: React.PropsWithChildren) {
   const { account } = useWalletStore();
-  const chainId = SINGLE_CHAIN_ID;
+  const chainId = useGlobalStatus((state) => state.chainId);
   const fetchTransactionQuery = useTransactionList({
     account,
     chainId,

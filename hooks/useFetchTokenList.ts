@@ -1,15 +1,17 @@
 import { graphQLRequests } from '@/constants/api';
-import { ERC20_DOMAIN, SINGLE_CHAIN_ID } from '@/constants/config';
+import { ERC20_DOMAIN } from '@/constants/config';
+import { useGlobalStatus } from '@/utils/useGlobalStatus';
 import { TokenApi } from '@dodoex/api';
 import { TokenInfo } from '@dodoex/widgets';
 import { useQuery } from '@tanstack/react-query';
 import React from 'react';
 
 export function useFetchTokenList() {
+  const chainId = useGlobalStatus((state) => state.chainId);
   const erc20Query = useQuery({
     ...graphQLRequests.getQuery(TokenApi.graphql.fetchErc20SwapCrossList, {
       where: {
-        chainId: SINGLE_CHAIN_ID,
+        chainId,
         page: 1,
         pageSize: 1000,
       },

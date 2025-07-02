@@ -9,7 +9,7 @@ import { OperationRowContainer } from '@/components/operation-cards/OperationRow
 import { RedeemModal } from '@/components/operation-cards/RedeemModal';
 import { UserTotalPortfolioValueChart } from '@/components/UserTotalPortfolioValueChart';
 import {
-  ChainConfig,
+  ChainConfigs,
   PRODUCT_LOGO_LIST,
   ProductName,
 } from '@/constants/config';
@@ -256,7 +256,7 @@ export default function Holding() {
               const row2Disabled = item.claimableTime <= 0 || row2NotStarted;
 
               const config = item.rwaManager
-                ? ChainConfig.RWAManagerConfig[item.rwaManager]
+                ? ChainConfigs[item.chainId].RWAManagerConfig[item.rwaManager]
                 : null;
 
               const balanceBN = new BigNumber(item.blance);

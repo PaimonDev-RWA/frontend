@@ -3,7 +3,6 @@
 import { graphQLRequests, TOKEN_LOGO_URL } from '@/constants/api';
 import {
   LOGO_URL,
-  SINGLE_CHAIN_ID,
   TITLE,
   WIDGET_CURRENT_CONFIG,
 } from '@/constants/config';
@@ -129,6 +128,7 @@ export default function Widget({
   ...props
 }: React.PropsWithChildren<WidgetProps>) {
   const { provider } = useWalletStore();
+  const chainId = useGlobalStatus((state) => state.chainId);
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const walletProvider = (provider as any)?.provider ?? provider;
@@ -149,8 +149,8 @@ export default function Widget({
         // eslint-disable-next-line @typescript-eslint/ban-ts-comment
         // @ts-ignore
         graphQLRequests={graphQLRequests}
-        defaultChainId={SINGLE_CHAIN_ID}
-        onlyChainId={SINGLE_CHAIN_ID}
+        defaultChainId={chainId}
+        onlyChainId={chainId}
         noDocumentLink
         noSubmissionDialog
         onConnectWalletClick={() => {

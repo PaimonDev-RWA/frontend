@@ -1,8 +1,6 @@
 import {
-  ChainConfig,
   ProductName,
   ProductTermsOfUseUrl,
-  SINGLE_CHAIN_ID,
 } from '@/constants/config';
 import { usePenaltyRatio } from '@/hooks/usePenaltyRatio';
 import { useProductNameByPathname } from '@/hooks/useProductNameByPathname';
@@ -12,7 +10,7 @@ import { OpCode } from '@/submission/spec';
 import { useSubmissionExecute } from '@/submission/useSubmissionExecute';
 import { formatDate } from '@/utils/time';
 import { StatisticsI } from '@/utils/types';
-import { useGlobalStatus } from '@/utils/useGlobalStatus';
+import { useChainConfig, useGlobalStatus } from '@/utils/useGlobalStatus';
 import {
   encodeRWAManagerRedeem,
   encodeRWAManagerSubscribe,
@@ -64,8 +62,8 @@ function Step({
 }
 
 export interface DepositFormProps {
-  subscription: StatisticsI['data']['subscription'][number] | undefined;
-  redemption: StatisticsI['data']['redemption'][number] | undefined;
+  subscription: StatisticsI['data']['subscription'] | undefined;
+  redemption: StatisticsI['data']['redemption'] | undefined;
   infoVisible: boolean;
   onlyDepositInfo?: boolean;
   disableWithdraw?: boolean;
@@ -89,9 +87,10 @@ export const DepositOrWithdrawForm = ({
   const { contractRequests } = useContractRequest();
   const router = useRouter();
   const productName = useProductNameByPathname();
-
+  const chainId = useGlobalStatus((state) => state.chainId);
+  const chainConfig = useChainConfig()
   const currentChain = useMemo(
-    () => chains?.find((chain) => Number(chain.chainId) === SINGLE_CHAIN_ID),
+    () => chains?.find((chain) => Number(chain.chainId) === chainId),
     [chains],
   );
 
@@ -108,33 +107,27 @@ export const DepositOrWithdrawForm = ({
   const kyc = useKYC();
 
   const subscriptionConfig = useMemo(() => {
-    if (!currentChain?.managerAddress) return null;
-    const config = ChainConfig.RWAManagerConfig[currentChain.managerAddress];
-    if (!config) {
-      return null;
-    }
+    const matched = subscription?.find(s => s.chainId === Number(currentChain?.chainId))
+    if (!currentChain?.managerAddress || !matched) return null;
+    const config = chainConfig.RWAManagerConfig[currentChain.managerAddress];
+    if (!config) return null;
+
     return {
       ...config,
-      ...subscription,
+      ...matched,
     };
-  }, [subscription, currentChain]);
+  }, [subscription, currentChain, chainConfig]);
 
   const redemptionConfig = useMemo(() => {
-    if (!currentChain?.managerAddress) return null;
-    const config = ChainConfig.RWAManagerConfig[currentChain.managerAddress];
-    if (!config) {
-      return null;
-    }
+    const matched = redemption?.find(s => s.chainId === Number(currentChain?.chainId))
+    if (!currentChain?.managerAddress || !matched) return null;
+    const config = chainConfig.RWAManagerConfig[currentChain.managerAddress];
+    if (!config) return null;
     return {
       ...config,
-      ...redemption,
+      ...matched,
     };
-  }, [redemption, currentChain]);
-
-  const penaltyRatio = usePenaltyRatio({
-    chainId: subscription?.chainId,
-    manager: subscription?.manager,
-  });
+  }, [redemption, currentChain, chainConfig]);
 
   const USDCQuery = useQuery({
     queryKey: [
@@ -430,7 +423,7 @@ export const DepositOrWithdrawForm = ({
   }, [userDepositQuery.data, usdcAmount, subscriptionConfig]);
 
   const [isDepositLowerThanMinDepositAmount, minDepositAmount] = useMemo(() => {
-    const { minDepositAmount } = ChainConfig;
+    const { minDepositAmount } = chainConfig;
     if (!subscriptionConfig) {
       return [false, minDepositAmount];
     }
@@ -439,7 +432,7 @@ export const DepositOrWithdrawForm = ({
       BigNumber.ROUND_DOWN,
     );
     return [usdcAmountBN.lt(minDepositAmount), minDepositAmount];
-  }, [usdcAmount, subscriptionConfig]);
+  }, [usdcAmount, subscriptionConfig, chainConfig]);
 
   const [isWithdrawExceeded, maxWithdrawAmount] = useMemo(() => {
     if (!userRedeemQuery.data || !redemptionConfig) {
@@ -859,29 +852,29 @@ export const DepositOrWithdrawForm = ({
                 </div>
                 <div className="flex items-center gap-1">
                   <Image
-                    src={ChainConfig.logo}
-                    alt={ChainConfig.name}
+                    src={chainConfig.logo}
+                    alt={chainConfig.name}
                     width={24}
                     height={24}
                   />
                   <div className="text-base font-semibold leading-[17px]">
-                    {ChainConfig.name}
+                    {chainConfig.name}
                   </div>
-                  {/* <button className="btn px-0">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                >
-                  <path
-                    d="M12 12.6L16.6 8L18 9.4L12 15.4L6 9.4L7.4 8L12 12.6Z"
-                    fill="black"
-                    fillOpacity="0.5"
-                  />
-                </svg>
-              </button> */}
+                  <button className="btn px-0">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                    >
+                      <path
+                        d="M12 12.6L16.6 8L18 9.4L12 15.4L6 9.4L7.4 8L12 12.6Z"
+                        fill="black"
+                        fillOpacity="0.5"
+                      />
+                    </svg>
+                  </button>
                 </div>
               </div>
               <div>

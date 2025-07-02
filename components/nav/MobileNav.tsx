@@ -4,18 +4,19 @@ import { getMenuList } from '@/constants/menuList';
 import clsx from 'clsx';
 import ProgressLink from '../ProgressLink';
 import { Fragment, useCallback, useState } from 'react';
-import { ChainConfig } from '@/constants/config';
 import Image from 'next/image';
 import ConnectWalletBtn from '../walletConnect/ConnectWalletBtn';
 import { useKYC } from '@/providers/KYCProvider';
 import { usePathname, useRouter } from 'next/navigation';
 import { Loading } from '@dodoex/icons';
 import { MenuItem } from './type';
+import { useChainConfig } from '@/utils/useGlobalStatus';
 
 export default function MobileNav() {
   const menuList = getMenuList();
   const [isActive, setIsActive] = useState(false);
   const onClickMenu = useCallback(() => setIsActive(!isActive), [isActive]);
+  const chainConfig = useChainConfig()
   const kyc = useKYC();
   const router = useRouter();
   const pathname = usePathname();
@@ -48,8 +49,8 @@ export default function MobileNav() {
             disabled
           >
             <Image
-              src={ChainConfig.logo}
-              alt={ChainConfig.name}
+              src={chainConfig.logo}
+              alt={chainConfig.name}
               width={26}
               height={26}
             />

@@ -1,6 +1,5 @@
 import SingleChainBCLogo from '@/assets/logo/single-chain-bc.svg';
 import SingleChainLogo from '@/assets/logo/single-chain.svg';
-import { SINGLE_CHAIN_ID } from '@/constants/config';
 import { useTransactionList } from '@/hooks/useTransactionList';
 import { truncatePoolAddress } from '@/utils/address';
 import { TabPanel, Tabs, TabsGroup } from '@dodoex/components';
@@ -26,6 +25,7 @@ import { DialogTitle } from '../Dialog';
 import LoadingSkeleton from '../Skeleton/LoadingSkeleton';
 import Tooltip from '../Tooltip';
 import ActivityList from './ActivityList';
+import { useGlobalStatus } from '@/utils/useGlobalStatus';
 
 enum ListTab {
   tokens = 'tokens',
@@ -44,7 +44,7 @@ export default function AccountPage({
   setShowReceiveTokenPage,
 }: Props) {
   const account = useWalletStore((state) => state.account);
-  const chainId = SINGLE_CHAIN_ID;
+  const chainId = useGlobalStatus((state) => state.chainId);
   const connectedWallet = useWalletStore((state) => state.connected?.wallet);
 
   const [listTab, setListTab] = React.useState(ListTab.activity);

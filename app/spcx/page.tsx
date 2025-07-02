@@ -738,8 +738,8 @@ export default function Page() {
         </div>
         <div className="hidden md:flex flex-col">
           <DepositOrWithdrawForm
-            subscription={subscription?.[0]}
-            redemption={redemption?.[0]}
+            subscription={subscription}
+            redemption={redemption}
             infoVisible={false}
             onlyDepositInfo
             disableWithdraw
@@ -785,8 +785,8 @@ export default function Page() {
         onClose={() => setDepositDialogOpen(false)}
       >
         <DepositOrWithdrawForm
-          subscription={subscription?.[0]}
-          redemption={redemption?.[0]}
+          subscription={subscription}
+          redemption={redemption}
           infoVisible={true}
           onClose={() => setDepositDialogOpen(false)}
           onlyDepositInfo

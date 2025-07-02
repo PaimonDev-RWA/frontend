@@ -4,11 +4,8 @@ import MediumLogo from '@/assets/medium.svg';
 import TelegramLogo from '@/assets/telegram.svg';
 import XLogo from '@/assets/x.svg';
 import TopNav from '@/components/nav/TopNav';
-import ConnectWalletBtn from '@/components/walletConnect/ConnectWalletBtn';
 import {
-  ChainConfig,
   DESCRIPTION,
-  SINGLE_CHAIN_NAME,
   TITLE,
 } from '@/constants/config';
 import ClientProvider from '@/providers/ClientProvider';
@@ -17,12 +14,12 @@ import { archivoFont } from '@/utils/fonts';
 import { setI18n } from '@lingui/react/server';
 import clsx from 'clsx';
 import type { Metadata, Viewport } from 'next';
-import Image from 'next/image';
 import { Suspense } from 'react';
 import { getI18nInstance } from '../providers/i18n/appRouterI18n';
 import './globals.css';
 import MobileNav from '@/components/nav/MobileNav';
 import { DisclaimerModal } from '@/components/DisclaimerModal';
+import WalletBtnWithNetwork from '@/components/walletConnect/WalletBtnWithNetwork';
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -62,21 +59,7 @@ export default async function RootLayout({
                 <TopNav />
                 <MobileNav />
                 <DisclaimerModal />
-                <div className="md:flex items-center gap-2 hidden">
-                  <button
-                    className="btn gap-2 bg-paperDarkContrast text-sm h-10 pr-4"
-                    disabled
-                  >
-                    <Image
-                      src={ChainConfig.logo}
-                      alt={ChainConfig.name}
-                      width={26}
-                      height={26}
-                    />
-                    <div className="inline-block">{SINGLE_CHAIN_NAME}</div>
-                  </button>
-                  <ConnectWalletBtn />
-                </div>
+                <WalletBtnWithNetwork />
               </header>
               <main className="pt-[60px] md:pt-[88px] flex flex-col">
                 {children}

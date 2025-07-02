@@ -5,9 +5,10 @@ import { GraphQLRequests, TokenApi } from '@dodoex/api';
 import { GRAPHQL_URL } from './url';
 // import fetch from 'cross-fetch';
 import { HttpsProxyAgent } from 'https-proxy-agent';
-import { ERC20_DOMAIN, SINGLE_CHAIN_ID } from './config';
+import { ERC20_DOMAIN } from './config';
 import axios from 'axios';
 import { TokenInfo } from '@dodoex/widgets';
+import { useGlobalStatus } from '@/utils/useGlobalStatus';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const fetchResult = async (input: any, init: any) => {
@@ -42,7 +43,7 @@ export type TokenListInitialData = ReturnType<
 >;
 
 export async function fetchTokenList() {
-  const chainId = SINGLE_CHAIN_ID;
+  const chainId = useGlobalStatus((state) => state.chainId);
   const token = await getServerAuth();
   const res = await axios.post(
     `${GRAPHQL_URL}?opname=FetchErc20SwapCrossChainList`,
