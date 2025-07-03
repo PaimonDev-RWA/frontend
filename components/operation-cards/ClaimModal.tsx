@@ -1,5 +1,5 @@
 import Dialog from '@/components/Dialog';
-import { ProductName, ProductTermsOfUseUrl } from '@/constants/config';
+import { addChainParametersMap, ChainConfigs, ProductName, ProductTermsOfUseUrl } from '@/constants/config';
 import { useContractRequest } from '@/providers/ContractRequestProvider';
 import { OpCode } from '@/submission/spec';
 import { useSubmissionExecute } from '@/submission/useSubmissionExecute';
@@ -9,12 +9,13 @@ import {
   encodeRWAManagerClaimRWAToken,
   encodeRWAManagerClaimUSDC,
 } from '@dodoex/dodo-contract-request';
+import { useWalletStore } from '@dodoex/wallet-web3';
 import { formatTokenAmountNumber } from '@dodoex/widgets';
 import { Interface } from '@ethersproject/abi';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import BigNumber from 'bignumber.js';
 import Image from 'next/image';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 
 export interface ClaimModalProps {
   account: string | undefined;
@@ -74,6 +75,8 @@ export const ClaimModal = ({
 
   const { contractRequests } = useContractRequest();
   const execute = useSubmissionExecute();
+  const currentConnectedChainId = useWalletStore((state) => state.chainId)
+  const connectedWallet = useWalletStore((state) => state.connected?.wallet)
 
   const [claimDialogOpen, setClaimDialogOpen] = useState(false);
 
@@ -255,6 +258,37 @@ export const ClaimModal = ({
     : usdcAmountQuery.error != null ||
       !usdcAmountQuery.data ||
       usdcAmountQuery.data?.lte(0);
+  
+      
+  const claimBtn = useMemo(() => {
+    const { chainId } = userRequest;
+    if (chainId !== currentConnectedChainId && connectedWallet) {
+      return {
+        disabled: false,
+        text: `Switch to ${ChainConfigs[chainId].name}`,
+        onClick: () => {
+          if (!connectedWallet.switchChain) return;
+          const params = addChainParametersMap[chainId];
+          connectedWallet.switchChain({ addChainDirectly: true, addChainParameters: params }).then(({ result }) => {
+            if (result) useWalletStore.setState({ chainId })
+          })
+        }
+      }
+    }
+    return {
+      disabled: claimMutation.isPending || claimBalanceDisabled,
+      text: claimMutation.isPending ? 'Claiming...' : 'Claim',
+      onClick: () => claimMutation.mutate()
+    }
+    
+  }, [
+    userRequest,
+    currentConnectedChainId,
+    connectedWallet,
+    claimMutation,
+    claimBalanceDisabled,
+  ]);
+
   return (
     <>
       <button
@@ -344,12 +378,10 @@ export const ClaimModal = ({
 
           <button
             className="w-full btn primary h-[52px] text-lg font-medium leading-[20px] flex-col"
-            onClick={() => {
-              claimMutation.mutate();
-            }}
-            disabled={claimMutation.isPending || claimBalanceDisabled}
+            onClick={claimBtn.onClick}
+            disabled={claimBtn.disabled}
           >
-            {claimMutation.isPending ? 'Claiming...' : 'Claim'}
+            {claimBtn.text}
             <div className="text-red-500 text-sm">
               {isDeposit
                 ? rwaAmountQuery.error?.message
