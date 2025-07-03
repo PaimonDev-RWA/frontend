@@ -13,6 +13,8 @@ import { TradeRedirectModal } from '@/components/TradeRedirectModal';
 import { ProductName } from '@/constants/config';
 import { STATISTICS_URL } from '@/constants/url';
 import { StatisticsI } from '@/utils/types';
+import { useGlobalStatus } from '@/utils/useGlobalStatus';
+import { ChainId } from '@dodoex/api';
 import { useQuery } from '@tanstack/react-query';
 import clsx from 'clsx';
 import Image from 'next/image';
@@ -45,6 +47,7 @@ export default function Page() {
   const [depositDialogOpen, setDepositDialogOpen] = useState(false);
   const [isFoldMilstones, setIsFoldMilstones] = useState(true);
   const [isOpenTradeModal, setIsOpenTradeModal] = useState(false);
+  const chainId = useGlobalStatus((state) => state.chainId);
   const { data } = useQuery<StatisticsI>({
     queryKey: ['statistics', ProductName.SpaceX],
     queryFn: async () => {
@@ -87,6 +90,7 @@ export default function Page() {
   }, [chains]);
 
   const redirectTradeButton = useMemo(() => {
+    if (chainId !== ChainId.BSC) return null;
     return (
       <>
         <button
@@ -176,7 +180,7 @@ export default function Page() {
         />
       </>
     );
-  }, [isOpenTradeModal]);
+  }, [isOpenTradeModal, chainId]);
 
   return (
     <>

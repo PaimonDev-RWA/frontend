@@ -224,7 +224,7 @@ export default function Holding() {
                 productList.find((product) => product.id === item.productId)
                   ?.fullName ?? item.productName;
               const depositUrl =
-                productName === ProductName.SpaceX ? '/spcx' : '/';
+                productName === ProductName.SpaceX ? `/spcx/${ChainConfigs[item.chainId].shortName}` : '/';
               const productFullname = (
                 <div className="text-lg leading-[20px]">{productName}</div>
               );

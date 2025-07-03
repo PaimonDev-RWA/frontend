@@ -12,9 +12,11 @@ import { Interface } from '@ethersproject/abi';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import BigNumber from 'bignumber.js';
 import Image from 'next/image';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { NumberInput } from '../NumberInput';
 import { Countdown } from './Countdown';
+import { useWalletStore } from '@dodoex/wallet-web3';
+import { addChainParametersMap, ChainConfigs } from '@/constants/config';
 
 export interface RedeemModalProps {
   account: string | undefined;
@@ -38,9 +40,9 @@ export const RedeemModal = ({
 
   const { contractRequests } = useContractRequest();
   const execute = useSubmissionExecute();
-
+  const currentConnectedChainId = useWalletStore((state) => state.chainId)
+  const connectedWallet = useWalletStore((state) => state.connected?.wallet)
   const [redeemDialogOpen, setRedeemDialogOpen] = useState(false);
-
   const usdcAmountQuery = useQuery({
     queryKey: [
       'contract-request',
@@ -137,6 +139,40 @@ export const RedeemModal = ({
       return result;
     },
   });
+
+  const redeemBtn = useMemo(() => {
+    const { chainId } = userRequest;
+    if (chainId !== currentConnectedChainId && connectedWallet) {
+      return {
+        disabled: false,
+        text: `Switch to ${ChainConfigs[chainId].name}`,
+        onClick: () => {
+          if (!connectedWallet.switchChain) return;
+          const params = addChainParametersMap[chainId];
+          connectedWallet.switchChain({ addChainDirectly: true, addChainParameters: params }).then(({ result }) => {
+            if (result) useWalletStore.setState({ chainId })
+          })
+        }
+      }
+    }
+    return {
+      disabled: redeemMutation.isPending ||
+              (isDeposit
+                ? !usdcAmountQuery.data || usdcAmountQuery.data?.lte(0)
+                : !rwaAmountQuery.data || rwaAmountQuery.data?.lte(0)),
+      text: redeemMutation.isPending ? 'Redeeming...' : 'Redeem',
+      onClick: () => redeemMutation.mutate()
+    }
+    
+  }, [
+    userRequest,
+    currentConnectedChainId,
+    connectedWallet,
+    redeemMutation,
+    isDeposit,
+    usdcAmountQuery,
+    rwaAmountQuery
+  ]);
 
   return (
     <>
@@ -268,17 +304,10 @@ export const RedeemModal = ({
 
           <button
             className="w-full btn primary h-[52px] text-lg font-medium leading-[20px]"
-            onClick={() => {
-              redeemMutation.mutate();
-            }}
-            disabled={
-              redeemMutation.isPending ||
-              (isDeposit
-                ? !usdcAmountQuery.data || usdcAmountQuery.data?.lte(0)
-                : !rwaAmountQuery.data || rwaAmountQuery.data?.lte(0))
-            }
+            onClick={redeemBtn.onClick}
+            disabled={redeemBtn.disabled}
           >
-            {redeemMutation.isPending ? 'Redeeming...' : 'Redeem'}
+            {redeemBtn.text}
           </button>
         </div>
       </Dialog>

@@ -71,7 +71,7 @@ export default function TopNav({ onClose }: { onClose?: () => void }) {
               const active =
                 pathname === menu.url ||
                 (pathname === '/aircraft' && menu.url === '/') ||
-                (pathname === '/spcx' && menu.url === '/');
+                (pathname.includes('/spcx') && menu.url === '/');
               const MenuElement = menu.isFolder ? 'div' : ProgressLink;
               return (
                 <li

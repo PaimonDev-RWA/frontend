@@ -122,7 +122,7 @@ export default async function RootLayout({
                           Paimon High Yield Token (HYD)
                         </a>
                         <a
-                          href="/spcx"
+                          href="/spcx/bsc"
                           className="text-base font-normal text-primary hover:text-secondary"
                         >
                           Paimon SpaceX SPV Token (SPCX)

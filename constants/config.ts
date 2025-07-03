@@ -284,7 +284,7 @@ export const SINGLE_CHAIN_ID: ChainId.MAINNET | ChainId.SEPOLIA | ChainId.BSC =
 
 export const ChainConfigs: {[key: number]: ChainConfigI} = {
   [ChainId.SEPOLIA]: SepoliaChainConfig,
-  [ChainId.MAINNET]: ETHChainConfig,
+  // [ChainId.MAINNET]: ETHChainConfig,
   [ChainId.BSC]: BSCChainConfig,
   [ChainId.HASHKEY]: HashkeyConfig
 };
@@ -306,5 +306,33 @@ export const PRODUCT_LOGO_LIST: Record<
   },
   SpaceX: {
     ICON: Spacx,
+  },
+};
+
+export const addChainParametersMap: any = {
+  [ChainId.SEPOLIA]: {
+    chainId: '0xaa36a7',
+  },
+  [ChainId.HASHKEY]: {
+    chainId: '0xb1',
+    chainName: 'HashKey Chain',
+    rpcUrls: ['https://mainnet.hsk.xyz'],
+    nativeCurrency: {
+      name: 'HSK',
+      symbol: 'HSK',
+      decimals: 18,
+    },
+    blockExplorerUrls: ['https://hashkey.blockscout.com'],
+  },
+  [ChainId.BSC]: {
+    chainId: '0x38',
+    chainName: 'BNBChain',
+    rpcUrls: ['https://bsc-dataseed1.binance.org'],
+    nativeCurrency: {
+      name: 'BNBChain',
+      symbol: 'BNB',
+      decimals: 18,
+    },
+    blockExplorerUrls: ['https://bscscan.com'],
   },
 };

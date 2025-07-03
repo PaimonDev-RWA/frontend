@@ -1,8 +1,9 @@
 import {
+  addChainParametersMap,
+  ChainConfigs,
   ProductName,
   ProductTermsOfUseUrl,
 } from '@/constants/config';
-import { usePenaltyRatio } from '@/hooks/usePenaltyRatio';
 import { useProductNameByPathname } from '@/hooks/useProductNameByPathname';
 import { useContractRequest } from '@/providers/ContractRequestProvider';
 import { useKYC } from '@/providers/KYCProvider';
@@ -27,6 +28,7 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
 import { NumberInput } from './NumberInput';
+import SwitchNetwork from './walletConnect/SwitchNetwork';
 
 function Step({
   index,
@@ -88,7 +90,10 @@ export const DepositOrWithdrawForm = ({
   const router = useRouter();
   const productName = useProductNameByPathname();
   const chainId = useGlobalStatus((state) => state.chainId);
-  const chainConfig = useChainConfig()
+  const currentConnectedChainId = useWalletStore((state) => state.chainId)
+  const connectedWallet = useWalletStore((state) => state.connected?.wallet)
+  const chainConfig = useChainConfig();
+  const [showSwitchChain, setShowSwitchChain] = useState(false);
   const currentChain = useMemo(
     () => chains?.find((chain) => Number(chain.chainId) === chainId),
     [chains],
@@ -111,7 +116,6 @@ export const DepositOrWithdrawForm = ({
     if (!currentChain?.managerAddress || !matched) return null;
     const config = chainConfig.RWAManagerConfig[currentChain.managerAddress];
     if (!config) return null;
-
     return {
       ...config,
       ...matched,
@@ -558,6 +562,21 @@ export const DepositOrWithdrawForm = ({
         onClick: () => useGlobalStatus.setState({ openConnectWallet: true }),
       };
     }
+    if (chainId !== currentConnectedChainId && connectedWallet) {
+      return {
+        disabled: false,
+        text: `Switch to ${ChainConfigs[chainId].name}`,
+        onClick: () => {
+          if (!connectedWallet.switchChain) return;
+          const params = addChainParametersMap[chainId];
+          connectedWallet.switchChain({ addChainDirectly: true, addChainParameters: params }).then(({ result }) => {
+            if (result) {
+              useWalletStore.setState({ chainId })
+            }
+          })
+        }
+      }
+    }
     if (kyc.type === 'loading') {
       return {
         disabled: true,
@@ -662,6 +681,9 @@ export const DepositOrWithdrawForm = ({
     USDCAllowance,
     subscribeMutation,
     termsAccepted,
+    chainId,
+    currentConnectedChainId,
+    connectedWallet,
   ]);
 
   const withdrawBtn = useMemo(() => {
@@ -671,6 +693,19 @@ export const DepositOrWithdrawForm = ({
         text: 'Connect a wallet',
         onClick: () => useGlobalStatus.setState({ openConnectWallet: true }),
       };
+    }
+     if (chainId !== currentConnectedChainId && connectedWallet) {
+      return {
+        disabled: false,
+        text: `Switch to ${ChainConfigs[chainId].name}`,
+        onClick: () => {
+          if (!connectedWallet.switchChain) return;
+          const params = addChainParametersMap[chainId];
+          connectedWallet.switchChain({ addChainDirectly: true, addChainParameters: params }).then(({ result }) => {
+            if (result) useWalletStore.setState({ chainId })
+          })
+        }
+      }
     }
     if (
       !redemptionConfig ||
@@ -727,6 +762,9 @@ export const DepositOrWithdrawForm = ({
     isWithdrawExceeded,
     RWATokenBalance,
     redeemMutation,
+    chainId,
+    currentConnectedChainId,
+    connectedWallet,
   ]);
 
   return (
@@ -850,7 +888,7 @@ export const DepositOrWithdrawForm = ({
                 <div className="text-sm font-medium text-secondary leading-[15px]">
                   From chain
                 </div>
-                <div className="flex items-center gap-1">
+                <div className="flex items-center gap-1 relative">
                   <Image
                     src={chainConfig.logo}
                     alt={chainConfig.name}
@@ -860,7 +898,7 @@ export const DepositOrWithdrawForm = ({
                   <div className="text-base font-semibold leading-[17px]">
                     {chainConfig.name}
                   </div>
-                  <button className="btn px-0">
+                  <button className="btn px-0" onClick={() => setShowSwitchChain(!showSwitchChain)}>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width="24"
@@ -875,6 +913,7 @@ export const DepositOrWithdrawForm = ({
                       />
                     </svg>
                   </button>
+                  {showSwitchChain && <SwitchNetwork onSwitchCallback={() => setShowSwitchChain(false)} />}
                 </div>
               </div>
               <div>

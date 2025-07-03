@@ -175,7 +175,7 @@ export const UserTotalPortfolioValueChart = ({
     <div className="mt-10 px-4 md:px-16 flex items-start md:items-center justify-between flex-col md:flex-row">
       <div className="flex flex-col items-start gap-4 md:gap-5">
         <div className="flex items-center gap-2 text-base md:text-xl font-semibold text-secondary">
-          Total portfolio value
+          Total portfolio value On All Chains
           <button
             className="text-secondary hover:text-primary"
             onClick={() => setIsFundVisible(!isFundVisible)}

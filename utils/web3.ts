@@ -7,7 +7,7 @@ export let walletWeb3: WalletWeb3 | undefined;
 if (typeof window !== 'undefined') {
   walletWeb3 = new WalletWeb3({
     providerConfig: {
-      chainId: ChainId.HASHKEY,
+      chainId: ChainId.BSC,
       appName: TITLE,
       appLogoUrl: '',
       rpc: {
