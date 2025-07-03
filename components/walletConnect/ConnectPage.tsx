@@ -54,12 +54,12 @@ export default function AccountPage({ onClose }: { onClose: () => void }) {
                   onClose();
                 }}
               >
-                {/* <Image
+                <Image
                   src={wallet.logo}
                   alt={wallet.showName}
                   width={36}
                   height={36}
-                /> */}
+                />
                 <div className="mt-3 font-semibold">
                   {loading ? (
                     <Loading className="w-5 text-secondary animate-spin" />
