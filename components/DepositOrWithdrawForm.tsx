@@ -888,7 +888,7 @@ export const DepositOrWithdrawForm = ({
                 <div className="text-sm font-medium text-secondary leading-[15px]">
                   From chain
                 </div>
-                <div className="flex items-center gap-1 relative">
+                <div className="flex items-center gap-1 relative cursor-pointer" onClick={() => setShowSwitchChain(!showSwitchChain)}>
                   <Image
                     src={chainConfig.logo}
                     alt={chainConfig.name}
@@ -898,7 +898,7 @@ export const DepositOrWithdrawForm = ({
                   <div className="text-base font-semibold leading-[17px]">
                     {chainConfig.name}
                   </div>
-                  <button className="btn px-0" onClick={() => setShowSwitchChain(!showSwitchChain)}>
+                  <button className="btn px-0">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width="24"
