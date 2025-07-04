@@ -586,7 +586,7 @@ export const DepositOrWithdrawForm = ({
     if (kyc.type !== 'verified') {
       return {
         disabled: true,
-        text: 'Deposit USDC',
+        text: `Deposit ${subscriptionConfig?.USDCMock.symbol}`,
       };
     }
     if (
@@ -597,7 +597,7 @@ export const DepositOrWithdrawForm = ({
       return {
         disabled: true,
         isSubscriptionConfigIsNull: true,
-        text: 'Deposit USDC',
+        text: `Deposit ${subscriptionConfig?.USDCMock.symbol}`,
       };
     }
     const usdcAmountBN = new BigNumber(usdcAmount).dp(
@@ -613,7 +613,7 @@ export const DepositOrWithdrawForm = ({
     if (isDepositExceeded || isDepositLowerThanMinDepositAmount) {
       return {
         disabled: true,
-        text: 'Deposit USDC',
+        text: `Deposit ${subscriptionConfig?.USDCMock.symbol}`,
       };
     }
     if (usdcAmountBN.gt(USDCBalance)) {
@@ -631,7 +631,7 @@ export const DepositOrWithdrawForm = ({
     if (usdcAmountBN.gt(USDCAllowance)) {
       return {
         disabled: false,
-        text: `Approve USDC`,
+        text: `Approve ${subscriptionConfig?.USDCMock.symbol}`,
         onClick: () => approveUSDCMutation.mutate(),
       };
     }
@@ -666,7 +666,7 @@ export const DepositOrWithdrawForm = ({
     }
     return {
       disabled: false,
-      text: 'Deposit USDC',
+      text: `Deposit ${subscriptionConfig?.USDCMock.symbol}`,
       onClick: () => subscribeMutation.mutate(),
     };
   }, [
@@ -781,7 +781,7 @@ export const DepositOrWithdrawForm = ({
             active
           >
             {type === 'deposit'
-              ? 'Deposit USDC token before the time below to participate in the program'
+              ? `Deposit ${subscriptionConfig?.USDCMock.symbol} token before the time below to participate in the program`
               : `Request withdraw and lock your ${subscriptionConfig?.RWAToken.symbol} in contract`}
           </Step>
           <Step

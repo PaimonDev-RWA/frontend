@@ -118,7 +118,7 @@ const HashkeyConfig: ChainConfigI = {
   name: 'HashKey Chain',
   shortName: 'hashkey',
   chainId: ChainId.HASHKEY,
-  logo: 'https://images.dodoex.io/LFqCKk8miFwhyTUGfvFVQtE-AUW_jiBFf595A95C-JE/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy91cGxvYWRfaW1nXzQ1NjYwMjBfMjAyMzA4MTUwODEzNDg0NjEud2VicA.webp',
+  logo: 'https://images.dodoex.io/XvhCwcoL2e27AEQY8JnHZ_A8YjJvPBPdS4oMZDTyu2o/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy91cGxvYWRfaW1nXzQ5MTk3MDBfMjAyNTA1MDcwNjE3NTk0MjMud2VicA.webp',
   minDepositAmount: new BigNumber(1),
   RWAManagerConfig: {
     '0xBE4bC1b687c79eD45fed5d8E727bFc92B42797D0': {
