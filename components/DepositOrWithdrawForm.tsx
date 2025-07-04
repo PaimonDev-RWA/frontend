@@ -113,6 +113,7 @@ export const DepositOrWithdrawForm = ({
 
   const subscriptionConfig = useMemo(() => {
     const matched = subscription?.find(s => s.chainId === Number(currentChain?.chainId))
+
     if (!currentChain?.managerAddress || !matched) return null;
     const config = chainConfig.RWAManagerConfig[currentChain.managerAddress];
     if (!config) return null;

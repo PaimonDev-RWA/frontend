@@ -119,7 +119,7 @@ const HashkeyConfig: ChainConfigI = {
   shortName: 'hashkey',
   chainId: ChainId.HASHKEY,
   logo: 'https://images.dodoex.io/LFqCKk8miFwhyTUGfvFVQtE-AUW_jiBFf595A95C-JE/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy91cGxvYWRfaW1nXzQ1NjYwMjBfMjAyMzA4MTUwODEzNDg0NjEud2VicA.webp',
-  minDepositAmount: new BigNumber(50000),
+  minDepositAmount: new BigNumber(1),
   RWAManagerConfig: {
     '0xBE4bC1b687c79eD45fed5d8E727bFc92B42797D0': {
       USDCMock: {
@@ -149,7 +149,7 @@ export const BSCChainConfig: ChainConfigI = {
   shortName: 'bsc',
   chainId: ChainId.BSC,
   logo: 'https://images.dodoex.io/jCzuyzrErvaMsBoyNuXbYcG8_qlcLa3bkmD0BII_iHo/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy91cGxvYWRfaW1nXzQ2Njg3MTlfMjAyMzA4MTUwODE0MzMyMzUud2VicA.webp',
-  minDepositAmount: new BigNumber(50000),
+  minDepositAmount: new BigNumber(1),
   RWAManagerConfig: {
     '0x37513b4B9a035Aca78BC2D46BFb8bDf5C6667B69': {
       USDCMock: {
