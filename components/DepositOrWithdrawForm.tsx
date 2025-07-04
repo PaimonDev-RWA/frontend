@@ -90,8 +90,8 @@ export const DepositOrWithdrawForm = ({
   const router = useRouter();
   const productName = useProductNameByPathname();
   const chainId = useGlobalStatus((state) => state.chainId);
-  const currentConnectedChainId = useWalletStore((state) => state.chainId)
-  const connectedWallet = useWalletStore((state) => state.connected?.wallet)
+  const currentConnectedChainId = useWalletStore((state) => state.chainId);
+  const connectedWallet = useWalletStore((state) => state.connected?.wallet);
   const chainConfig = useChainConfig();
   const [showSwitchChain, setShowSwitchChain] = useState(false);
   const currentChain = useMemo(
@@ -112,7 +112,9 @@ export const DepositOrWithdrawForm = ({
   const kyc = useKYC();
 
   const subscriptionConfig = useMemo(() => {
-    const matched = subscription?.find(s => s.chainId === Number(currentChain?.chainId))
+    const matched = subscription?.find(
+      (s) => s.chainId === Number(currentChain?.chainId),
+    );
     if (!currentChain?.managerAddress || !matched) return null;
     const config = chainConfig.RWAManagerConfig[currentChain.managerAddress];
     if (!config) return null;
@@ -123,7 +125,9 @@ export const DepositOrWithdrawForm = ({
   }, [subscription, currentChain, chainConfig]);
 
   const redemptionConfig = useMemo(() => {
-    const matched = redemption?.find(s => s.chainId === Number(currentChain?.chainId))
+    const matched = redemption?.find(
+      (s) => s.chainId === Number(currentChain?.chainId),
+    );
     if (!currentChain?.managerAddress || !matched) return null;
     const config = chainConfig.RWAManagerConfig[currentChain.managerAddress];
     if (!config) return null;
@@ -471,6 +475,14 @@ export const DepositOrWithdrawForm = ({
 
   const subscribeMutation = useMutation({
     mutationFn: async () => {
+      console.log(
+        'subscribeMutation',
+        account,
+        subscriptionConfig,
+        isDepositExceeded,
+        isDepositLowerThanMinDepositAmount,
+        kyc.type,
+      );
       if (
         !account ||
         !subscriptionConfig ||
@@ -569,13 +581,15 @@ export const DepositOrWithdrawForm = ({
         onClick: () => {
           if (!connectedWallet.switchChain) return;
           const params = addChainParametersMap[chainId];
-          connectedWallet.switchChain({ addChainDirectly: true, addChainParameters: params }).then(({ result }) => {
-            if (result) {
-              useWalletStore.setState({ chainId })
-            }
-          })
-        }
-      }
+          connectedWallet
+            .switchChain({ addChainDirectly: true, addChainParameters: params })
+            .then(({ result }) => {
+              if (result) {
+                useWalletStore.setState({ chainId });
+              }
+            });
+        },
+      };
     }
     if (kyc.type === 'loading') {
       return {
@@ -694,18 +708,20 @@ export const DepositOrWithdrawForm = ({
         onClick: () => useGlobalStatus.setState({ openConnectWallet: true }),
       };
     }
-     if (chainId !== currentConnectedChainId && connectedWallet) {
+    if (chainId !== currentConnectedChainId && connectedWallet) {
       return {
         disabled: false,
         text: `Switch to ${ChainConfigs[chainId].name}`,
         onClick: () => {
           if (!connectedWallet.switchChain) return;
           const params = addChainParametersMap[chainId];
-          connectedWallet.switchChain({ addChainDirectly: true, addChainParameters: params }).then(({ result }) => {
-            if (result) useWalletStore.setState({ chainId })
-          })
-        }
-      }
+          connectedWallet
+            .switchChain({ addChainDirectly: true, addChainParameters: params })
+            .then(({ result }) => {
+              if (result) useWalletStore.setState({ chainId });
+            });
+        },
+      };
     }
     if (
       !redemptionConfig ||
@@ -888,7 +904,10 @@ export const DepositOrWithdrawForm = ({
                 <div className="text-sm font-medium text-secondary leading-[15px]">
                   From chain
                 </div>
-                <div className="flex items-center gap-1 relative cursor-pointer" onClick={() => setShowSwitchChain(!showSwitchChain)}>
+                <div
+                  className="flex items-center gap-1 relative cursor-pointer"
+                  onClick={() => setShowSwitchChain(!showSwitchChain)}
+                >
                   <Image
                     src={chainConfig.logo}
                     alt={chainConfig.name}
@@ -913,7 +932,11 @@ export const DepositOrWithdrawForm = ({
                       />
                     </svg>
                   </button>
-                  {showSwitchChain && <SwitchNetwork onSwitchCallback={() => setShowSwitchChain(false)} />}
+                  {showSwitchChain && (
+                    <SwitchNetwork
+                      onSwitchCallback={() => setShowSwitchChain(false)}
+                    />
+                  )}
                 </div>
               </div>
               <div>
