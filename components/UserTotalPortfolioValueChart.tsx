@@ -116,14 +116,14 @@ export const UserTotalPortfolioValueChart = ({
   });
 
   const chartData = useMemo(() => {
-    if (!BCRED_data || !SpaceX_data) {
+    if (!BCRED_data && !SpaceX_data) {
       return [];
     }
 
     // Get all unique dates from both datasets
     const allDates = new Set([
-      ...Object.keys(BCRED_data),
-      ...Object.keys(SpaceX_data),
+      ...Object.keys(BCRED_data ?? {}),
+      ...Object.keys(SpaceX_data ?? {}),
     ]);
 
     // Convert to array and sort by date
@@ -135,8 +135,8 @@ export const UserTotalPortfolioValueChart = ({
     const mergedData = sortedDates.map((date) => ({
       date,
       value: {
-        BCRED: BCRED_data[date]?.value || '0.00',
-        SpaceX: SpaceX_data[date]?.value || '0.00',
+        BCRED: (BCRED_data ?? {})[date]?.value || '0.00',
+        SpaceX: (SpaceX_data ?? {})[date]?.value || '0.00',
       },
     }));
 
