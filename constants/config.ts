@@ -141,8 +141,28 @@ const HashkeyConfig: ChainConfigI = {
         chainId: ChainId.HASHKEY,
       },
     },
+    '0xc241c9c7b3C24a2E80D053F6C3BEe2A6c174E823': {
+      USDCMock: {
+        decimals: 6,
+        logoURI:
+          'https://images.dodoex.io/XbtxsPIscM6p5ClHbLO0JumFHA9U23eON8-MDh-Plkg/rs:fit:96:96:0/g:no/aHR0cHM6Ly9pbWFnZS1wcm94eS5kb2RvZXguaW8vaG1nM3hRa1BUTUtkcUNFVnd0LXU4S2lwTW5od1JCdGhLYWxENW9vSWlTZy9hSFIwY0hNNkx5OXpkRzl5WVdkbExtZHZiMmRzWldGd2FYTXVZMjl0TDJSdlpHOHRiV1ZrYVdFdGMzUmhaMmx1Wnk5MWNHeHZZV1JmYVcxblh6UXlNRFEyTkRaZk1qQXlNakEwTWpJd01UQTFNekF4TmpVdWNHNW4ucG5n.webp',
+        name: 'USD Coin',
+        address: '0x054ed45810DbBAb8B27668922D110669c9D88D0a',
+        symbol: 'USDC.e',
+        chainId: ChainId.HASHKEY,
+      },
+      RWAToken: {
+        decimals: 18,
+        logoURI:
+          'https://images.dodoex.io/XbtxsPIscM6p5ClHbLO0JumFHA9U23eON8-MDh-Plkg/rs:fit:96:96:0/g:no/aHR0cHM6Ly9pbWFnZS1wcm94eS5kb2RvZXguaW8vaG1nM3hRa1BUTUtkcUNFVnd0LXU4S2lwTW5od1JCdGhLYWxENW9vSWlTZy9hSFIwY0hNNkx5OXpkRzl5WVdkbExtZHZiMmRzWldGd2FYTXVZMjl0TDJSdlpHOHRiV1ZrYVdFdGMzUmhaMmx1Wnk5MWNHeHZZV1JmYVcxblh6UXlNRFEyTkRaZk1qQXlNakEwTWpJd01UQTFNekF4TmpVdWNHNW4ucG5n.webp',
+        name: 'Paimon SpaceX SPV Token',
+        address: '0x1c78A4Cd272fbe968b77231A2B60D52c0E1cB9d3',
+        symbol: 'SPCX',
+        chainId: ChainId.HASHKEY,
+      },
+    },
   },
-}
+};
 
 export const BSCChainConfig: ChainConfigI = {
   name: 'BNBChain',
@@ -282,14 +302,14 @@ export const SINGLE_CHAIN_ID: ChainId.MAINNET | ChainId.SEPOLIA | ChainId.BSC =
       | ChainId.BSC,
   ) ?? ChainId.SEPOLIA;
 
-export const ChainConfigs: {[key: number]: ChainConfigI} = {
+export const ChainConfigs: { [key: number]: ChainConfigI } = {
   [ChainId.SEPOLIA]: SepoliaChainConfig,
   // [ChainId.MAINNET]: ETHChainConfig,
   [ChainId.BSC]: BSCChainConfig,
-  [ChainId.HASHKEY]: HashkeyConfig
+  [ChainId.HASHKEY]: HashkeyConfig,
 };
 
-export const ChainConfig = ChainConfigs[SINGLE_CHAIN_ID]
+export const ChainConfig = ChainConfigs[SINGLE_CHAIN_ID];
 
 export const SINGLE_CHAIN_NAME = ChainConfig.name;
 
