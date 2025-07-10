@@ -70,8 +70,8 @@ export default function TopNav({ onClose }: { onClose?: () => void }) {
             if (menu.url) {
               const active =
                 pathname === menu.url ||
-                (pathname === '/aircraft' && menu.url === '/') ||
-                (pathname.includes('/spcx') && menu.url === '/');
+                ((pathname === '/aircraft' || pathname.includes('/spcx') || pathname.includes('/xai') || pathname.includes('/strp') || pathname.includes('/crsr')) && menu.url === '/');
+
               const MenuElement = menu.isFolder ? 'div' : ProgressLink;
               return (
                 <li
@@ -157,7 +157,7 @@ function NavMenuItems({
 
   return (
     <div
-      className="absolute flex flex-wrap flex-col gap-4 bg-white w-[772px] h-[204px] p-5 top-12 rounded-lg"
+      className="absolute flex flex-wrap gap-3 bg-white w-[772px] p-5 top-12 rounded-lg"
       style={{ boxShadow: ' 0px 4px 8px 0px rgba(0, 0, 0, 0.1)' }}
     >
       {menus.map((menu) => {
@@ -166,7 +166,7 @@ function NavMenuItems({
             key={menu.url}
             href={menu.url ?? ''}
             className={clsx(
-              'relative z-[1] flex flex-col text-base flex-1 max-w-[360px] rounded max-h-[75px] px-5 py-3 hover:bg-[#0000000A]',
+              'relative z-[1] flex flex-col text-base w-[360px] rounded h-[75px] px-5 py-3 hover:bg-[#0000000A]',
               menu.url === '#' ? 'text-secondary' : '',
               pathname === menu.url ? 'text-active' : '',
             )}

@@ -72,6 +72,7 @@ export interface DepositFormProps {
   onClose?: () => void;
   chains?: StatisticsI['data']['chains'];
   redirectTradeButton?: any;
+  isSingleChain?: boolean;
 }
 
 export const DepositOrWithdrawForm = ({
@@ -83,6 +84,7 @@ export const DepositOrWithdrawForm = ({
   onClose,
   chains,
   redirectTradeButton,
+  isSingleChain
 }: DepositFormProps) => {
   const { account } = useWalletStore();
   const execute = useSubmissionExecute();
@@ -904,7 +906,7 @@ export const DepositOrWithdrawForm = ({
                 <div className="text-sm font-medium text-secondary leading-[15px]">
                   From chain
                 </div>
-                <div
+                {!isSingleChain && <div
                   className="flex items-center gap-1 relative cursor-pointer"
                   onClick={() => setShowSwitchChain(!showSwitchChain)}
                 >
@@ -937,7 +939,7 @@ export const DepositOrWithdrawForm = ({
                       onSwitchCallback={() => setShowSwitchChain(false)}
                     />
                   )}
-                </div>
+                </div>}
               </div>
               <div>
                 <div

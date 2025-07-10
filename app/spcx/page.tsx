@@ -1,6 +1,6 @@
 'use client';
 
-import BlackstoneLogo from '@/assets/blackstone-logo.svg';
+import SPCXLogo from '@/assets/spcx-logo.svg';
 import SpcxBG from '@/assets/spcx-bg.svg';
 import { DepositOrWithdrawForm } from '@/components/DepositOrWithdrawForm';
 import { HowToJoinModal } from '@/components/HowToJoinModal';
@@ -187,7 +187,7 @@ export default function Page() {
       <div className="flex flex-col md:flex-row px-4 md:px-16 md:pt-6 pb-0 bg-no-repeat bg-bottom md:bg-right-bottom relative mt-10 md:mt-0">
         <div className="relative">
           <div className="rounded-lg border border-[rgba(0, 0, 0, 0.1)] w-fit px-3 py-[6px] flex items-center gap-1">
-            <BlackstoneLogo />
+            <SPCXLogo />
             <div className="text-2xl leading-[26px] font-semibold">SPCX</div>
           </div>
           <div className="text-[40px] md:text-[80px] leading-[44px] md:leading-[87px] font-semibold pt-3 md:pt-5 max-w-[702px]">

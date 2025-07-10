@@ -8,7 +8,12 @@ export function useProductNameByPathname() {
   switch (path) {
     case 'spcx':
       return ProductName.SpaceX;
-
+    case 'xai':
+      return ProductName.XAI
+    case 'strp':
+      return ProductName.STRP
+    case 'crsr':
+      return ProductName.CRSR
     default:
       return ProductName.BCRED;
   }

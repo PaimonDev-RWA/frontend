@@ -20,6 +20,9 @@ export const SHOW_AIRDROP = false;
 export const ProductName = {
   BCRED: 'BCRED',
   SpaceX: 'SpaceX',
+  XAI: 'XAI',
+  STRP: 'STRP', 
+  CRSR: 'CRSR'
 };
 
 export const ProductTermsOfUseUrl = {
@@ -151,6 +154,66 @@ export const BSCChainConfig: ChainConfigI = {
   logo: 'https://images.dodoex.io/jCzuyzrErvaMsBoyNuXbYcG8_qlcLa3bkmD0BII_iHo/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy91cGxvYWRfaW1nXzQ2Njg3MTlfMjAyMzA4MTUwODE0MzMyMzUud2VicA.webp',
   minDepositAmount: new BigNumber(50000),
   RWAManagerConfig: {
+    '0xB411E9918FD4563524AC75aC52f5901Ac70445d5': {
+      USDCMock: {
+        decimals: 18,
+        logoURI:
+          'https://images.dodoex.io/XbtxsPIscM6p5ClHbLO0JumFHA9U23eON8-MDh-Plkg/rs:fit:96:96:0/g:no/aHR0cHM6Ly9pbWFnZS1wcm94eS5kb2RvZXguaW8vaG1nM3hRa1BUTUtkcUNFVnd0LXU4S2lwTW5od1JCdGhLYWxENW9vSWlTZy9hSFIwY0hNNkx5OXpkRzl5WVdkbExtZHZiMmRzWldGd2FYTXVZMjl0TDJSdlpHOHRiV1ZrYVdFdGMzUmhaMmx1Wnk5MWNHeHZZV1JmYVcxblh6UXlNRFEyTkRaZk1qQXlNakEwTWpJd01UQTFNekF4TmpVdWNHNW4ucG5n.webp',
+        name: 'USD Coin',
+        address: '0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d',
+        symbol: 'USDC',
+        chainId: ChainId.BSC,
+      },
+      RWAToken: {
+        decimals: 18,
+        logoURI:
+          'https://images.dodoex.io/sTzVNN7N34ORCA4Em5106u067MDPZ6Na73nU-4CSw0c/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy91cGxvYWRfaW1nXzc1MzEwNTNfMjAyNTA2MTYwMTQ4MTc2MDEuc3Zn.webp',
+        name: 'xAI SPV Token',
+        address: '0x43fF4cF60F75fBcc91be7d5036710FFcF2A80459',
+        symbol: 'XAI',
+        chainId: ChainId.BSC,
+      },
+    },
+    '0x56Aa619716ceb873D646777bED5f0f2A6f1c449f': {
+      USDCMock: {
+        decimals: 18,
+        logoURI:
+          'https://images.dodoex.io/XbtxsPIscM6p5ClHbLO0JumFHA9U23eON8-MDh-Plkg/rs:fit:96:96:0/g:no/aHR0cHM6Ly9pbWFnZS1wcm94eS5kb2RvZXguaW8vaG1nM3hRa1BUTUtkcUNFVnd0LXU4S2lwTW5od1JCdGhLYWxENW9vSWlTZy9hSFIwY0hNNkx5OXpkRzl5WVdkbExtZHZiMmRzWldGd2FYTXVZMjl0TDJSdlpHOHRiV1ZrYVdFdGMzUmhaMmx1Wnk5MWNHeHZZV1JmYVcxblh6UXlNRFEyTkRaZk1qQXlNakEwTWpJd01UQTFNekF4TmpVdWNHNW4ucG5n.webp',
+        name: 'USD Coin',
+        address: '0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d',
+        symbol: 'USDC',
+        chainId: ChainId.BSC,
+      },
+      RWAToken: {
+        decimals: 18,
+        logoURI:
+          'https://images.dodoex.io/sTzVNN7N34ORCA4Em5106u067MDPZ6Na73nU-4CSw0c/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy91cGxvYWRfaW1nXzc1MzEwNTNfMjAyNTA2MTYwMTQ4MTc2MDEuc3Zn.webp',
+        name: 'Cursor SPV Token',
+        address: '0x8d52F97aB2803E9c23d949D377c019770dBF1fF3',
+        symbol: 'CRSR',
+        chainId: ChainId.BSC,
+      },
+    },
+    '0x43eac8a8C7cB0EE5D0877731F31c48Ee5C4a6974': {
+      USDCMock: {
+        decimals: 18,
+        logoURI:
+          'https://images.dodoex.io/XbtxsPIscM6p5ClHbLO0JumFHA9U23eON8-MDh-Plkg/rs:fit:96:96:0/g:no/aHR0cHM6Ly9pbWFnZS1wcm94eS5kb2RvZXguaW8vaG1nM3hRa1BUTUtkcUNFVnd0LXU4S2lwTW5od1JCdGhLYWxENW9vSWlTZy9hSFIwY0hNNkx5OXpkRzl5WVdkbExtZHZiMmRzWldGd2FYTXVZMjl0TDJSdlpHOHRiV1ZrYVdFdGMzUmhaMmx1Wnk5MWNHeHZZV1JmYVcxblh6UXlNRFEyTkRaZk1qQXlNakEwTWpJd01UQTFNekF4TmpVdWNHNW4ucG5n.webp',
+        name: 'USD Coin',
+        address: '0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d',
+        symbol: 'USDC',
+        chainId: ChainId.BSC,
+      },
+      RWAToken: {
+        decimals: 18,
+        logoURI:
+          'https://images.dodoex.io/sTzVNN7N34ORCA4Em5106u067MDPZ6Na73nU-4CSw0c/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy91cGxvYWRfaW1nXzc1MzEwNTNfMjAyNTA2MTYwMTQ4MTc2MDEuc3Zn.webp',
+        name: 'Stripe SPV Token',
+        address: '0x13578C16e3Dc631737e93Ed6BBeF428faA9BBAF7',
+        symbol: 'STRP',
+        chainId: ChainId.BSC,
+      },
+    },
     '0x37513b4B9a035Aca78BC2D46BFb8bDf5C6667B69': {
       USDCMock: {
         decimals: 18,

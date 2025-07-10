@@ -122,10 +122,32 @@ export default async function RootLayout({
                           Paimon High Yield Token (HYD)
                         </a>
                         <a
-                          href="/spcx/bsc"
-                          className="text-base font-normal text-primary hover:text-secondary"
+                          href={`/spcx`}
+                          target="_blank"
+                          className="text-sm md:text-base font-normal text-primary hover:text-secondary"
                         >
                           Paimon SpaceX SPV Token (SPCX)
+                        </a>
+                        <a
+                          href={`/xai`}
+                          target="_blank"
+                          className="text-sm md:text-base font-normal text-primary hover:text-secondary"
+                        >
+                        Paimon xAI SPV Token (XAI)
+                        </a>
+                        <a
+                          href={`/strp`}
+                          target="_blank"
+                          className="text-sm md:text-base font-normal text-primary hover:text-secondary"
+                        >
+                          Paimon Stripe SPV Token (STRP)
+                        </a>
+                        <a
+                          href={`/crsr`}
+                          target="_blank"
+                          className="text-sm md:text-base font-normal text-primary hover:text-secondary"
+                        >
+                          Paimon Cursor AI SPV Token(CRSR)
                         </a>
                         <a
                           href="/aircraft"

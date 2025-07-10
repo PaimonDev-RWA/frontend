@@ -304,6 +304,7 @@ export default function Page() {
             redemption={redemption}
             infoVisible={false}
             chains={chains}
+            isSingleChain
           />
         </div>
         <div
@@ -428,6 +429,7 @@ export default function Page() {
           infoVisible={true}
           onClose={() => setDepositDialogOpen(false)}
           chains={chains}
+          isSingleChain
         />
       </HowToJoinModal>
     </>
