@@ -252,7 +252,7 @@ export default function Page() {
                 </div>
                 <div className="flex items-start">
                   <div className="text-lg font-semibold ml-10">2024</div>
-                  <div className="text-secondary text-sm flex flex-wrap ml-5">
+                  <div className="text-secondary text-sm flex flex-wrap ml-5 items-center min-h-[28px]">
                     Raised $6B Series B funding at an $18B valuation; launched Grok 2 with code and image understanding.
                   </div>
                 </div>
@@ -279,7 +279,7 @@ export default function Page() {
                 </div>
                 <div className="flex items-start">
                   <div className="text-lg font-semibold ml-10">2023</div>
-                  <div className="text-secondary text-sm flex flex-wrap ml-5">
+                  <div className="text-secondary text-sm flex flex-wrap ml-5 items-center min-h-[28px]">
                     Released Grok 1 on X platform; acquired compute resources from Tesla and X.
                   </div>
                 </div>
@@ -306,7 +306,7 @@ export default function Page() {
                 </div>
                 <div className="flex items-start">
                   <div className="text-lg font-semibold ml-10">2023</div>
-                  <div className="text-secondary text-sm flex flex-wrap ml-5">
+                  <div className="text-secondary text-sm flex flex-wrap ml-5 items-center min-h-[28px]">
                     xAI formally launched with core team from DeepMind, OpenAI, and Tesla.
                   </div>
                 </div>
@@ -403,7 +403,7 @@ export default function Page() {
                 <div className="flex items-start">
                   <div className="mr-1">$60</div>
                   <Tooltip
-                    title="XAI Current Price: 1 XAI = $ ???"
+                    title="Current Price: 1 XAI = $ ???"
                     arrow
                     maxWidth={240}
                   >

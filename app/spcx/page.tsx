@@ -382,7 +382,7 @@ export default function Page() {
                 </div>
                 <div className="flex items-start">
                   <div className="text-lg font-semibold ml-10">2023</div>
-                  <div className="text-secondary text-sm flex flex-wrap ml-5">
+                  <div className="text-secondary text-sm flex flex-wrap ml-5 items-center min-h-[28px]">
                     89% YoY revenue growth, driven by launch cadence and
                     Starlink subscriptions
                   </div>
@@ -410,7 +410,7 @@ export default function Page() {
                 </div>
                 <div className="flex items-start">
                   <div className="text-lg font-semibold ml-10">2021</div>
-                  <div className="text-secondary text-sm flex flex-wrap ml-5">
+                  <div className="text-secondary text-sm flex flex-wrap ml-5 items-center min-h-[28px]">
                     Starlink reaches over 100,000 users globally
                   </div>
                 </div>
@@ -437,7 +437,7 @@ export default function Page() {
                 </div>
                 <div className="flex items-start">
                   <div className="text-lg font-semibold ml-10">2020</div>
-                  <div className="text-secondary text-sm flex flex-wrap ml-5">
+                  <div className="text-secondary text-sm flex flex-wrap ml-5 items-center min-h-[28px]">
                     First crewed launch with NASA (Demo-2) under Commercial Crew
                     Program
                   </div>
@@ -467,7 +467,7 @@ export default function Page() {
                     </div>
                     <div className="flex items-start">
                       <div className="text-lg font-semibold ml-10">2015</div>
-                      <div className="text-secondary text-sm flex flex-wrap ml-5">
+                      <div className="text-secondary text-sm flex flex-wrap ml-5 items-center min-h-[28px]">
                         First successful Falcon 9 landing, proving rocket
                         reusability
                       </div>
@@ -495,7 +495,7 @@ export default function Page() {
                     </div>
                     <div className="flex items-start">
                       <div className="text-lg font-semibold ml-10">2012</div>
-                      <div className="text-secondary text-sm flex flex-wrap ml-5">
+                      <div className="text-secondary text-sm flex flex-wrap ml-5 items-center min-h-[28px]">
                         Dragon becomes first commercial spacecraft to deliver
                         cargo to the ISS
                       </div>
@@ -522,7 +522,7 @@ export default function Page() {
                     </div>
                     <div className="flex items-start">
                       <div className="text-lg font-semibold ml-10">2008</div>
-                      <div className="text-secondary text-sm flex flex-wrap ml-5">
+                      <div className="text-secondary text-sm flex flex-wrap ml-5 items-center min-h-[28px]">
                         Falcon 1 becomes first privately developed liquid-fuel
                         rocket to reach orbit
                       </div>
