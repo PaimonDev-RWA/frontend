@@ -30,6 +30,12 @@ export const ProductTermsOfUseUrl = {
     'https://drive.google.com/file/d/1lmGupoUdcmWz_Q0RF7kXNgWDrA_7_SR5/view',
   [ProductName.SpaceX]:
     'https://drive.google.com/file/d/1T1LJ4KHR4M99Ve0sEOfvE-YAP-GQYl8B/view',
+  [ProductName.XAI]:
+    'https://drive.google.com/file/d/1sckSxMG4x60PPYvjPTowqvFD1IFQSWKa/view',
+  [ProductName.STRP]:
+    'https://drive.google.com/file/d/1T82mNkDAkTFZaKdJ74my55eusDVARq8o/view',
+  [ProductName.CRSR]:
+    'https://drive.google.com/file/d/1hTML2vIqOEqBWgc2pem9MsLk4vHRP9ma/view',
 };
 
 export const WIDGET_CURRENT_CONFIG = {
