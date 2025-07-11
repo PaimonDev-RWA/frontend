@@ -125,7 +125,7 @@ const qaGroup: { [key: string]: { [key: string]: string }[] } = {
       question:
         'How will token holders be informed about important developments?',
       answer:
-        "Paimon will maintain regular communication with token holders through: - Quarterly reports on the SPV’s performance - Annual audit reports - Special announcements regarding significant developments at Stripe - Updates on potential liquidation events or exit opportunities, particularly IPO developments - Educational content about the fintech industry and Stripe’s position within it - Analysis of competitive landscape and market trends - Updates on regulatory developments affecting the payments industry\nFor any additional questions not covered in this FAQ, please contact Paimon’s investor relations team at support@paimon.finance.",
+        "Paimon will maintain regular communication with token holders through: - Quarterly reports on the SPV’s performance - Annual audit reports - Special announcements regarding significant developments at Stripe - Updates on potential liquidation events or exit opportunities, particularly IPO developments - Educational content about the fintech industry and Stripe’s position within it - Analysis of competitive landscape and market trends - Updates on regulatory developments affecting the payments industry",
     },
   ],
 };

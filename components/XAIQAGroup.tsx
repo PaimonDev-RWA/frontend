@@ -125,7 +125,7 @@ const qaGroup: { [key: string]: { [key: string]: string }[] } = {
       question:
         'How will token holders be informed about important developments?',
       answer:
-        "Paimon will maintain regular communication with token holders through: - Quarterly reports on the SPV’s performance - Annual audit reports - Special announcements regarding significant developments at xAI - Updates on potential liquidation events or exit opportunities - Educational content about the AI industry and xAI’s position within it - Analysis of competitive landscape and market trends\nFor any additional questions not covered in this FAQ, please contact Paimon’s investor relations team at support@paimon.finance.",
+        "Paimon will maintain regular communication with token holders through: - Quarterly reports on the SPV’s performance - Annual audit reports - Special announcements regarding significant developments at xAI - Updates on potential liquidation events or exit opportunities - Educational content about the AI industry and xAI’s position within it - Analysis of competitive landscape and market trends",
     },
   ],
 };
