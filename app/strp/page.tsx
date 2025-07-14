@@ -230,7 +230,7 @@ export default function Page() {
               </div>
             </div>
             <div className="flex flex-col relative">
-              <div className="flex items-start relative h-[76px]">
+              <div className="flex items-start relative h-[84px]">
                 <div className="relative">
                   <svg
                     width="10"
@@ -248,7 +248,7 @@ export default function Page() {
                       fillOpacity="0.1"
                     />
                   </svg>
-                  <div className="bg-[#0000001A] flex-1 w-[1px] min-h-14 ml-1 relative top-[-5px] h-full"></div>
+                  <div className="bg-[#0000001A] flex-1 w-[1px] min-h-[63px] ml-1 relative top-[-5px] h-full"></div>
                 </div>
                 <div className="flex items-start">
                   <div className="text-lg font-semibold ml-10">2024</div>
@@ -257,7 +257,7 @@ export default function Page() {
                   </div>
                 </div>
               </div>
-              <div className="flex items-start relative h-[76px] mt-[-12px]">
+              <div className="flex items-start relative h-[84px] mt-[-12px]">
                 <div className="relative">
                   <svg
                     width="10"
@@ -275,7 +275,7 @@ export default function Page() {
                       fillOpacity="0.1"
                     />
                   </svg>
-                  <div className="bg-[#0000001A] flex-1 w-[1px] min-h-14 ml-1 relative top-[-5px] h-full"></div>
+                  <div className="bg-[#0000001A] flex-1 w-[1px] min-h-[63px] ml-1 relative top-[-5px] h-full"></div>
                 </div>
                 <div className="flex items-start">
                   <div className="text-lg font-semibold ml-10">2023</div>
@@ -284,7 +284,7 @@ export default function Page() {
                   </div>
                 </div>
               </div>
-              <div className="flex items-start relative h-[76px] mt-[-12px]">
+              <div className="flex items-start relative h-[84px] mt-[-12px]">
                 <div className="relative">
                   <svg
                     width="10"
