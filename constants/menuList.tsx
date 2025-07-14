@@ -21,17 +21,17 @@ export function getMenuList() {
         {
           name: 'Paimon xAI SPV Token (XAI)',
           url: '/xai',
-          desc: 'Invest in Blackstone Private Credit Fund (BCRED) & Top-Tier High Yield Assets',
+          desc: 'Invest in an SPV with exposure to xAI (xAI)',
         },
         {
           name: 'Paimon Stripe SPV Token (STRP)',
           url: '/strp',
-          desc: 'Fractionalized Aviation Investment',
+          desc: 'nvest in an SPV with exposure to Stripe (STRP)',
         },
         {
           name: 'Paimon Cursor AI SPV Token(CRSR)',
           url: '/crsr',
-          desc: 'Invest in an SPV with exposure to Space Exploration Technologies Corp (SpaceX)',
+          desc: 'Invest in an SPV with exposure to Cursor.com (CRSR)',
         },
         {
           name: 'Paimon A320 Leasing Token',

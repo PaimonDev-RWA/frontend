@@ -785,6 +785,17 @@ export const DepositOrWithdrawForm = ({
     connectedWallet,
   ]);
 
+  const [step3Title, step3Description] = useMemo(() => {
+    switch(productName) {
+      case ProductName.BCRED:
+        return ['Enjoy the yield', `Keep your ${subscriptionConfig?.RWAToken.symbol} and enjoy the yield by the most famous wall street fund`]
+      case ProductName.SpaceX:
+        return ['Enjoy the Rocket-like Growth', `Keep your ${subscriptionConfig?.RWAToken.symbol} and enjoy the explosive growth`]
+      default:
+        return ['Enjoy the Growth', `Keep Your ${subscriptionConfig?.RWAToken.symbol} and enjoy the exponential growth`]
+    }
+  }, [productName, subscriptionConfig])
+
   return (
     <>
       {infoVisible && (
@@ -819,17 +830,13 @@ export const DepositOrWithdrawForm = ({
             index={3}
             title={
               type === 'deposit'
-                ? productName === ProductName.SpaceX
-                  ? 'Enjoy the Rocket-like Growth'
-                  : 'Enjoy the yield'
+                ? step3Title
                 : `Claim ${subscriptionConfig?.USDCMock.symbol}`
             }
             active={false}
           >
             {type === 'deposit'
-              ? productName === ProductName.SpaceX
-                ? `Keep your ${subscriptionConfig?.RWAToken.symbol} and enjoy the explosive growth`
-                : `Keep your ${subscriptionConfig?.RWAToken.symbol} and enjoy the yield by the most famous wall street fund`
+              ? step3Description
               : `Enjoy your yield and claim your ${subscriptionConfig?.USDCMock.symbol}`}
           </Step>
         </div>

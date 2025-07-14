@@ -187,13 +187,13 @@ export default function Page() {
                 Core Businesses
               </div>
               <div className="flex flex-wrap">
-                <div className="w-full md:w-auto md:basis-1/2 mb-5 pr-5">
+                <div className="w-full md:w-auto md:basis-1/2 mb-[26px] pr-5">
                   <div className="text-lg font-semibold">AI-Powered Code Editor</div>
                   <div className="text-sm text-secondary">
                     A privacy-focused developer IDE with full-codebase understanding and natural language interaction.
                   </div>
                 </div>
-                <div className="w-full md:w-auto md:basis-1/2 mb-5">
+                <div className="w-full md:w-auto md:basis-1/2 mb-[26px]">
                   <div className="text-lg font-semibold">
                     Autonomous Programming Agents
                   </div>
@@ -302,7 +302,6 @@ export default function Page() {
                       fillOpacity="0.1"
                     />
                   </svg>
-                  <div className="bg-[#0000001A] flex-1 w-[1px] min-h-14 ml-1 relative top-[-5px] h-full"></div>
                 </div>
                 <div className="flex items-start">
                   <div className="text-lg font-semibold ml-10">2023</div>
@@ -468,7 +467,7 @@ export default function Page() {
             <div className="flex-1 flex flex-col md:flex-row py-3">
               <NumCard
                 title="Implied Valuation"
-                className="basis-1/2 border-b md:border-b-0"
+                className="basis-1/2"
               >
                 <div>$9B</div>
               </NumCard>
