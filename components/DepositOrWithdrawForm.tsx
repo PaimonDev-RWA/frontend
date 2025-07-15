@@ -42,7 +42,7 @@ function Step({
   children: React.ReactNode;
 }) {
   return (
-    <div className={`flex items-center gap-7 ${index > 1 ? 'mt-10' : ''}`}>
+    <div className={`flex min-h-[84px] items-center gap-7 ${index > 1 ? 'mt-10' : ''}`}>
       <div
         className={`relative w-10 h-10 bg-[${active ? '#1539A3' : '#D8D8D8'}] rounded-full flex items-center justify-center`}
       >
