@@ -18,7 +18,7 @@ export const SAFE_URL = '';
 export const SHOW_AIRDROP = false;
 export const API_DOMAIN = process.env.NEXT_PUBLIC_API_DOMAIN ?? 'dodoex.io';
 export const isDev = API_DOMAIN.includes('gcp.dxd.ink');
-const LimitUSDCAmount = isDev ? new BigNumber(0) : new BigNumber(50000)
+const LimitUSDCAmount = isDev ? new BigNumber(1) : new BigNumber(50000)
 
 export const ProductName = {
   BCRED: 'BCRED',
