@@ -1,5 +1,8 @@
 import BCRED from '@/assets/BCRED.svg';
 import Spacx from '@/assets/Spacx.svg';
+import XAI from '@/assets/XAI.svg';
+import STRP from '@/assets/STRP.svg';
+import CRSR from '@/assets/CRSR.svg';
 import { ChainConfigI } from '@/utils/types';
 import { ChainId } from '@dodoex/api';
 import type { WidgetProps } from '@dodoex/widgets';
@@ -458,6 +461,15 @@ export const PRODUCT_LOGO_LIST: Record<
   },
   SpaceX: {
     ICON: Spacx,
+  },
+  XAI: {
+    ICON: XAI,
+  },
+  STRP: {
+    ICON: STRP,
+  },
+  CRSR: {
+    ICON: CRSR,
   },
 };
 

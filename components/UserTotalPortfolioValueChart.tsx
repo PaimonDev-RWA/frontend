@@ -3,9 +3,15 @@ import { STATISTICS_USER_TOTAL_PORTFOLIO_URL } from '@/constants/url';
 import {
   BCRED,
   SpaceX,
+  XAI,
+  STRP,
+  CRSR,
   BCRED_id,
   StatisticsUserTotalPortfolioI,
   SpaceX_id,
+  XAI_id,
+  STRP_id,
+  CRSR_id,
 } from '@/utils/types';
 import { formatBigNumber } from '@/utils/utils';
 import { AreaPlot } from '@mui/x-charts/LineChart';
@@ -77,7 +83,10 @@ function CustomItemTooltip() {
 
 const pieChartColors = {
   [BCRED]: '#2059FF',
-  [SpaceX]: '#000',
+  [SpaceX]: '#E99D65',
+  [XAI]: '#6862CC',
+  [STRP]: '#64D5D1',
+  [CRSR]: '#BBBBBB'
 };
 
 export const UserTotalPortfolioValueChart = ({
@@ -92,7 +101,13 @@ export const UserTotalPortfolioValueChart = ({
     data: {
       data: {
         userTotalValue,
-        chart: { [BCRED]: BCRED_data, [SpaceX]: SpaceX_data },
+        chart: { 
+          [BCRED]: BCRED_data, 
+          [SpaceX]: SpaceX_data,
+          [XAI]: XAI_data,
+          [STRP]: STRP_data,
+          [CRSR]: CRSR_data
+        },
         productFinnalValue,
       },
     },
@@ -116,7 +131,7 @@ export const UserTotalPortfolioValueChart = ({
   });
 
   const chartData = useMemo(() => {
-    if (!BCRED_data && !SpaceX_data) {
+    if (!BCRED_data && !SpaceX_data && !XAI_data && !STRP_data && !CRSR_data) {
       return [];
     }
 
@@ -124,6 +139,9 @@ export const UserTotalPortfolioValueChart = ({
     const allDates = new Set([
       ...Object.keys(BCRED_data ?? {}),
       ...Object.keys(SpaceX_data ?? {}),
+      ...Object.keys(XAI_data ?? {}),
+      ...Object.keys(STRP_data ?? {}),
+      ...Object.keys(CRSR_data ?? {}),
     ]);
 
     // Convert to array and sort by date
@@ -137,6 +155,9 @@ export const UserTotalPortfolioValueChart = ({
       value: {
         BCRED: (BCRED_data ?? {})[date]?.value || '0.00',
         SpaceX: (SpaceX_data ?? {})[date]?.value || '0.00',
+        XAI: (XAI_data ?? {})[date]?.value || '0.00',
+        STRP: (STRP_data ?? {})[date]?.value || '0.00',
+        CRSR: (CRSR_data ?? {})[date]?.value || '0.00',
       },
     }));
 
@@ -144,7 +165,7 @@ export const UserTotalPortfolioValueChart = ({
     // console.log('Merged chart data:', mergedData);
 
     return mergedData;
-  }, [BCRED_data, SpaceX_data]);
+  }, [BCRED_data, SpaceX_data, XAI_data, STRP_data, CRSR_data]);
 
   const chartDataLength = Math.min(chartData.length);
   const userTotalValueNumber = Number(userTotalValue);
@@ -225,12 +246,18 @@ export const UserTotalPortfolioValueChart = ({
                   +
                   {formatBigNumber(
                     Number(chartData[chartData.length - 1].value.BCRED) +
-                      Number(chartData[chartData.length - 1].value.SpaceX),
+                      Number(chartData[chartData.length - 1].value.SpaceX) +
+                      Number(chartData[chartData.length - 1].value.XAI) +
+                      Number(chartData[chartData.length - 1].value.STRP) +
+                      Number(chartData[chartData.length - 1].value.CRSR),
                   )}
                   &nbsp;(&nbsp;
                   {formatBigNumber(
                     Number(chartData[chartData.length - 1].value.BCRED) +
-                      Number(chartData[chartData.length - 1].value.SpaceX),
+                      Number(chartData[chartData.length - 1].value.SpaceX) +
+                      Number(chartData[chartData.length - 1].value.XAI) +
+                      Number(chartData[chartData.length - 1].value.STRP) +
+                      Number(chartData[chartData.length - 1].value.CRSR),
                   )}
                   %&nbsp;)
                 </>
@@ -321,6 +348,42 @@ export const UserTotalPortfolioValueChart = ({
                   showMark: false,
                   label: SpaceX,
                   color: pieChartColors[SpaceX],
+                  connectNulls: true,
+                },
+                {
+                  type: 'line',
+                  id: XAI_id,
+                  data: chartData.slice(0, chartDataLength).map((item) => {
+                    return Number(item.value.XAI);
+                  }),
+                  area: true,
+                  showMark: false,
+                  label: XAI,
+                  color: pieChartColors[XAI],
+                  connectNulls: true,
+                },
+                {
+                  type: 'line',
+                  id: STRP_id,
+                  data: chartData.slice(0, chartDataLength).map((item) => {
+                    return Number(item.value.STRP);
+                  }),
+                  area: true,
+                  showMark: false,
+                  label: STRP,
+                  color: pieChartColors[STRP],
+                  connectNulls: true,
+                },
+                {
+                  type: 'line',
+                  id: CRSR_id,
+                  data: chartData.slice(0, chartDataLength).map((item) => {
+                    return Number(item.value.CRSR);
+                  }),
+                  area: true,
+                  showMark: false,
+                  label: CRSR,
+                  color: pieChartColors[CRSR],
                   connectNulls: true,
                 },
               ]}

@@ -173,6 +173,39 @@ export interface StatisticsUserTotalPortfolioI {
           type: number;
         }
       >;
+      XAI: Record<
+        string,
+        {
+          rwaBalance: number | string;
+          usdcBalance?: number | string;
+          date: string;
+          rate: number;
+          value: string;
+          type: number;
+        }
+      >;
+      STRP: Record<
+        string,
+        {
+          rwaBalance: number | string;
+          usdcBalance?: number | string;
+          date: string;
+          rate: number;
+          value: string;
+          type: number;
+        }
+      >;
+      CRSR: Record<
+        string,
+        {
+          rwaBalance: number | string;
+          usdcBalance?: number | string;
+          date: string;
+          rate: number;
+          value: string;
+          type: number;
+        }
+      >;
     };
     productFinnalValue: {
       BCRED: string;
@@ -257,6 +290,9 @@ type DataItem = {
 
 export const BCRED = 'BCRED';
 export const SpaceX = 'SpaceX';
+export const XAI = 'XAI';
+export const STRP = 'STRP';
+export const CRSR = 'CRSR';
 export const Investment = 'Investment Grade Bonds';
 export const US = 'US High Yield';
 export const SP = 'S&P500';
@@ -264,6 +300,9 @@ export const Leveraged = 'Leveraged Loans';
 
 export const BCRED_id = BCRED.replace(/[.\s]/g, '');
 export const SpaceX_id = SpaceX.replace(/[.\s]/g, '');
+export const XAI_id = XAI.replace(/[.\s]/g, '');
+export const STRP_id = STRP.replace(/[.\s]/g, '');
+export const CRSR_id = CRSR.replace(/[.\s]/g, '');
 export const Investment_id = Investment.replace(/[.\s]/g, '');
 export const US_id = US.replace(/[.\s]/g, '');
 export const SP_id = SP.replace(/[.\s]/g, '');
