@@ -16,6 +16,9 @@ export const COMMUNITY_URL = '';
 export const DOCUMENT_URL = '';
 export const SAFE_URL = '';
 export const SHOW_AIRDROP = false;
+export const API_DOMAIN = process.env.NEXT_PUBLIC_API_DOMAIN ?? 'dodoex.io';
+export const isDev = API_DOMAIN.includes('gcp.dxd.ink');
+const LimitUSDCAmount = isDev ? new BigNumber(0) : new BigNumber(50000)
 
 export const ProductName = {
   BCRED: 'BCRED',
@@ -48,7 +51,7 @@ const SepoliaChainConfig: ChainConfigI = {
   shortName: 'sepolia',
   chainId: ChainId.SEPOLIA,
   logo: 'https://images.dodoex.io/LFqCKk8miFwhyTUGfvFVQtE-AUW_jiBFf595A95C-JE/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy91cGxvYWRfaW1nXzQ1NjYwMjBfMjAyMzA4MTUwODEzNDg0NjEud2VicA.webp',
-  minDepositAmount: new BigNumber(1),
+  minDepositAmount: LimitUSDCAmount,
   RWAManagerConfig: {
     '0xAc69b52136e1BBA99cB2612f182BA5e601AdF404': {
       USDCMock: {
@@ -98,7 +101,7 @@ const ETHChainConfig: ChainConfigI = {
   shortName: 'ethereum',
   chainId: ChainId.MAINNET,
   logo: 'https://images.dodoex.io/LFqCKk8miFwhyTUGfvFVQtE-AUW_jiBFf595A95C-JE/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy91cGxvYWRfaW1nXzQ1NjYwMjBfMjAyMzA4MTUwODEzNDg0NjEud2VicA.webp',
-  minDepositAmount: new BigNumber(50000),
+  minDepositAmount: LimitUSDCAmount,
   RWAManagerConfig: {
     '0x51df1eee18cC6280B43C628eF014eAad2f2162c7': {
       USDCMock: {
@@ -128,7 +131,7 @@ const HashkeyConfig: ChainConfigI = {
   shortName: 'hashkey',
   chainId: ChainId.HASHKEY,
   logo: 'https://images.dodoex.io/XvhCwcoL2e27AEQY8JnHZ_A8YjJvPBPdS4oMZDTyu2o/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy91cGxvYWRfaW1nXzQ5MTk3MDBfMjAyNTA1MDcwNjE3NTk0MjMud2VicA.webp',
-  minDepositAmount: new BigNumber(50000),
+  minDepositAmount: LimitUSDCAmount,
   RWAManagerConfig: {
     '0xBE4bC1b687c79eD45fed5d8E727bFc92B42797D0': {
       USDCMock: {
@@ -158,7 +161,7 @@ export const BSCChainConfig: ChainConfigI = {
   shortName: 'bsc',
   chainId: ChainId.BSC,
   logo: 'https://images.dodoex.io/jCzuyzrErvaMsBoyNuXbYcG8_qlcLa3bkmD0BII_iHo/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy91cGxvYWRfaW1nXzQ2Njg3MTlfMjAyMzA4MTUwODE0MzMyMzUud2VicA.webp',
-  minDepositAmount: new BigNumber(1),
+  minDepositAmount: LimitUSDCAmount,
   RWAManagerConfig: {
     '0xB411E9918FD4563524AC75aC52f5901Ac70445d5': {
       USDCMock: {
@@ -337,6 +340,66 @@ export const BSCChainConfig: ChainConfigI = {
         name: 'Paimon Blackstone Private Credit Fund',
         address: '0xF5058f000a902878D01DA64d2aE462E8D5613CD7',
         symbol: 'PBCR',
+        chainId: ChainId.BSC,
+      },
+    },
+    '0x91D3C4fc5806e3aEDde9c1e9a134A26746080eBd': {
+      USDCMock: {
+        decimals: 18,
+        logoURI:
+          'https://images.dodoex.io/XbtxsPIscM6p5ClHbLO0JumFHA9U23eON8-MDh-Plkg/rs:fit:96:96:0/g:no/aHR0cHM6Ly9pbWFnZS1wcm94eS5kb2RvZXguaW8vaG1nM3hRa1BUTUtkcUNFVnd0LXU4S2lwTW5od1JCdGhLYWxENW9vSWlTZy9hSFIwY0hNNkx5OXpkRzl5WVdkbExtZHZiMmRzWldGd2FYTXVZMjl0TDJSdlpHOHRiV1ZrYVdFdGMzUmhaMmx1Wnk5MWNHeHZZV1JmYVcxblh6UXlNRFEyTkRaZk1qQXlNakEwTWpJd01UQTFNekF4TmpVdWNHNW4ucG5n.webp',
+        name: 'USD Coin',
+        address: '0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d',
+        symbol: 'USDC',
+        chainId: ChainId.BSC,
+      },
+      RWAToken: {
+        decimals: 18,
+        logoURI:
+          'https://images.dodoex.io/sTzVNN7N34ORCA4Em5106u067MDPZ6Na73nU-4CSw0c/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy91cGxvYWRfaW1nXzc1MzEwNTNfMjAyNTA2MTYwMTQ4MTc2MDEuc3Zn.webp',
+        name: 'xAI SPV Token',
+        address: '0x43fF4cF60F75fBcc91be7d5036710FFcF2A80459',
+        symbol: 'XAI',
+        chainId: ChainId.BSC,
+      },
+    },
+    '0x6ca4C9c91D34E7b3ff1a356Dd75DE7df09c80Cc2': {
+      USDCMock: {
+        decimals: 18,
+        logoURI:
+          'https://images.dodoex.io/XbtxsPIscM6p5ClHbLO0JumFHA9U23eON8-MDh-Plkg/rs:fit:96:96:0/g:no/aHR0cHM6Ly9pbWFnZS1wcm94eS5kb2RvZXguaW8vaG1nM3hRa1BUTUtkcUNFVnd0LXU4S2lwTW5od1JCdGhLYWxENW9vSWlTZy9hSFIwY0hNNkx5OXpkRzl5WVdkbExtZHZiMmRzWldGd2FYTXVZMjl0TDJSdlpHOHRiV1ZrYVdFdGMzUmhaMmx1Wnk5MWNHeHZZV1JmYVcxblh6UXlNRFEyTkRaZk1qQXlNakEwTWpJd01UQTFNekF4TmpVdWNHNW4ucG5n.webp',
+        name: 'USD Coin',
+        address: '0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d',
+        symbol: 'USDC',
+        chainId: ChainId.BSC,
+      },
+      RWAToken: {
+        decimals: 18,
+        logoURI:
+          'https://images.dodoex.io/sTzVNN7N34ORCA4Em5106u067MDPZ6Na73nU-4CSw0c/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy91cGxvYWRfaW1nXzc1MzEwNTNfMjAyNTA2MTYwMTQ4MTc2MDEuc3Zn.webp',
+        name: 'Cursor SPV Token',
+        address: '0x8d52F97aB2803E9c23d949D377c019770dBF1fF3',
+        symbol: 'CRSR',
+        chainId: ChainId.BSC,
+      },
+    },
+    '0x5f3C94Bf71748524fDfa93cB4dB069659AF04167': {
+      USDCMock: {
+        decimals: 18,
+        logoURI:
+          'https://images.dodoex.io/XbtxsPIscM6p5ClHbLO0JumFHA9U23eON8-MDh-Plkg/rs:fit:96:96:0/g:no/aHR0cHM6Ly9pbWFnZS1wcm94eS5kb2RvZXguaW8vaG1nM3hRa1BUTUtkcUNFVnd0LXU4S2lwTW5od1JCdGhLYWxENW9vSWlTZy9hSFIwY0hNNkx5OXpkRzl5WVdkbExtZHZiMmRzWldGd2FYTXVZMjl0TDJSdlpHOHRiV1ZrYVdFdGMzUmhaMmx1Wnk5MWNHeHZZV1JmYVcxblh6UXlNRFEyTkRaZk1qQXlNakEwTWpJd01UQTFNekF4TmpVdWNHNW4ucG5n.webp',
+        name: 'USD Coin',
+        address: '0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d',
+        symbol: 'USDC',
+        chainId: ChainId.BSC,
+      },
+      RWAToken: {
+        decimals: 18,
+        logoURI:
+          'https://images.dodoex.io/sTzVNN7N34ORCA4Em5106u067MDPZ6Na73nU-4CSw0c/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy91cGxvYWRfaW1nXzc1MzEwNTNfMjAyNTA2MTYwMTQ4MTc2MDEuc3Zn.webp',
+        name: 'Stripe SPV Token',
+        address: '0x13578C16e3Dc631737e93Ed6BBeF428faA9BBAF7',
+        symbol: 'STRP',
         chainId: ChainId.BSC,
       },
     },

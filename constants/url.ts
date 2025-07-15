@@ -1,7 +1,8 @@
+import { isDev } from "./config";
+
 export const API_DOMAIN = process.env.NEXT_PUBLIC_API_DOMAIN ?? 'dodoex.io';
 export const GRAPHQL_URL = `https://api.${API_DOMAIN}/frontend-graphql`;
 
-const isDev = API_DOMAIN.includes('gcp.dxd.ink');
 const API_URL = `https://${isDev ? 'api-dev' : 'api'}.paimon-service.xyz/api/v1`;
 
 export const STATISTICS_URL = `${API_URL}/statistics`;
