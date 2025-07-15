@@ -177,6 +177,7 @@ export default function Page() {
         <TradeRedirectModal
           open={isOpenTradeModal}
           onClose={() => setIsOpenTradeModal(false)}
+          productName={ProductName.SpaceX}
         />
       </>
     );

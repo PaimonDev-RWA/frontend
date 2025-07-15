@@ -15,6 +15,7 @@ import { StatisticsI } from '@/utils/types';
 import { useQuery } from '@tanstack/react-query';
 import Image from 'next/image';
 import { ReactNode, useMemo, useState } from 'react';
+import { TradeRedirectModal } from '@/components/TradeRedirectModal';
 
 function NumCard({
   title,
@@ -78,6 +79,99 @@ export default function Page() {
     return [rest[0], liveChain, ...rest.slice(1)];
   }, [chains]);
 
+  const [isOpenTradeModal, setIsOpenTradeModal] = useState(false);
+  const redirectTradeButton = useMemo(() => {
+    return (
+      <>
+        <button
+          className="bg-gradient-to-b from-[#2059FF] to-[#36AAED] flex items-center justify-center w-full px-5 py-4 gap-5 text-white/50 hover:text-white"
+          onClick={() => setIsOpenTradeModal(true)}
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="48"
+            height="48"
+            viewBox="0 0 48 48"
+            fill="none"
+          >
+            <g clipPath="url(#clip0_2995_4236)">
+              <path
+                d="M24 48C37.2548 48 48 37.2548 48 24C48 10.7452 37.2548 0 24 0C10.7452 0 0 10.7452 0 24C0 37.2548 10.7452 48 24 48Z"
+                fill="url(#paint0_linear_2995_4236)"
+              />
+              <path
+                fillRule="evenodd"
+                clipRule="evenodd"
+                d="M23.9288 39.9373C19.258 39.9338 15.4955 38.813 12.8667 36.7998C10.2063 34.7625 8.79492 31.8713 8.79492 28.5999C8.79492 25.4477 10.2032 23.1747 11.7966 21.6383C13.0453 20.4343 14.4233 19.6631 15.3828 19.2196C15.1659 18.5537 14.8951 17.6819 14.6529 16.7815C14.3289 15.5766 14.0109 14.1629 14.0109 13.127C14.0109 11.9009 14.2783 10.6695 14.9991 9.71261C15.7606 8.70171 16.9071 8.16016 18.2863 8.16016C19.3642 8.16016 20.2794 8.55996 20.9959 9.24976C21.6807 9.90906 22.1365 10.7847 22.4512 11.6975C23.0042 13.3013 23.2196 15.3164 23.28 17.3273H24.6011C24.6615 15.3164 24.8768 13.3013 25.4298 11.6975C25.7445 10.7847 26.2003 9.90906 26.8852 9.24976C27.6016 8.55996 28.5168 8.16016 29.5947 8.16016C30.974 8.16016 32.1204 8.70171 32.882 9.71261C33.6028 10.6695 33.8701 11.9009 33.8701 13.127C33.8701 14.1629 33.5522 15.5766 33.2281 16.7815C32.9859 17.6819 32.7152 18.5537 32.4982 19.2196C33.4577 19.6631 34.8357 20.4343 36.0844 21.6383C37.6779 23.1747 39.0861 25.4477 39.0861 28.5999C39.0861 31.8713 37.6748 34.7625 35.0144 36.7998C32.3855 38.813 28.6231 39.9338 23.9522 39.9373H23.9288Z"
+                fill="#633001"
+              />
+              <path
+                d="M18.2866 9.32617C16.2665 9.32617 15.3366 10.8486 15.3366 12.9542C15.3366 14.6277 16.4171 17.9795 16.8604 19.2843C16.9601 19.5777 16.8034 19.8993 16.5177 20.0131C14.8986 20.658 10.1206 23.0193 10.1206 28.4271C10.1206 34.1236 14.9761 38.4188 23.9301 38.4256C23.9337 38.4256 23.9372 38.4256 23.9408 38.4256C23.9444 38.4256 23.9479 38.4256 23.9515 38.4256C32.9055 38.4188 37.761 34.1236 37.761 28.4271C37.761 23.0193 32.983 20.658 31.364 20.0131C31.0782 19.8993 30.9216 19.5777 31.0213 19.2843C31.4646 17.9795 32.545 14.6277 32.545 12.9542C32.545 10.8486 31.6151 9.32617 29.595 9.32617C26.6871 9.32617 25.9623 13.4873 25.9106 17.9533C25.9071 18.2514 25.6685 18.4933 25.3734 18.4933H22.5083C22.2131 18.4933 21.9745 18.2514 21.9711 17.9533C21.9194 13.4873 21.1945 9.32617 18.2866 9.32617Z"
+                fill="#D1884F"
+              />
+              <path
+                d="M23.9515 36.6004C17.3726 36.6004 10.132 33.0428 10.1206 28.4375C10.1206 28.4447 10.1206 28.4519 10.1206 28.459C10.1206 34.1602 14.9839 38.4576 23.9515 38.4576C32.9191 38.4576 37.7824 34.1602 37.7824 28.459C37.7824 28.4519 37.7824 28.4447 37.7824 28.4375C37.771 33.0428 30.5305 36.6004 23.9515 36.6004Z"
+                fill="#FEDC90"
+              />
+              <path
+                d="M20.2962 27.0229C20.2962 28.5777 19.5688 29.3875 18.6715 29.3875C17.7742 29.3875 17.0469 28.5777 17.0469 27.0229C17.0469 25.468 17.7742 24.6582 18.6715 24.6582C19.5688 24.6582 20.2962 25.468 20.2962 27.0229Z"
+                fill="#633001"
+              />
+              <path
+                d="M30.8562 27.0229C30.8562 28.5777 30.1289 29.3875 29.2316 29.3875C28.3343 29.3875 27.6069 28.5777 27.6069 27.0229C27.6069 25.468 28.3343 24.6582 29.2316 24.6582C30.1289 24.6582 30.8562 25.468 30.8562 27.0229Z"
+                fill="#633001"
+              />
+            </g>
+            <defs>
+              <linearGradient
+                id="paint0_linear_2995_4236"
+                x1="24"
+                y1="0"
+                x2="24"
+                y2="48"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop stopColor="#53DEE9" />
+                <stop offset="1" stopColor="#1FC7D4" />
+              </linearGradient>
+              <clipPath id="clip0_2995_4236">
+                <rect width="48" height="48" rx="24" fill="white" />
+              </clipPath>
+            </defs>
+          </svg>
+          <div className="grow flex flex-col gap-1 items-start">
+            <div className="text-lg text-white font-extrabold leading-[20px]">
+              No min investment limit
+            </div>
+            <div className="text-sm text-white leading-[15px]">
+              on the Pancake AMM Pool
+            </div>
+          </div>
+
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+          >
+            <path
+              fillRule="evenodd"
+              clipRule="evenodd"
+              d="M5 5V19H19V12H21V19C21 20.1 20.1 21 19 21H5C3.89 21 3 20.1 3 19V5C3 3.9 3.89 3 5 3H12V5H5ZM14 5V3H21V10H19V6.41L9.17001 16.24L7.76001 14.83L17.59 5H14Z"
+              fill="currentColor"
+            />
+          </svg>
+        </button>
+
+        <TradeRedirectModal
+          open={isOpenTradeModal}
+          onClose={() => setIsOpenTradeModal(false)}
+          productName={ProductName.STRP}
+        />
+      </>
+    );
+  }, [isOpenTradeModal]);
   return (
     <>
       <div className="flex flex-col md:flex-row px-4 md:px-16 md:pt-6 pb-0 bg-no-repeat bg-bottom md:bg-right-bottom relative mt-10 md:mt-0">
@@ -510,6 +604,7 @@ export default function Page() {
             disableWithdraw
             chains={chains}
             isSingleChain
+            redirectTradeButton={redirectTradeButton}
           />
         </div>
         <div
@@ -558,6 +653,7 @@ export default function Page() {
           disableWithdraw
           chains={chains}
           isSingleChain
+          redirectTradeButton={redirectTradeButton}
         />
       </HowToJoinModal>
     </>

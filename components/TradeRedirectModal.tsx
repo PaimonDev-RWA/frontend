@@ -1,13 +1,22 @@
 'use client'
+import { ProductName } from '@/constants/config';
 import WarningDialog from './WarningDialog';
 
 export interface TradeRedirectModalProps {
   open: boolean;
   onClose: () => void;
+  productName: string;
+}
+
+const redirectUrl = {
+  [ProductName.SpaceX]: 'https://pancakeswap.finance/swap?inputCurrency=0x55d398326f99059fF775485246999027B3197955&chain=bsc&outputCurrency=0x872109274218cB50F310E2bFb160D135B502A9d5&chainOut=bsc',
+  [ProductName.XAI]: 'https://pancakeswap.finance/swap?inputCurrency=0x55d398326f99059fF775485246999027B3197955&chain=bsc&outputCurrency=0x872109274218cB50F310E2bFb160D135B502A9d5&chainOut=bsc',
+  [ProductName.STRP]: 'https://pancakeswap.finance/swap?inputCurrency=0x55d398326f99059fF775485246999027B3197955&chain=bsc&outputCurrency=0x872109274218cB50F310E2bFb160D135B502A9d5&chainOut=bsc',
+  [ProductName.CRSR]: 'https://pancakeswap.finance/swap?inputCurrency=0x55d398326f99059fF775485246999027B3197955&chain=bsc&outputCurrency=0x872109274218cB50F310E2bFb160D135B502A9d5&chainOut=bsc',
 }
 
 export const TradeRedirectModal = (props: TradeRedirectModalProps) => {
-  const { open, onClose } = props;
+  const { open, onClose, productName } = props;
   
   return (
     <WarningDialog
@@ -27,14 +36,14 @@ export const TradeRedirectModal = (props: TradeRedirectModalProps) => {
         <div className="text-base leading-[17px] max-h-[280px] text-secondary overflow-y-auto px-5 py-4 break-all">
           <div className='mb-3'>You are about to visit an external link:</div>
 
-          <a className='text-[#2059FF]' href="https://pancakeswap.finance/swap?inputCurrency=0x55d398326f99059fF775485246999027B3197955&chain=bsc&outputCurrency=0x872109274218cB50F310E2bFb160D135B502A9d5&chainOut=bsc">https://pancakeswap.finance/swap?inputCurrency=0x55d398326f99059fF775485246999027B3197955&chain=bsc&outputCurrency=0x872109274218cB50F310E2bFb160D135B502A9d5&chainOut=bsc</a>
+          <a className='text-[#2059FF]' href={redirectUrl[productName]}>{redirectUrl[productName]}</a>
 
           <div className='mt-3'>Please pay attention to your asset security.   </div>  
         </div>
         <div className='w-full px-5'>
           <button
             className="btn primary w-full h-[52px]"
-            onClick={() => window.open('https://pancakeswap.finance/swap?inputCurrency=0x55d398326f99059fF775485246999027B3197955&chain=bsc&outputCurrency=0x872109274218cB50F310E2bFb160D135B502A9d5&chainOut=bsc', '_blank')}
+            onClick={() => window.open(redirectUrl[productName], '_blank')}
           >
             <div className="inline-block text-lg font-medium leading-[20px]">
               Confirm
