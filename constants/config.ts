@@ -178,7 +178,6 @@ const HashkeyConfig: ChainConfigI = {
     },
   },
 };
-
 export const BSCChainConfig: ChainConfigI = {
   name: 'BNBChain',
   shortName: 'bsc',
@@ -199,7 +198,7 @@ export const BSCChainConfig: ChainConfigI = {
       RWAToken: {
         decimals: 18,
         logoURI:
-          'https://images.dodoex.io/sTzVNN7N34ORCA4Em5106u067MDPZ6Na73nU-4CSw0c/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy91cGxvYWRfaW1nXzc1MzEwNTNfMjAyNTA2MTYwMTQ4MTc2MDEuc3Zn.webp',
+          'https://images.dodoex.io/doN3eZQDTDzEVbvj9fcoIw9r9Ck5SepPYVH3HfScHz4/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy91cGxvYWRfaW1nXzMyMDM3MV8yMDI1MDcxNzAxNTQ0MzkyOC5zdmc.webp',
         name: 'xAI SPV Token',
         address: '0x43fF4cF60F75fBcc91be7d5036710FFcF2A80459',
         symbol: 'XAI',
@@ -219,7 +218,7 @@ export const BSCChainConfig: ChainConfigI = {
       RWAToken: {
         decimals: 18,
         logoURI:
-          'https://images.dodoex.io/sTzVNN7N34ORCA4Em5106u067MDPZ6Na73nU-4CSw0c/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy91cGxvYWRfaW1nXzc1MzEwNTNfMjAyNTA2MTYwMTQ4MTc2MDEuc3Zn.webp',
+          'https://images.dodoex.io/pb0UX1ibDgRN4lPs_2xf2m46WHhIaySoK-r4S2djFkM/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy91cGxvYWRfaW1nXzIwNDkyNDRfMjAyNTA3MTcwMTU2MTI1NzUuc3Zn.webp',
         name: 'Cursor SPV Token',
         address: '0x8d52F97aB2803E9c23d949D377c019770dBF1fF3',
         symbol: 'CRSR',
@@ -239,7 +238,7 @@ export const BSCChainConfig: ChainConfigI = {
       RWAToken: {
         decimals: 18,
         logoURI:
-          'https://images.dodoex.io/sTzVNN7N34ORCA4Em5106u067MDPZ6Na73nU-4CSw0c/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy91cGxvYWRfaW1nXzc1MzEwNTNfMjAyNTA2MTYwMTQ4MTc2MDEuc3Zn.webp',
+          'https://images.dodoex.io/OYJ7V3DrI21hQXxPFpgIm6teOGASc6NIGVKsSPk3CbI/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy91cGxvYWRfaW1nXzYxNzk3MTdfMjAyNTA3MTcwMTU1NDUxMTcuc3Zn.webp',
         name: 'Stripe SPV Token',
         address: '0x13578C16e3Dc631737e93Ed6BBeF428faA9BBAF7',
         symbol: 'STRP',
@@ -379,7 +378,7 @@ export const BSCChainConfig: ChainConfigI = {
       RWAToken: {
         decimals: 18,
         logoURI:
-          'https://images.dodoex.io/sTzVNN7N34ORCA4Em5106u067MDPZ6Na73nU-4CSw0c/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy91cGxvYWRfaW1nXzc1MzEwNTNfMjAyNTA2MTYwMTQ4MTc2MDEuc3Zn.webp',
+          'https://images.dodoex.io/doN3eZQDTDzEVbvj9fcoIw9r9Ck5SepPYVH3HfScHz4/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy91cGxvYWRfaW1nXzMyMDM3MV8yMDI1MDcxNzAxNTQ0MzkyOC5zdmc.webp',
         name: 'xAI SPV Token',
         address: '0x43fF4cF60F75fBcc91be7d5036710FFcF2A80459',
         symbol: 'XAI',
@@ -399,7 +398,7 @@ export const BSCChainConfig: ChainConfigI = {
       RWAToken: {
         decimals: 18,
         logoURI:
-          'https://images.dodoex.io/sTzVNN7N34ORCA4Em5106u067MDPZ6Na73nU-4CSw0c/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy91cGxvYWRfaW1nXzc1MzEwNTNfMjAyNTA2MTYwMTQ4MTc2MDEuc3Zn.webp',
+          'https://images.dodoex.io/pb0UX1ibDgRN4lPs_2xf2m46WHhIaySoK-r4S2djFkM/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy91cGxvYWRfaW1nXzIwNDkyNDRfMjAyNTA3MTcwMTU2MTI1NzUuc3Zn.webp',
         name: 'Cursor SPV Token',
         address: '0x8d52F97aB2803E9c23d949D377c019770dBF1fF3',
         symbol: 'CRSR',
@@ -419,7 +418,7 @@ export const BSCChainConfig: ChainConfigI = {
       RWAToken: {
         decimals: 18,
         logoURI:
-          'https://images.dodoex.io/sTzVNN7N34ORCA4Em5106u067MDPZ6Na73nU-4CSw0c/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy91cGxvYWRfaW1nXzc1MzEwNTNfMjAyNTA2MTYwMTQ4MTc2MDEuc3Zn.webp',
+          'https://images.dodoex.io/OYJ7V3DrI21hQXxPFpgIm6teOGASc6NIGVKsSPk3CbI/rs:fit:160:160:0/g:no/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2RvZG8tbWVkaWEtc3RhZ2luZy91cGxvYWRfaW1nXzYxNzk3MTdfMjAyNTA3MTcwMTU1NDUxMTcuc3Zn.webp',
         name: 'Stripe SPV Token',
         address: '0x13578C16e3Dc631737e93Ed6BBeF428faA9BBAF7',
         symbol: 'STRP',
