@@ -401,6 +401,15 @@ export const UserTotalPortfolioValueChart = ({
                   [`& .MuiAreaElement-series-${SpaceX_id}`]: {
                     fill: "url('#myGradient2')",
                   },
+                  [`& .MuiAreaElement-series-${XAI_id}`]: {
+                    fill: "url('#myGradient3')",
+                  },
+                  [`& .MuiAreaElement-series-${STRP_id}`]: {
+                    fill: "url('#myGradient4')",
+                  },
+                  [`& .MuiAreaElement-series-${CRSR_id}`]: {
+                    fill: "url('#myGradient5')",
+                  },
                 }}
               >
                 <ChartsSurface>
@@ -420,8 +429,8 @@ export const UserTotalPortfolioValueChart = ({
                       id="myGradient1"
                       gradientTransform="rotate(90)"
                     >
-                      <stop offset="0%" stopColor="rgba(32, 89, 255, 0.12)" />
-                      <stop offset="100%" stopColor="rgba(32, 89, 255, 0)" />
+                      <stop offset="0%" stopColor="#2059FF1F" />
+                      <stop offset="100%" stopColor="#2059FF00" />
                     </linearGradient>
                   </defs>
                   <defs>
@@ -429,8 +438,35 @@ export const UserTotalPortfolioValueChart = ({
                       id="myGradient2"
                       gradientTransform="rotate(90)"
                     >
-                      <stop offset="0%" stopColor="rgba(0, 0, 0, 0.5)" />
-                      <stop offset="100%" stopColor="rgba(0, 0, 0, 0)" />
+                      <stop offset="0%" stopColor="#E99D651F" />
+                      <stop offset="100%" stopColor="#E99D6500" />
+                    </linearGradient>
+                  </defs>
+                  <defs>
+                    <linearGradient
+                      id="myGradient3"
+                      gradientTransform="rotate(90)"
+                    >
+                      <stop offset="0%" stopColor="#6862CC1F" />
+                      <stop offset="100%" stopColor="#6862CC0A" />
+                    </linearGradient>
+                  </defs>
+                  <defs>
+                    <linearGradient
+                      id="myGradient4"
+                      gradientTransform="rotate(90)"
+                    >
+                      <stop offset="0%" stopColor="rgba(100, 213, 209, 0.12)" />
+                      <stop offset="100%" stopColor="rgba(100, 213, 209, 0.04)" />
+                    </linearGradient>
+                  </defs>
+                  <defs>
+                    <linearGradient
+                      id="myGradient5"
+                      gradientTransform="rotate(90)"
+                    >
+                      <stop offset="0%" stopColor="rgba(187, 187, 187, 0.12)" />
+                      <stop offset="100%" stopColor="rgba(187, 187, 187, 0.04)" />
                     </linearGradient>
                   </defs>
                 </ChartsSurface>
@@ -468,10 +504,10 @@ export const UserTotalPortfolioValueChart = ({
                   height={160}
                 />
               </div>
-              <div className="flex flex-col md:items-end gap-3 w-full md:w-auto">
+              <div className="flex flex-col items-start gap-3 w-full md:w-auto">
                 {pieData.map((item) => {
                   return (
-                    <div key={item.label} className="flex items-center gap-5">
+                    <div key={item.label} className="flex w-full items-center gap-5">
                       <div className="flex items-center gap-2">
                         <div
                           className="w-2 h-2 rounded-full"
@@ -489,7 +525,7 @@ export const UserTotalPortfolioValueChart = ({
                         </div>
                       </div>
                       {isUserTotalValueZero ? null : (
-                        <div className="flex items-center gap-1">
+                        <div className="flex items-center justify-end flex-1 gap-1">
                           <div className="text-base font-medium text-primary">
                             {isFundVisible
                               ? formatBigNumber(Number(item.value))
