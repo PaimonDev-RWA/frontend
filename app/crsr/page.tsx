@@ -437,9 +437,9 @@ export default function Page() {
                 }
               >
                 <div className="flex items-start">
-                  <div className="mr-1">$225</div>
+                  <div className="mr-1">$350</div>
                   <Tooltip
-                    title="Current Price: 1 CRSR = $ ???"
+                    title="Current Price: 1 CRSR = $ 350"
                     arrow
                     maxWidth={240}
                   >

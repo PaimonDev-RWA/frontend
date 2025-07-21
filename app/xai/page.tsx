@@ -440,7 +440,7 @@ export default function Page() {
                 }
               >
                 <div className="flex items-start">
-                  <div className="mr-1">$60</div>
+                  <div className="mr-1">$95</div>
                   <Tooltip
                     title="Current Price: 1 XAI = $ 95"
                     arrow
