@@ -4,10 +4,8 @@ import StrpLogo from '@/assets/strp-logo.svg';
 import StrpBG from '@/assets/strp-bg.svg';
 import { DepositOrWithdrawForm } from '@/components/DepositOrWithdrawForm';
 import { HowToJoinModal } from '@/components/HowToJoinModal';
-import SpcxBarChart from '@/components/SpcxBarChart';
-import SpcxMarketValuationChart from '@/components/SpcxMarketValuationChart';
+import STRPMarketValuationChart from '@/components/STRPMarketValuationChart';
 import { StrpQAGroup } from '@/components/StrpQAGroup';
-import SpcxSingleBarChart from '@/components/SpcxSingleBarChart';
 import Tooltip from '@/components/Tooltip';
 import { ProductName } from '@/constants/config';
 import { STATISTICS_URL } from '@/constants/url';
@@ -409,72 +407,17 @@ export default function Page() {
         </div>
       </div>
       <div className="px-4 py-10 md:px-[68px] md:py-20 flex items-stretch flex-col md:flex-row bg-white">
-        <div className="py-5 px-7 border md:border-r-0 basis-1/3 md:min-w-[436px] flex flex-col gap-10">
-          <div className="min-h-[60px]">
-            <div className="text-xl leading-[22px] font-semibold">
-              Estimated Revenue
-            </div>
-            <div className="mt-2 text-sm leading-[15px] text-secondary flex items-center">
-              <div className="mr-1">
-                Capital Raised: ~$9.74B across multiple rounds
-              </div>
-              <Tooltip title={EstimatedRevenueTooltip} arrow maxWidth={240}>
-                <div className="flex items-start cursor-pointer">
-                  <svg
-                    width="15"
-                    height="16"
-                    viewBox="0 0 15 16"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      clipRule="evenodd"
-                      d="M7.5 0.75C3.36 0.75 0 4.11 0 8.25C0 12.39 3.36 15.75 7.5 15.75C11.64 15.75 15 12.39 15 8.25C15 4.11 11.64 0.75 7.5 0.75ZM6.75 4.5V6H8.25V4.5H6.75ZM6.75 7.5V12H8.25V7.5H6.75ZM1.5 8.25C1.5 11.5575 4.1925 14.25 7.5 14.25C10.8075 14.25 13.5 11.5575 13.5 8.25C13.5 4.9425 10.8075 2.25 7.5 2.25C4.1925 2.25 1.5 4.9425 1.5 8.25Z"
-                      fill="black"
-                      fillOpacity="0.5"
-                    />
-                  </svg>
-                </div>
-              </Tooltip>
-            </div>
-          </div>
-          <div>
-            <SpcxSingleBarChart />
-          </div>
-        </div>
-
-        <div className="py-5 px-7 border md:border-r-0 basis-1/3 md:min-w-[436px] flex flex-col gap-10">
-          <div className="min-h-[60px]">
-            <div className="text-xl leading-[22px] font-semibold">
-              Our discount
-            </div>
-            <div className="mt-2 text-sm leading-[15px] text-secondary">
-              Our average price is 10% lower than the average price of competing
-              products.
-            </div>
-          </div>
-          <div>
-            <SpcxBarChart />
-          </div>
-          <div className="text-secondary flex items-center text-xs">
-            <div className="border-t border-dashed h-[1px] w-5 border-[#2059FF] mr-2"></div>
-            The average price of competing products
-          </div>
-        </div>
-
-        <div className="py-5 px-7 border basis-1/3 md:min-w-[436px] flex flex-col gap-10">
+        <div className="py-5 px-7 border flex-1 md:min-w-[436px] flex flex-col gap-10">
           <div className="min-h-[60px]">
             <div className="text-xl leading-[22px] font-semibold">
               Market Valuation
             </div>
             <div className="mt-2 text-sm leading-[15px] text-secondary">
-              SpaceX's valuation milestones based on private funding rounds and
-              secondary market transactions
+              Stripe's valuation milestones based on private funding rounds and secondary market transactions
             </div>
           </div>
           <div>
-            <SpcxMarketValuationChart />
+            <STRPMarketValuationChart />
           </div>
           <div className="text-secondary flex items-center text-xs">
             ※ Data Sources: Public Information
