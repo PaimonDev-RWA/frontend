@@ -550,7 +550,7 @@ export default function Page() {
             disableWithdraw
             chains={chains}
             isSingleChain
-            redirectTradeButton={redirectTradeButton}
+            // redirectTradeButton={redirectTradeButton}
           />
         </div>
         <div
@@ -599,7 +599,7 @@ export default function Page() {
           disableWithdraw
           chains={chains}
           isSingleChain
-          redirectTradeButton={redirectTradeButton}
+          // redirectTradeButton={redirectTradeButton}
         />
       </HowToJoinModal>
     </>
