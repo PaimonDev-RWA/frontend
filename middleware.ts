@@ -5,7 +5,7 @@ const refuseRegions = ["US"]
 
 export default function middleware(request: NextRequest) {
   // Check if there is any supported locale in the pathname
-  const country = request.headers.get('X-Vercel-IP-Country');
+  const country = request.headers.get('X-Vercel-IP-Country') ?? 'US';
   if (country && refuseRegions.includes(country)) {
     const requestHeaders = new Headers(request.headers);
     requestHeaders.set('refuse-region', '1');
