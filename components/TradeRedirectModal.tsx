@@ -10,9 +10,9 @@ export interface TradeRedirectModalProps {
 
 const redirectUrl = {
   [ProductName.SpaceX]: 'https://pancakeswap.finance/swap?inputCurrency=0x55d398326f99059fF775485246999027B3197955&chain=bsc&outputCurrency=0x872109274218cB50F310E2bFb160D135B502A9d5&chainOut=bsc',
-  [ProductName.XAI]: 'https://pancakeswap.finance/swap?inputCurrency=0x55d398326f99059fF775485246999027B3197955&chain=bsc&outputCurrency=0x872109274218cB50F310E2bFb160D135B502A9d5&chainOut=bsc',
-  [ProductName.STRP]: 'https://pancakeswap.finance/swap?inputCurrency=0x55d398326f99059fF775485246999027B3197955&chain=bsc&outputCurrency=0x872109274218cB50F310E2bFb160D135B502A9d5&chainOut=bsc',
-  [ProductName.CRSR]: 'https://pancakeswap.finance/swap?inputCurrency=0x55d398326f99059fF775485246999027B3197955&chain=bsc&outputCurrency=0x872109274218cB50F310E2bFb160D135B502A9d5&chainOut=bsc',
+  [ProductName.XAI]: 'https://pancakeswap.finance/swap?chain=bsc&inputCurrency=0x55d398326f99059fF775485246999027B3197955&outputCurrency=0x43fF4cF60F75fBcc91be7d5036710FFcF2A80459',
+  [ProductName.STRP]: 'https://pancakeswap.finance/swap?chain=bsc&inputCurrency=0x55d398326f99059fF775485246999027B3197955&outputCurrency=0x13578C16e3Dc631737e93Ed6BBeF428faA9BBAF7',
+  [ProductName.CRSR]: 'https://pancakeswap.finance/swap?chain=bsc&inputCurrency=0x55d398326f99059fF775485246999027B3197955&outputCurrency=0x8d52F97aB2803E9c23d949D377c019770dBF1fF3',
 }
 
 export const TradeRedirectModal = (props: TradeRedirectModalProps) => {
