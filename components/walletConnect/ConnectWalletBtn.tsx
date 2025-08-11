@@ -81,7 +81,6 @@ export default function ConnectWalletBtn() {
         {(kyc.type === 'unverified' || kyc.type === 'failed') && (
           <button
             className="btn gap-1 bg-[#F990151A] px-2 py-1 rounded-[20px] hidden md:flex"
-            disabled={!kyc.token}
             onClick={() => {
               router.push('/start-certification');
               // startVerification({

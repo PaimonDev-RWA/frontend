@@ -96,7 +96,6 @@ export default function MobileNav() {
         {(kyc.type === 'unverified' || kyc.type === 'failed') && (
           <button
             className="btn gap-1 bg-[#F990151A] px-2 py-3 w-full flex justify-between"
-            disabled={!kyc.token}
             onClick={() => {
               router.push('/start-certification');
               // startVerification({

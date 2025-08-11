@@ -1147,7 +1147,6 @@ export const DepositOrWithdrawForm = ({
                   {(kyc.type === 'unverified' || kyc.type === 'failed') && (
                     <button
                       className="basis-full btn flex-row items-center justify-center primary gap-2 px-3 py-2 h-[52px] text-lg font-medium leading-[20px]"
-                      disabled={!kyc.token}
                       onClick={() => {
                         if (infoVisible && onClose) {
                           onClose();

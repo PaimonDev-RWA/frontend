@@ -25,7 +25,6 @@ type kycApiResponseType = {
   code: number;
   data: {
     userId: string;
-    token: string;
     proofs: string[];
     status: number;
   };
@@ -39,63 +38,11 @@ type kycApiResponseType = {
  * @see https://docs.sumsub.com/docs/get-started-with-web-sdk#generate-sdk-access-token
  */
 export function startVerification({
-  accessToken,
   account,
-  callback,
 }: {
-  accessToken: string;
   account: string | undefined;
-  callback: () => void;
 }) {
-  const snsWebSdkInstance = snsWebSdk
-    .init(
-      accessToken,
-      // token update callback, must return Promise
-      // Access token expired
-      // get a new one and pass it to the callback to re-initiate the WebSDK
-      async () => {
-        if (!account) {
-          throw new Error('Account is required');
-        }
-        const response = await fetch(`${KYC_URL}?addr=${account}`, {
-          method: 'GET',
-          redirect: 'follow',
-        });
-        if (!response.ok) {
-          throw new Error('Network response was not ok');
-        }
-        const result = (await response.json()) as kycApiResponseType;
-        if (result.code != 0 || !result.data) {
-          throw new Error(result.message);
-        }
-        const {
-          data: { token },
-        } = result;
-        return token;
-      },
-    )
-    .withConf({
-      lang: 'en', //language of WebSDK texts and comments (ISO 639-1 format)
-      // theme: 'dark' | 'light',
-      theme: 'light',
-    })
-    .withOptions({
-      addViewportTag: false,
-      adaptIframeHeight: true,
-      enableScrollIntoView: false,
-    })
-    // see below what kind of messages WebSDK generates
-    .on('idCheck.onStepCompleted', (payload) => {
-      console.log('onStepCompleted', payload);
-    })
-    .on('idCheck.onError', (error) => {
-      console.log('onError', error);
-    })
-    .build();
-
-  // you are ready to go:
-  // just launch the WebSDK by providing the container element for it
-  snsWebSdkInstance.launch('#sumsub-websdk-container');
+  window.open(`https://verify-with.blockpass.org/?clientId=test123_b087b&refId=${account}`, '_blank')
 }
 
 type KYCContextValue =
@@ -156,7 +103,6 @@ export function KYCProvider({ children }: React.PropsWithChildren) {
       if (status === 0) {
         return {
           type: 'unverified',
-          token,
         };
       }
 
@@ -169,7 +115,6 @@ export function KYCProvider({ children }: React.PropsWithChildren) {
       if (status === 3) {
         return {
           type: 'failed',
-          token,
         };
       }
 
@@ -237,7 +182,6 @@ export function KYCProvider({ children }: React.PropsWithChildren) {
             </div>
             <button
               className="basis-full btn flex-row items-center justify-center primary h-[52px] text-lg font-medium leading-[52px]"
-              disabled={!data.token}
               onClick={() => {
                 setFailedDialogOpen(false);
                 router.push('/start-certification');

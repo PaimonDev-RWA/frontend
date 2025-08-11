@@ -23,20 +23,13 @@ export default function Page() {
     }
   }, [kyc.type, router]);
 
-  useEffect(() => {
-    if (kyc.type === 'unverified' || kyc.type === 'failed') {
-      startVerification({
-        accessToken: kyc.token,
-        account,
-        callback: () => {
-          // queryClient.invalidateQueries({
-          //   queryKey: ['common-kyc'],
-          // });
-          // router.push('/');
-        },
-      });
-    }
-  }, [account, kyc?.token, kyc?.type]);
+  // useEffect(() => {
+  //   if (kyc.type === 'unverified' || kyc.type === 'failed') {
+  //     startVerification({
+  //       account,
+  //     });
+  //   }
+  // }, [account, kyc?.type]);
 
   return (
     <div className="bg-[#ffffff]">
@@ -57,11 +50,11 @@ export default function Page() {
             Return
           </button>
         </div>
-
-        <div
+        <button className='p-2 bg-black text-white rounded' onClick={() => startVerification({ account })}>Verify</button>
+        {/* <div
           id="sumsub-websdk-container"
           className="min-h-600px flex justify-center items-center"
-        ></div>
+        ></div> */}
       </div>
     </div>
   );
