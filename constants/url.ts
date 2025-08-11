@@ -11,7 +11,7 @@ export const STATISTICS_TOTAL_PORTFOLIO_URL = `${API_URL}/statistics/total-portf
 export const STATISTICS_USER_TOTAL_PORTFOLIO_URL = `${API_URL}/user/portfolio`;
 export const PRODUCT_LIST_URL = `${API_URL}/common/products`;
 export const USER_REQUEST_URL = `${API_URL}/user/request`;
-export const KYC_URL = `${API_URL}/common/kyc/sumsub`;
+export const KYC_URL = `${API_URL}/api/v1/common/kyc/info`;
 export const TX_ACTIVITY_URL = `${API_URL}/common/tx/activity`;
 export const POST_TX_ACTIVITY_URL = `${API_URL}/common/tx/activity`;
 
