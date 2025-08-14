@@ -316,6 +316,14 @@ export const productKeyToName = {
   [Leveraged_id]: Leveraged,
 };
 
+export const pieChartColors: any = {
+  [BCRED]: '#2059FF',
+  [SpaceX]: '#E99D65',
+  [XAI]: '#6862CC',
+  [STRP]: '#64D5D1',
+  [CRSR]: '#2059FF'
+};
+
 export interface StatisticsChartI {
   code: number;
   data: {

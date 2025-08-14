@@ -41,5 +41,6 @@ export function getMenuList() {
       ],
     },
     { name: <Trans>Holding</Trans>, url: '/holding' },
+    { name: <Trans>Dashboard</Trans>, url: '/dashboard' },
   ] as Array<MenuItem>;
 }

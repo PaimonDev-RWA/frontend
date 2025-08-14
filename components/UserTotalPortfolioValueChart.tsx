@@ -12,6 +12,7 @@ import {
   XAI_id,
   STRP_id,
   CRSR_id,
+  pieChartColors,
 } from '@/utils/types';
 import { formatBigNumber } from '@/utils/utils';
 import { AreaPlot } from '@mui/x-charts/LineChart';
@@ -80,14 +81,6 @@ function CustomItemTooltip() {
     </div>
   );
 }
-
-const pieChartColors = {
-  [BCRED]: '#2059FF',
-  [SpaceX]: '#E99D65',
-  [XAI]: '#6862CC',
-  [STRP]: '#64D5D1',
-  [CRSR]: '#BBBBBB'
-};
 
 export const UserTotalPortfolioValueChart = ({
   account,

@@ -156,7 +156,7 @@ export default function MobileNav() {
         className="z-50 fixed top-[60px] flex-col left-0 pb-10 bg-[#F8FAFE] text-black w-full"
         style={{ display: isActive ? 'flex' : 'none' }}
       >
-        <div className="z-40 fixed top-[436px] w-full h-full bg-[#00000099]"></div>
+        <div className="z-40 fixed top-[480px] w-full h-full bg-[#00000099]"></div>
         <nav className="pt-6 mx-4">
           <ul className="flex flex-col gap-4">
             {menuList.map((menu) => {
